@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { foodImages } from "@/constants/images";
 import Link from "next/link";
@@ -29,12 +30,12 @@ export const Hero = () => {
             This is a type of restaurant which typically serves food and drink, in addition to light
             refreshments such as baked goods.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a href="#menu" className="btn-brand hero-button">
-              Get Started <i className="ri-arrow-right-line" />
-            </a>
-            <Link href="/order" className="btn-dark hero-button">
-              Order Now
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/menu" className="btn-brand hero-button">
+              Explore Menu <i className="ri-arrow-right-line" aria-hidden="true" />
+            </Link>
+            <Link href="/reservation" className="btn-dark hero-button">
+              Book a Table
             </Link>
           </div>
           <div className="hero-rating mt-8 flex items-center gap-3">

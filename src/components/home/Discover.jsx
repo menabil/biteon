@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -18,6 +19,25 @@ export const Discover = () => (
         <p className="mt-4 max-w-2xl text-sm leading-7 text-ink-700/65 dark:text-white/60 md:text-base">
           At Reshto, we prioritize the healthiest and freshest ingredients to make every meal both delicious and nourishing.
         </p>
+        <p>
+          Come as you are. We&apos;ll take care of the rest, one thoughtful
+          course at a time.
+        </p>
+        <div className="story-signature">
+          <span className="story-signature-rule" aria-hidden="true" />
+          <span>
+            <strong>Good food, shared slowly.</strong>
+            <small>The Reshto kitchen</small>
+          </span>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-4">
+          <Link href="/about" className="story-text-link">
+            Read our full story <i className="ri-arrow-right-line" aria-hidden="true" />
+          </Link>
+          <Link href="/reservation" className="story-text-link">
+            Find your seat <i className="ri-calendar-line" aria-hidden="true" />
+          </Link>
+        </div>
       </Reveal>
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal className="about-photo-wrap">
