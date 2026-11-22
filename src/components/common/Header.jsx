@@ -8,6 +8,19 @@ import { siteConfig } from "@/constants/site";
 import { ThemeToggle } from "@/components/common/ThemeProvider";
 import { useAuth } from "@/context/AuthContext";
 import { useStore } from "@/context/StoreContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
+
+const NAV_KEYS = {
+  "/": "nav.home",
+  "/about": "nav.about",
+  "/menu": "nav.menu",
+  "/order": "nav.order",
+  "/reservation": "nav.reservation",
+  "/chefs": "nav.chefs",
+  "/gallery": "nav.gallery",
+  "/contact": "nav.contact",
+};
 
 const POPULAR_SEARCHES = [
   "Margherita Pizza",
@@ -23,6 +36,7 @@ export const Header = () => {
   const router = useRouter();
   const { user, isAuthenticated, logout } = useAuth();
   const { cartCount, openCart } = useStore();
+  const { t } = useLanguage();
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -109,6 +123,7 @@ export const Header = () => {
                 link.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(link.href);
+              const label = t(NAV_KEYS[link.href], link.label);
 
               return (
                 <Link
@@ -120,7 +135,7 @@ export const Header = () => {
                       : "text-white/80 hover:text-white"
                   }`}
                 >
-                  {link.label}
+                  {label}
                 </Link>
               );
             })}
@@ -128,6 +143,9 @@ export const Header = () => {
 
           {/* Actions */}
           <div className="header-actions">
+            {/* Language & Currency Switcher */}
+            <LanguageSwitcher />
+
             {/* Dark Mode Toggle */}
             <ThemeToggle />
 
@@ -179,6 +197,13 @@ export const Header = () => {
                           className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10"
                         >
                           <i className="ri-user-smile-line text-sm" /> User Dashboard
+                        </Link>
+                        <Link
+                          href="/order-tracking"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-ink hover:bg-soft-primary"
+                        >
+                          <i className="ri-e-bike-2-line text-sm text-brand" /> Track Order
                         </Link>
                         {user.role === "admin" ? (
                           <Link
@@ -259,11 +284,16 @@ export const Header = () => {
         {open ? (
           <div className="mobile-nav dark:bg-[#0c1612] dark:border-white/10">
             <Container>
+              <div className="mb-3">
+                <LanguageSwitcher mobile />
+              </div>
+
               {siteConfig.navLinks.map((link) => {
                 const isActive =
                   link.href === "/"
                     ? pathname === "/"
                     : pathname.startsWith(link.href);
+                const label = t(NAV_KEYS[link.href], link.label);
 
                 return (
                   <Link
@@ -276,7 +306,7 @@ export const Header = () => {
                         : "text-white/80 hover:text-white"
                     }`}
                   >
-                    <span>{link.label}</span>
+                    <span>{label}</span>
                     <i className="ri-arrow-right-s-line" />
                   </Link>
                 );
@@ -286,7 +316,7 @@ export const Header = () => {
                 {isAuthenticated ? (
                   <>
                     <div className="px-1 py-1 text-xs text-white/60">
-                      Signed in as: <strong className="text-white">{user.name}</strong>
+                      {t("nav.signedInAs", "Signed in as:")} <strong className="text-white">{user.name}</strong>
                     </div>
                     <Link
                       href="/dashboard"
@@ -294,7 +324,17 @@ export const Header = () => {
                       className="flex items-center justify-between py-2 text-sm font-medium text-amber-200"
                     >
                       <span className="flex items-center gap-2">
-                        <i className="ri-user-smile-line" /> User Dashboard
+                        <i className="ri-user-smile-line" /> {t("nav.dashboard", "User Dashboard")}
+                      </span>
+                      <i className="ri-arrow-right-s-line" />
+                    </Link>
+                    <Link
+                      href="/order-tracking"
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between py-2 text-sm font-medium text-emerald-300"
+                    >
+                      <span className="flex items-center gap-2">
+                        <i className="ri-e-bike-2-line" /> {t("nav.trackOrder", "Track Live Order")}
                       </span>
                       <i className="ri-arrow-right-s-line" />
                     </Link>
@@ -305,7 +345,7 @@ export const Header = () => {
                         className="flex items-center justify-between py-2 text-sm font-medium text-amber-200"
                       >
                         <span className="flex items-center gap-2">
-                          <i className="ri-dashboard-line" /> Admin Portal
+                          <i className="ri-dashboard-line" /> {t("nav.admin", "Admin Portal")}
                         </span>
                         <i className="ri-arrow-right-s-line" />
                       </Link>
@@ -318,7 +358,7 @@ export const Header = () => {
                       }}
                       className="flex items-center gap-2 py-2 text-sm font-medium text-rose-400"
                     >
-                      <i className="ri-logout-box-r-line" /> Sign Out
+                      <i className="ri-logout-box-r-line" /> {t("nav.signOut", "Sign Out")}
                     </button>
                   </>
                 ) : (
@@ -328,7 +368,7 @@ export const Header = () => {
                     className="flex items-center justify-between py-2.5 text-sm font-semibold text-amber-300"
                   >
                     <span className="flex items-center gap-2">
-                      <i className="ri-user-add-line" /> Sign In / Register
+                      <i className="ri-user-add-line" /> {t("nav.signIn", "Sign In / Register")}
                     </span>
                     <i className="ri-arrow-right-s-line" />
                   </Link>
@@ -344,14 +384,14 @@ export const Header = () => {
                   }}
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 py-3 text-xs font-bold text-white transition hover:bg-white/20"
                 >
-                  <i className="ri-shopping-bag-3-line" /> Cart ({cartCount})
+                  <i className="ri-shopping-bag-3-line" /> {t("cart.title", "Cart")} ({cartCount})
                 </button>
                 <Link
                   href="/order"
                   onClick={() => setOpen(false)}
                   className="mobile-order m-0! flex items-center justify-center gap-1.5 rounded-xl py-3 text-xs!"
                 >
-                  Order Menu <i className="ri-arrow-right-line" />
+                  {t("nav.order", "Order Menu")} <i className="ri-arrow-right-line" />
                 </Link>
               </div>
             </Container>
@@ -394,21 +434,21 @@ export const Header = () => {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search pizza, ribeye steak, salmon, salad, desserts..."
-                className="w-full rounded-2xl border border-white/20 bg-white/10 py-4 pl-12 pr-28 text-base text-white placeholder:text-white/50 outline-none transition focus:border-brand-300 focus:bg-white/15"
+                placeholder={t("nav.searchPlaceholder", "Search pizza, ribeye steak, salmon, salad, desserts...")}
+                className="w-full rounded-2xl border border-ink/15 bg-soft-primary py-4 pl-12 pr-28 text-base text-ink placeholder:text-ink-700/60 outline-none transition focus:border-brand focus:bg-[var(--theme-surface)] dark:border-white/10"
               />
               <button
                 type="submit"
                 className="btn-brand absolute right-2 top-1/2 -translate-y-1/2 py-2! px-4! text-xs!"
               >
-                Search
+                {t("nav.searchBtn", "Search")}
               </button>
             </form>
 
             {/* Quick Popular Searches */}
-            <div className="mt-5 border-t border-white/10 pt-4">
-              <span className="block text-xs font-semibold text-white/60 mb-2">
-                Popular Craving Suggestions:
+            <div className="mt-5 border-t border-ink/10 pt-4 dark:border-white/10">
+              <span className="mb-2 block text-xs font-semibold text-ink-700">
+                {t("nav.popularSearches", "Popular Searches")}:
               </span>
               <div className="flex flex-wrap gap-2">
                 {POPULAR_SEARCHES.map((term) => (

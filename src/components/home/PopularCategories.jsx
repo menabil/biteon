@@ -1,64 +1,106 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { categories } from "@/data/data";
+import { useStore } from "@/context/StoreContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { FoodQuickViewModal } from "@/components/ui/FoodQuickViewModal";
 
-export const PopularCategories = () => (
-  <section id="specials" className="section bg-[#f8f5ef] transition-colors duration-300 dark:bg-[#0f1b15]">
-    <Container>
-      <Reveal className="mb-11 flex flex-col items-center text-center">
-        <SectionTitle eyebrow="Our Specialties" title="Popular Categories" />
-        <p className="mt-4 max-w-xl text-sm leading-7 text-ink-700/65 dark:text-white/60 md:text-base">
-          Discover dishes made with care, seasonal ingredients, and a little extra love.
-        </p>
-      </Reveal>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {categories.map((item, index) => (
-          <Reveal key={item.id} delay={(index % 4) * 45}>
-            <article className="food-card group h-full flex flex-col dark:bg-[#15241d] dark:border-white/10">
-              <div className="food-card-image relative">
-                <SafeImage
-                  src={item.image}
-                  alt={item.recipesName}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="food-card-heart dark:bg-[#1f3127] dark:text-amber-300" aria-hidden="true">
-                  <i className="ri-heart-3-line" />
-                </span>
-                <span className="food-card-tag">Chef&apos;s pick</span>
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <div className="mb-2 flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-xs text-amber-500">
-                    <i className="ri-star-fill" /> 4.9 <span className="text-ink-700/45 dark:text-white/40">(120+)</span>
-                  </div>
-                </div>
-                <h3 className="font-display text-lg font-bold leading-snug text-ink dark:text-white">
-                  {item.recipesName}
-                </h3>
-                <p className="mt-1.5 min-h-10 text-sm leading-5 text-ink-700/60 dark:text-white/60">
-                  {item.recipesSubTitle}
-                </p>
-                <div className="mt-auto flex items-center justify-between border-t border-ink/8 dark:border-white/8 pt-4">
-                  <span className="font-display text-lg font-extrabold text-brand dark:text-brand-300">
-                    {item.recipesPrice}
-                  </span>
-                  <a
-                    href="/order"
-                    className="food-card-order dark:bg-white/10 dark:text-white dark:hover:bg-brand"
-                    aria-label={`Order ${item.recipesName}`}
+export const PopularCategories = () => {
+  const { isFavorite, toggleFavorite } = useStore();
+  const { t, formatPrice } = useLanguage();
+  const [quickViewDish, setQuickViewDish] = useState(null);
+
+  return (
+    <section
+      id="specials"
+      className="section signature-section bg-[#f2ece1] transition-colors duration-300 dark:bg-[#171614]"
+    >
+      {quickViewDish && (
+        <FoodQuickViewModal
+          dish={quickViewDish}
+          onClose={() => setQuickViewDish(null)}
+        />
+      )}
+
+      <Container>
+        <Reveal className="signature-heading">
+          <div>
+            <span className="story-kicker">
+              <span aria-hidden="true" />
+              From our kitchen
+            </span>
+            <h2>Signatures worth<br className="hidden sm:block" /> slowing down for.</h2>
+          </div>
+          <Link href="/menu" className="story-text-link">
+            See the full menu <i className="ri-arrow-right-line" aria-hidden="true" />
+          </Link>
+        </Reveal>
+
+        <div className="signature-grid">
+          {categories.slice(0, 4).map((item, index) => {
+            const isFav = isFavorite(item.id);
+            const enrichedItem = {
+              ...item,
+              menuItemName: item.recipesName,
+              menuItemDesc: item.recipesSubTitle,
+              menuItemPrice: item.recipesPrice,
+              category: "Signature",
+            };
+
+            return (
+              <Reveal key={item.id} delay={index * 65}>
+                <article
+                  onClick={() => setQuickViewDish(enrichedItem)}
+                  className="signature-card group cursor-pointer relative"
+                >
+                  {/* Wishlist Heart Button (Task 5.2) */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFavorite(item.id);
+                    }}
+                    aria-label={isFav ? "Remove from wishlist" : "Add to wishlist"}
+                    className={`absolute top-3 right-3 z-20 grid h-8 w-8 place-items-center rounded-full backdrop-blur-md transition shadow-md ${
+                      isFav
+                        ? "bg-rose-500 text-white animate-pulse"
+                        : "bg-black/35 text-white hover:bg-black/60 hover:text-rose-400"
+                    }`}
                   >
-                    <i className="ri-add-line" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </Container>
-  </section>
-);
+                    <i className={isFav ? "ri-heart-fill text-xs" : "ri-heart-line text-xs"} />
+                  </button>
+
+                  <div className="signature-image">
+                    <SafeImage
+                      src={item.image}
+                      alt={item.recipesName}
+                      className="transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="signature-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div className="signature-card-copy">
+                    <div>
+                      <h3>{item.recipesName}</h3>
+                      <p>{item.recipesSubTitle}</p>
+                    </div>
+                    <span className="signature-price">{formatPrice(item.recipesPrice)}</span>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+};
 
 export default PopularCategories;
