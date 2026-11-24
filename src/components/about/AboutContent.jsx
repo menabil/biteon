@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { PopularCategories } from "@/components/home/PopularCategories";
-import { ExploreMenu } from "@/components/home/ExploreMenu";
 import { WhyChoose } from "@/components/home/WhyChoose";
 import { Chefs } from "@/components/home/Chefs";
 import { SafeImage } from "@/components/ui/SafeImage";
@@ -54,11 +53,11 @@ export const AboutContent = () => {
             <p className="mt-5 leading-7 text-ink-700/65 dark:text-white/60">
               {t(
                 "about.body",
-                "At Reshto, we bring together fresh produce, comforting favorites, and the kind of hospitality that makes you want to stay a little longer. Every dish starts with quality ingredients and ends with a reason to come back.",
+                "At Reshto, we bring together fresh produce, comforting classics, and the kind of hospitality that makes you want to stay a little longer. Every dish starts with quality ingredients and ends with a reason to come back."
               )}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/order" className="btn-brand">
+              <Link href="/menu" className="btn-brand">
                 {t("about.exploreMenu", "Explore the Menu")}{" "}
                 <i className="ri-arrow-right-line" />
               </Link>
@@ -75,7 +74,7 @@ export const AboutContent = () => {
 
       
 
-      <section className="bg-brand py-14 text-center text-white">
+      <section className="bg-brand py-14 text-center text-white dark:bg-[#1e1c1a]">
         <Container>
           <h2 className="font-display text-3xl font-extrabold md:text-4xl">
             {t("menu.dietaryTitle", "Have a special dietary request?")}
@@ -89,14 +88,14 @@ export const AboutContent = () => {
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
-              className="rounded-2xl bg-white px-6 py-3 text-sm font-bold text-ink shadow-lg transition hover:bg-white/90"
+              className="dietary-cta rounded-2xl border border-brand-100 bg-brand-50 px-6 py-3 text-sm font-bold text-brand-800 shadow-lg transition hover:bg-brand-100 dark:border-white/10"
             >
               {t("menu.contactKitchen", "Contact Kitchen")}{" "}
               <i className="ri-chat-3-line" />
             </Link>
             <Link
               href="/order"
-              className="rounded-2xl border border-white/30 bg-black/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-black/20"
+              className="dietary-cta rounded-2xl border border-white/30 bg-black/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-black/20"
             >
               {t("menu.browseOrder", "Browse Order Catalog")}{" "}
               <i className="ri-shopping-bag-3-line" />

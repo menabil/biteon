@@ -3,12 +3,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { whyChoose } from "@/data/data";
 
-const tones = {
-  primary: "bg-soft-primary text-emerald-700 border-soft-primary dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/40",
-  success: "bg-soft-success text-emerald-600 border-soft-success dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/40",
-  warning: "bg-soft-warning text-amber-600 border-soft-warning dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-800/40",
-};
-
 export const WhyChoose = () => {
   return (
     <section className="section bg-ink text-white transition-colors duration-300 dark:bg-[#08100c]">
@@ -22,7 +16,7 @@ export const WhyChoose = () => {
             <Reveal key={item.id} delay={index * 80}>
               <article className="h-full rounded-3xl bg-white/[0.04] p-8 text-center ring-1 ring-white/10 transition duration-300 hover:-translate-y-1.5 hover:bg-white/[0.07] dark:bg-white/[0.03] dark:ring-white/10">
                 <span
-                  className={`mx-auto grid h-16 w-16 place-items-center rounded-3xl border text-3xl ${tones[item.tone]}`}
+                  className="mx-auto grid h-16 w-16 place-items-center rounded-3xl border border-brand-100 bg-brand-50 text-3xl text-brand-700"
                 >
                   <i className={item.icon} />
                 </span>
