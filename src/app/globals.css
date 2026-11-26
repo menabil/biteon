@@ -53,7 +53,19 @@
 
 /* Navigation */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; color: white; transition: background .25s, box-shadow .25s; }
-.site-header.is-scrolled { background: rgba(18, 35, 29, .94); box-shadow: 0 8px 30px rgba(12, 24, 19, .2); backdrop-filter: blur(16px); }
+.site-header.is-scrolled { background: rgba(15, 14, 13, .95); box-shadow: 0 8px 30px rgba(12, 11, 9, .3); backdrop-filter: blur(16px); }
+html:not(.dark) .site-header-auth,
+html:not(.dark) .site-header-auth.is-scrolled { border-bottom: 1px solid var(--theme-border); background: color-mix(in srgb, var(--theme-page) 96%, transparent); box-shadow: 0 8px 30px rgba(12, 11, 9, .08); backdrop-filter: blur(16px); }
+html:not(.dark) .site-header-auth .site-logo { color: var(--theme-text); }
+html:not(.dark) .site-header-auth .site-logo small { color: color-mix(in srgb, var(--theme-text) 55%, transparent); }
+html:not(.dark) .site-header-auth .desktop-nav a { color: color-mix(in srgb, var(--theme-text) 78%, transparent); }
+html:not(.dark) .site-header-auth .desktop-nav a:hover,
+html:not(.dark) .site-header-auth .desktop-nav a.active { color: var(--theme-brand-strong); }
+html:not(.dark) .site-header-auth .header-icon,
+html:not(.dark) .site-header-auth .header-actions > button { color: var(--theme-text); }
+html:not(.dark) .site-header-auth .header-icon:hover,
+html:not(.dark) .site-header-auth .header-actions > button:hover { background: color-mix(in srgb, var(--theme-text) 7%, transparent); color: var(--theme-brand-strong); }
+html:not(.dark) .site-header-auth .desktop-action > div > button { border-color: var(--theme-border); background: color-mix(in srgb, var(--theme-text) 5%, transparent); color: var(--theme-text); }
 .header-inner { display: flex; height: 82px; align-items: center; justify-content: space-between; gap: 22px; }
 .site-logo { display: inline-flex; min-width: 190px; align-items: center; gap: 10px; color: white; font-family: var(--font-display); font-size: 23px; font-weight: 900; letter-spacing: -.04em; line-height: 1; }
 .site-logo small { display: block; margin-top: 6px; color: rgba(255,255,255,.48); font-family: var(--font-sans); font-size: 8px; font-weight: 800; letter-spacing: .2em; }
