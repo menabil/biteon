@@ -5,19 +5,40 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { foodImages } from "@/constants/images";
 
-const reasons = [
-  { icon: "ri-shopping-basket-2-line", title: "Easy to Order", text: "A few taps are all it takes to bring your favorites to the table." },
-  { icon: "ri-heart-3-line", title: "Delicious Taste", text: "Fresh ingredients and thoughtful recipes in every bite." },
-  { icon: "ri-e-bike-2-line", title: "Fastest Delivery", text: "Hot, fresh meals delivered right to your doorstep." },
-];
-
 export const Discover = () => (
-  <section id="about" className="section bg-[#f7f4ed] transition-colors duration-300 dark:bg-[#0c1612]">
-    <Container>
-      <Reveal className="mb-12 flex flex-col items-center text-center">
-        <SectionTitle eyebrow="About Us" title="Choosing Healthy & Fresh Food" />
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-ink-700/65 dark:text-white/60 md:text-base">
-          At Reshto, we prioritize the healthiest and freshest ingredients to make every meal both delicious and nourishing.
+  <section
+    id="about"
+    className="story-intro section bg-[#f7f3eb] transition-colors duration-300 dark:bg-[#0f0e0d]"
+  >
+    <Container className="grid items-center gap-12 lg:grid-cols-[.94fr_1.06fr] lg:gap-20">
+      <Reveal className="story-portrait">
+        <SafeImage
+          src={foodImages.chefs[1]}
+          alt="A Biteon chef preparing a dish with care"
+        />
+        <div className="story-portrait-note">
+          <span className="story-portrait-mark">R</span>
+          <span>
+            <strong>Rooted in good company</strong>
+            <small>Thoughtful dining, every day</small>
+          </span>
+        </div>
+      </Reveal>
+
+      <Reveal delay={100} className="story-intro-copy">
+        <span className="story-kicker">
+          <span aria-hidden="true" />
+          Our story
+        </span>
+        <h2>
+          Honest ingredients.
+          <br />
+          <em>Unforgettable evenings.</em>
+        </h2>
+        <p>
+          Biteon began with a simple idea: bring people closer around food made
+          with care. We work with the seasons, honor every ingredient, and make
+          room at the table for the moments that matter.
         </p>
         <p>
           Come as you are. We&apos;ll take care of the rest, one thoughtful
@@ -27,7 +48,7 @@ export const Discover = () => (
           <span className="story-signature-rule" aria-hidden="true" />
           <span>
             <strong>Good food, shared slowly.</strong>
-            <small>The Reshto kitchen</small>
+            <small>The Biteon kitchen</small>
           </span>
         </div>
         <div className="mt-6 flex flex-wrap gap-4">

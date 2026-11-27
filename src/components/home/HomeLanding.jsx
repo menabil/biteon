@@ -13,11 +13,10 @@ export const HomeLanding = () => (
   <>
     <Hero />
     <PopularCategories />
-    <Discover />
-    <WhyChoose />
-    <ExploreMenu />
+    {/* <ExploreMenu /> */}
+    <Gallery />
     <VideoCta />
-    <BookTable />
+    <WhyChoose />
     <Chefs />
     <Testimonials />
     <InstagramFeed />
