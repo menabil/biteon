@@ -53,7 +53,7 @@ export const AboutContent = () => {
             <p className="mt-5 leading-7 text-ink-700/65 dark:text-white/60">
               {t(
                 "about.body",
-                "At Biteon, we bring together fresh produce, comforting classics, and the kind of hospitality that makes you want to stay a little longer. Every dish starts with quality ingredients and ends with a reason to come back."
+                "At Biteon, we bring together fresh produce, comforting classics, and the kind of hospitality that makes you want to stay a little longer. Every dish starts with quality ingredients and ends with a reason to come back.",
               )}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -71,8 +71,6 @@ export const AboutContent = () => {
 
       <WhyChoose />
       <PopularCategories />
-
-      
 
       <section className="bg-brand py-14 text-center text-white dark:bg-[#1e1c1a]">
         <Container>
