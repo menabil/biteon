@@ -4,6 +4,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { SiteChrome } from "@/components/common/SiteChrome";
+import { VisitTracker } from "@/components/common/VisitTracker";
 import { ThemeProvider } from "@/components/common/ThemeProvider";
 import { AuthProvider } from "@/context/AuthContext";
 import { StoreProvider } from "@/context/StoreContext";
@@ -159,6 +160,7 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <AuthProvider>
             <StoreProvider>
+              <VisitTracker />
               <SiteChrome>{children}</SiteChrome>
             </StoreProvider>
           </AuthProvider>

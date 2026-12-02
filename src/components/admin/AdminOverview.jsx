@@ -1,6 +1,7 @@
 "use client";
 
 import { SafeImage } from "@/components/ui/SafeImage";
+import { AdminVisitorsChart } from "@/components/admin/AdminVisitorsChart";
 
 export const AdminOverview = ({
   activeTab,
@@ -13,8 +14,10 @@ export const AdminOverview = ({
   <>
     {/* TAB 1: OVERVIEW */}
     {activeTab === "overview" ? (
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-8 space-y-6">
+      <div>
+        <AdminVisitorsChart />
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-8 space-y-6">
           {/* Recent Orders Box */}
           <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="mb-4 flex items-center justify-between">
@@ -183,6 +186,7 @@ export const AdminOverview = ({
             </button>
           </div>
         </div>
+      </div>
       </div>
     ) : null}
   </>
