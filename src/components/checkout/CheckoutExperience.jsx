@@ -6,13 +6,12 @@ import { Container } from "@/components/ui/Container";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { useAuth } from "@/context/AuthContext";
 import { useStore } from "@/context/StoreContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { ReceiptModal } from "@/components/checkout/ReceiptModal";
 import { siteConfig } from "@/constants/site";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const CheckoutExperience = () => {
   const { user, isAuthenticated, mounted } = useAuth();
-  const { t, formatPrice } = useLanguage();
   const {
     cartItems,
     cartCount,
@@ -602,7 +601,7 @@ export const CheckoutExperience = () => {
                             {item.menuItemName}
                           </h4>
                           <span className="text-[11px] text-ink-700 dark:text-white/60">
-                            {formatPrice(item.menuItemPrice)} &times;{" "}
+                            {formatUsd(item.menuItemPrice)} &times;{" "}
                             {item.quantity}
                           </span>
                         </div>
@@ -629,7 +628,7 @@ export const CheckoutExperience = () => {
                         </div>
 
                         <span className="text-xs font-bold text-ink dark:text-white">
-                          {formatPrice(item.itemTotal)}
+                          {formatUsd(item.itemTotal)}
                         </span>
                       </div>
                     ))}
@@ -640,10 +639,10 @@ export const CheckoutExperience = () => {
                     <span className="text-xs font-bold text-ink dark:text-white flex items-center justify-between mb-2">
                       <span className="flex items-center gap-1">
                         <i className="ri-coupon-3-line text-brand" />{" "}
-                        {t("cart.promoCoupon", "Promo Coupon")}
+                        Promo Coupon
                       </span>
                       <span className="text-[10px] text-ink-700/60 dark:text-white/50">
-                        {t("cart.tryCoupons", "Try: SAVE20 or FREESHIP")}
+                        Try: SAVE20 or FREESHIP
                       </span>
                     </span>
 
@@ -660,7 +659,7 @@ export const CheckoutExperience = () => {
                           onClick={removeCoupon}
                           className="text-xs text-rose-500 hover:underline"
                         >
-                          {t("cart.remove", "Remove")}
+                          Remove
                         </button>
                       </div>
                     ) : (
@@ -676,7 +675,7 @@ export const CheckoutExperience = () => {
                           type="submit"
                           className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white transition hover:bg-brand/90"
                         >
-                          {t("cart.apply", "Apply")}
+                          Apply
                         </button>
                       </form>
                     )}
@@ -697,48 +696,48 @@ export const CheckoutExperience = () => {
                   {/* Price Breakdown */}
                   <div className="mt-4 border-t border-ink/10 pt-4 space-y-2 text-xs dark:border-white/10">
                     <div className="flex justify-between text-ink-700 dark:text-white/70">
-                      <span>{t("cart.subtotal", "Food Subtotal")}</span>
+                      <span>Food Subtotal</span>
                       <span className="font-bold text-ink dark:text-white">
-                        {formatPrice(cartSubtotal)}
+                        {formatUsd(cartSubtotal)}
                       </span>
                     </div>
 
                     {couponDiscount > 0 && (
                       <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
                         <span>
-                          {t("cart.discount", "Discount")} (
+                          Discount (
                           {appliedCoupon?.code})
                         </span>
-                        <span>-{formatPrice(couponDiscount)}</span>
+                        <span>-{formatUsd(couponDiscount)}</span>
                       </div>
                     )}
 
                     <div className="flex justify-between text-ink-700 dark:text-white/70">
                       <span>
-                        {t("cart.deliveryFee", "Delivery Service Fee")}
+                        Delivery Service Fee
                       </span>
                       <span className="font-bold text-ink dark:text-white">
                         {currentDeliveryFee === 0 ? (
                           <span className="text-emerald-600 font-bold">
-                            {t("cart.free", "FREE")}
+                            FREE
                           </span>
                         ) : (
-                          formatPrice(currentDeliveryFee)
+                          formatUsd(currentDeliveryFee)
                         )}
                       </span>
                     </div>
 
                     <div className="flex justify-between text-ink-700 dark:text-white/70">
-                      <span>{t("cart.tax", "Estimated Tax (5%)")}</span>
+                      <span>Estimated Tax (5%)</span>
                       <span className="font-bold text-ink dark:text-white">
-                        {formatPrice(taxAmount)}
+                        {formatUsd(taxAmount)}
                       </span>
                     </div>
 
                     <div className="flex justify-between border-t border-ink/10 pt-3 text-base font-black text-ink dark:border-white/10 dark:text-white">
-                      <span>{t("cart.total", "Total Amount")}</span>
+                      <span>Total Amount</span>
                       <span className="font-display text-lg text-brand dark:text-brand-300">
-                        {formatPrice(currentTotal)}
+                        {formatUsd(currentTotal)}
                       </span>
                     </div>
                   </div>
@@ -757,8 +756,7 @@ export const CheckoutExperience = () => {
                     ) : (
                       <>
                         <i className="ri-checkbox-circle-line text-base" />
-                        {t("checkout.placeOrder", "Confirm & Place Order")}{" "}
-                        &bull; {formatPrice(currentTotal)}
+                        Confirm &amp; Place Order &bull; {formatUsd(currentTotal)}
                       </>
                     )}
                   </button>

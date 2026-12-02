@@ -2,11 +2,10 @@
 
 import { useRef } from "react";
 import { siteConfig } from "@/constants/site";
-import { useLanguage } from "@/context/LanguageContext";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const ReceiptModal = ({ order, onClose }) => {
   const receiptRef = useRef(null);
-  const { formatPrice } = useLanguage();
 
   if (!order) return null;
 
@@ -158,10 +157,10 @@ export const ReceiptModal = ({ order, onClose }) => {
                         {qty}
                       </td>
                       <td className="py-2.5 text-right text-ink-700 dark:text-white/70">
-                        {formatPrice(unitPrice)}
+                        {formatUsd(unitPrice)}
                       </td>
                       <td className="py-2.5 text-right font-bold text-ink dark:text-white">
-                        {formatPrice(lineTotal)}
+                        {formatUsd(lineTotal)}
                       </td>
                     </tr>
                   );
@@ -176,7 +175,7 @@ export const ReceiptModal = ({ order, onClose }) => {
               <div className="flex justify-between text-ink-700 dark:text-white/70">
                 <span>Items Subtotal:</span>
                 <span className="font-semibold text-ink dark:text-white">
-                  {formatPrice(order.subtotal)}
+                  {formatUsd(order.subtotal)}
                 </span>
               </div>
 
@@ -185,7 +184,7 @@ export const ReceiptModal = ({ order, onClose }) => {
                   <span>
                     Discount {order.coupon ? `(${order.coupon})` : ""}:
                   </span>
-                  <span>-{formatPrice(order.discount)}</span>
+                  <span>{formatUsd(order.discount)}</span>
                 </div>
               )}
 
@@ -196,7 +195,7 @@ export const ReceiptModal = ({ order, onClose }) => {
                   order.deliveryFee === 0 ||
                   order.deliveryFee === "$0.00"
                     ? "FREE"
-                    : formatPrice(order.deliveryFee)}
+                    : formatUsd(order.deliveryFee)}
                 </span>
               </div>
 
@@ -204,7 +203,7 @@ export const ReceiptModal = ({ order, onClose }) => {
                 <div className="flex justify-between text-ink-700 dark:text-white/70">
                   <span>Estimated Tax (5%):</span>
                   <span className="font-semibold text-ink dark:text-white">
-                    {formatPrice(order.tax)}
+                    {formatUsd(order.tax)}
                   </span>
                 </div>
               )}
@@ -212,7 +211,7 @@ export const ReceiptModal = ({ order, onClose }) => {
               <div className="flex justify-between border-t border-ink/10 pt-2 text-base font-extrabold text-ink dark:border-white/10 dark:text-white">
                 <span>Grand Total:</span>
                 <span className="font-display text-lg text-brand dark:text-brand-300">
-                  {formatPrice(order.total)}
+                  {formatUsd(order.total)}
                 </span>
               </div>
             </div>

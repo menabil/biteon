@@ -7,8 +7,8 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { siteConfig } from "@/constants/site";
 import { menuTabs } from "@/data/data";
 import { useStore } from "@/context/StoreContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { FoodQuickViewModal } from "@/components/ui/FoodQuickViewModal";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const OrderExperience = ({ initialSearch }) => {
   const {
@@ -19,7 +19,6 @@ export const OrderExperience = ({ initialSearch }) => {
     cartCount,
     cartSubtotal,
   } = useStore();
-  const { formatPrice } = useLanguage();
 
   const [activeCategory, setActiveCategory] = useState("all");
   const [query, setQuery] = useState(initialSearch);
@@ -174,7 +173,7 @@ export const OrderExperience = ({ initialSearch }) => {
                           onClick={(e) => e.stopPropagation()}
                         >
                           <strong className="dark:text-white">
-                            {formatPrice(item.menuItemPrice)}
+                            {formatUsd(item.menuItemPrice)}
                           </strong>
                           {item.inStock === false ? (
                             <span className="rounded-lg bg-rose-500/10 px-2 py-1 text-[11px] font-bold text-rose-500 dark:bg-rose-500/20 dark:text-rose-400">
@@ -251,7 +250,7 @@ export const OrderExperience = ({ initialSearch }) => {
                           {item.menuItemName}
                         </strong>
                         <small className="dark:text-white/60">
-                          {formatPrice(item.menuItemPrice)} each
+                          {formatUsd(item.menuItemPrice)} each
                         </small>
                       </span>
                       <div
@@ -298,7 +297,7 @@ export const OrderExperience = ({ initialSearch }) => {
               <div className="order-subtotal dark:border-white/10 dark:text-white">
                 <span>Subtotal</span>
                 <strong className="dark:text-brand-300">
-                  {formatPrice(cartSubtotal)}
+                  {formatUsd(cartSubtotal)}
                 </strong>
               </div>
               <p className="order-disclaimer dark:text-white/50">

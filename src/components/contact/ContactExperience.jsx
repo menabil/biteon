@@ -4,11 +4,9 @@ import { useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/constants/site";
 import { sendContactMessage } from "@/lib/emailService";
-import { useLanguage } from "@/context/LanguageContext";
 import InstagramFeed from "../home/InstagramFeed";
 
 export const ContactExperience = () => {
-  const { t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState("");

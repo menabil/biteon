@@ -5,7 +5,6 @@ import { Container } from "@/components/ui/Container";
 import { BrandMark } from "@/components/common/BrandMark";
 import { NewsletterForm } from "@/components/common/NewsletterForm";
 import { siteConfig } from "@/constants/site";
-import { useLanguage } from "@/context/LanguageContext";
 
 const socials = [
   {
@@ -16,8 +15,6 @@ const socials = [
 ];
 
 export const Footer = () => {
-  const { t } = useLanguage();
-
   return (
     <footer
       id="contact-footer"
@@ -37,13 +34,12 @@ export const Footer = () => {
               {siteConfig.name}
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
-              {t(
-                "hero.subtitle",
-                "At Biteon, we believe that food is more than just a meal — it's an experience. Seasonal ingredients, thoughtful cooking, and memorable hospitality.",
-              )}
+              At Biteon, we believe that food is more than just a meal — it&apos;s
+              an experience. Seasonal ingredients, thoughtful cooking, and
+              memorable hospitality.
             </p>
             <h5 className="mt-6 font-display text-base font-bold">
-              {t("footer.followUs", "Follow Us")}
+              Follow Us
             </h5>
             <div className="mt-3 flex items-center gap-3">
               {socials.map((s) => (
@@ -63,7 +59,7 @@ export const Footer = () => {
 
           <div className="lg:col-span-2">
             <h5 className="font-display text-base font-bold">
-              {t("footer.quickLinks", "Explore")}
+              Explore
             </h5>
             <ul className="mt-4 space-y-2.5">
               <li>
@@ -71,7 +67,7 @@ export const Footer = () => {
                   href="/"
                   className="text-sm text-white/60 transition hover:text-brand"
                 >
-                  {t("nav.home", "Home")}
+                  Home
                 </Link>
               </li>
               <li>
@@ -79,7 +75,7 @@ export const Footer = () => {
                   href="/about"
                   className="text-sm text-white/60 transition hover:text-brand"
                 >
-                  {t("nav.about", "About Us")}
+                  About Us
                 </Link>
               </li>
               <li>
@@ -87,7 +83,7 @@ export const Footer = () => {
                   href="/menu"
                   className="text-sm text-white/60 transition hover:text-brand"
                 >
-                  {t("nav.menu", "Our Menu")}
+                  Our Menu
                 </Link>
               </li>
               <li>
@@ -95,7 +91,7 @@ export const Footer = () => {
                   href="/order"
                   className="text-sm text-white/60 transition hover:text-brand"
                 >
-                  {t("nav.order", "Online Order")}
+                  Online Order
                 </Link>
               </li>
               <li>
@@ -103,7 +99,7 @@ export const Footer = () => {
                   href="/chefs"
                   className="text-sm text-white/60 transition hover:text-brand"
                 >
-                  {t("nav.chefs", "Our Chefs")}
+                  Our Chefs
                 </Link>
               </li>
               <li>
@@ -111,7 +107,7 @@ export const Footer = () => {
                   href="/gallery"
                   className="text-sm text-white/60 transition hover:text-brand"
                 >
-                  {t("nav.gallery", "Photo Gallery")}
+                  Photo Gallery
                 </Link>
               </li>
             </ul>
@@ -127,7 +123,7 @@ export const Footer = () => {
                   href="/contact"
                   className="text-sm text-white/60 transition hover:text-brand"
                 >
-                  {t("nav.contact", "Contact & Location")}
+                  Contact & Location
                 </Link>
               </li>
               <li>
@@ -135,7 +131,7 @@ export const Footer = () => {
                   href="/reservation"
                   className="text-sm text-white/60 transition hover:text-brand"
                 >
-                  {t("nav.reservation", "Book A Table")}
+                  Book A Table
                 </Link>
               </li>
               <li>
@@ -159,7 +155,7 @@ export const Footer = () => {
 
           <div className="lg:col-span-4">
             <h5 className="font-display text-base font-bold">
-              {t("footer.openingHours", "Opening Hours")}
+              Opening Hours
             </h5>
             <Link
               href="/contact"
@@ -168,7 +164,7 @@ export const Footer = () => {
               {siteConfig.contact.address}
             </Link>
             <p className="mt-4 text-sm text-white/60">
-              {t("footer.schedule", siteConfig.contact.hours[0])}
+              {siteConfig.contact.hours[0]}
             </p>
             <p className="text-sm text-white/60">
               {siteConfig.contact.hours[1]}
@@ -201,11 +197,8 @@ export const Footer = () => {
             <Link href="/" className="font-medium text-brand">
               Biteon Restaurant
             </Link>
-            . {t("footer.rights", "All rights reserved.")} &bull;{" "}
-            {t(
-              "footer.madeWith",
-              "Crafted with passion for exquisite gastronomy.",
-            )}
+            . All rights reserved. &bull; Crafted with passion for exquisite
+            gastronomy.
           </p>
         </div>
       </Container>

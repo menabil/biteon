@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { useStore } from "@/context/StoreContext";
 import { useAuth } from "@/context/AuthContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { getDishMetadata } from "@/lib/dishMetadata";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const FoodQuickViewModal = ({ dish, onClose }) => {
   const {
@@ -15,7 +15,6 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
     openCart,
   } = useStore();
   const { user } = useAuth();
-  const { t, formatPrice } = useLanguage();
 
   const [quantity, setQuantity] = useState(1);
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -118,7 +117,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
             </div>
             <div className="text-right">
               <span className="font-display text-2xl font-black text-amber-300">
-                {formatPrice(dish.menuItemPrice || dish.recipesPrice || "$15.00")}
+                {formatUsd(dish.menuItemPrice || dish.recipesPrice || "$15.00")}
               </span>
             </div>
           </div>
@@ -131,7 +130,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
             <div className="rounded-2xl bg-[#faf8f5] p-3 dark:bg-[#22201d]">
               <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/50 block">
-                {t("modal.heatLevel", "Heat Level")}
+                Heat Level
               </span>
               <span className="mt-0.5 text-xs font-bold text-ink dark:text-white block">
                 {metadata.spiciness.icon} {metadata.spiciness.label}
@@ -140,7 +139,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
 
             <div className="rounded-2xl bg-[#faf8f5] p-3 dark:bg-[#22201d]">
               <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/50 block">
-                {t("modal.calories", "Calories")}
+                Calories
               </span>
               <span className="mt-0.5 text-xs font-bold text-ink dark:text-white block">
                 🔥 {metadata.calories}
@@ -149,7 +148,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
 
             <div className="rounded-2xl bg-[#faf8f5] p-3 dark:bg-[#22201d]">
               <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/50 block">
-                {t("modal.prepTime", "Prep Time")}
+                Prep Time
               </span>
               <span className="mt-0.5 text-xs font-bold text-ink dark:text-white block">
                 ⏱️ {metadata.prepTime}
@@ -158,7 +157,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
 
             <div className="rounded-2xl bg-[#faf8f5] p-3 dark:bg-[#22201d]">
               <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/50 block">
-                {t("modal.rating", "Rating")}
+                Rating
               </span>
               <span className="mt-0.5 text-xs font-bold text-amber-500 block">
                 ★ {averageRating} ({dishReviews.length + 12})
@@ -169,7 +168,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
           {/* Description */}
           <div>
             <h3 className="font-display text-sm font-bold text-ink dark:text-white">
-              {t("modal.chefDesc", "Chef's Culinary Description")}
+              Chef&apos;s Culinary Description
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-ink-700 dark:text-white/70">
               {dish.menuItemDesc || dish.desc || dish.recipesSubTitle || "Prepared fresh to order by our culinary masters using locally-sourced organic ingredients."}
@@ -180,7 +179,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
           <div>
             <h3 className="font-display text-sm font-bold text-ink dark:text-white flex items-center gap-1.5">
               <i className="ri-leaf-line text-emerald-600 dark:text-emerald-400" />
-              {t("modal.ingredients", "Fresh Ingredients & Recipe Blend")}
+              Fresh Ingredients &amp; Recipe Blend
             </h3>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {metadata.ingredients.map((ing, i) => (
@@ -198,7 +197,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
           <div>
             <h3 className="font-display text-sm font-bold text-ink dark:text-white flex items-center gap-1.5">
               <i className="ri-shield-check-line text-brand dark:text-brand-300" />
-              {t("modal.allergens", "Dietary & Allergen Transparency")}
+              Dietary &amp; Allergen Transparency
             </h3>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {metadata.allergens.map((alg, i) => (
@@ -221,7 +220,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-display text-sm font-bold text-ink dark:text-white">
-                  {t("modal.reviews", "Guest Reviews & Ratings")}
+                  Guest Reviews &amp; Ratings
                 </h3>
                 <p className="text-[11px] text-ink-700/60 dark:text-white/50">
                   {dishReviews.length} verified reviews from diners
@@ -234,7 +233,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                 className="rounded-xl border border-brand/30 bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand hover:bg-brand/20 dark:text-brand-300 transition"
               >
                 <i className="ri-edit-line mr-1" />
-                {showReviewForm ? "Cancel" : t("modal.writeReview", "Write a Review")}
+                {showReviewForm ? "Cancel" : "Write a Review"}
               </button>
             </div>
 
@@ -287,7 +286,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                     type="submit"
                     className="btn-brand py-1.5! px-4! text-xs!"
                   >
-                    {t("modal.postReview", "Post Review")}
+                    Post Review
                   </button>
                 </div>
               </form>
@@ -332,7 +331,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
         <div className="flex shrink-0 items-center justify-between border-t border-ink/10 bg-[#faf8f5] px-4 py-3 dark:border-white/10 dark:bg-[#22201d] sm:px-6 sm:py-4">
           {/* Quantity Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-ink dark:text-white">{t("modal.qty", "Qty:")}</span>
+            <span className="text-xs font-bold text-ink dark:text-white">Qty:</span>
             <div className="flex items-center gap-1 rounded-xl border border-ink/15 bg-(--theme-surface) p-1 dark:border-white/15 dark:bg-[#1a1816]">
               <button
                 type="button"
@@ -360,7 +359,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
               onClick={handleAddToCart}
               className="btn-brand flex items-center gap-2 py-2.5 px-5 text-xs! font-bold shadow-md"
             >
-              <i className="ri-shopping-bag-3-line text-sm" /> {t("modal.addToOrder", "Add to Order")}
+              <i className="ri-shopping-bag-3-line text-sm" /> Add to Order
             </button>
           </div>
         </div>

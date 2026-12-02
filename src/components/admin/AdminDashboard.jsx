@@ -11,6 +11,7 @@ import { AdminMenuManagement } from "@/components/admin/AdminMenuManagement";
 import { AdminOrdersManagement } from "@/components/admin/AdminOrdersManagement";
 import { AdminReservationsManagement } from "@/components/admin/AdminReservationsManagement";
 import { AddDishModal } from "@/components/admin/AddDishModal";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const AdminDashboard = () => {
   const { isAdmin, mounted } = useAuth();
@@ -235,10 +236,7 @@ export const AdminDashboard = () => {
               </span>
             </div>
             <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-white">
-              {todayRevenue.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })}
+              {formatUsd(todayRevenue)}
             </p>
             <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
               {todayOrders.length}{" "}

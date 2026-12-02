@@ -7,12 +7,11 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { menuTabs } from "@/data/data";
 import { useStore } from "@/context/StoreContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { FoodQuickViewModal } from "@/components/ui/FoodQuickViewModal";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const ExploreMenu = () => {
   const { menuItems, updateQuantity, openCart } = useStore();
-  const { formatPrice } = useLanguage();
   const [activeTab, setActiveTab] = useState("breakfast");
   const [query, setQuery] = useState("");
   const [quickViewDish, setQuickViewDish] = useState(null);
@@ -106,7 +105,7 @@ export const ExploreMenu = () => {
                       {item.menuItemName}
                     </h3>
                     <span className="shrink-0 font-display font-extrabold text-brand dark:text-brand-300">
-                      {formatPrice(item.menuItemPrice)}
+                      {formatUsd(item.menuItemPrice)}
                     </span>
                   </div>
 

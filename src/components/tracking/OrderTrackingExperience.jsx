@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { useStore } from "@/context/StoreContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { ReceiptModal } from "@/components/checkout/ReceiptModal";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { formatUsd } from "@/lib/formatUsd";
 
 const TRACKING_STAGES = [
   {
@@ -57,7 +57,6 @@ export const OrderTrackingExperience = () => {
   const urlOrderId = searchParams.get("orderId");
 
   const { orders, hydrated } = useStore();
-  const { t, formatPrice } = useLanguage();
 
   const [searchInput, setSearchInput] = useState(urlOrderId || "");
   const [selectedOrderId, setSelectedOrderId] = useState(urlOrderId || "");
@@ -350,7 +349,7 @@ export const OrderTrackingExperience = () => {
                       </div>
                     </div>
                     <span className="text-xs font-extrabold text-ink dark:text-white">
-                      {formatPrice(dish.price)}
+                      {formatUsd(dish.price)}
                     </span>
                   </div>
                 ))
@@ -364,22 +363,22 @@ export const OrderTrackingExperience = () => {
             {/* Financial summary */}
             <div className="mt-4 border-t border-ink/10 pt-4 dark:border-white/10 space-y-1.5 text-xs text-ink-700 dark:text-white/70">
               <div className="flex justify-between">
-                <span>{t("cart.subtotal", "Subtotal")}</span>
-                <strong className="text-ink dark:text-white">{formatPrice(currentOrder.subtotal)}</strong>
+                <span>Subtotal</span>
+                <strong className="text-ink dark:text-white">{formatUsd(currentOrder.subtotal)}</strong>
               </div>
               {currentOrder.discount && (
                 <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
-                  <span>{t("cart.discount", "Coupon Discount")}</span>
-                  <strong>-{formatPrice(currentOrder.discount)}</strong>
+                  <span>Coupon Discount</span>
+                  <strong>{formatUsd(currentOrder.discount)}</strong>
                 </div>
               )}
               <div className="flex justify-between">
-                <span>{t("cart.deliveryFee", "Delivery Fee")}</span>
-                <strong className="text-ink dark:text-white">{formatPrice(currentOrder.delivery || 5)}</strong>
+                <span>Delivery Fee</span>
+                <strong className="text-ink dark:text-white">{formatUsd(currentOrder.delivery || 5)}</strong>
               </div>
               <div className="flex justify-between border-t border-ink/10 pt-2 text-sm font-black text-ink dark:text-white dark:border-white/10">
-                <span>{t("cart.total", "Total Paid")}</span>
-                <span className="text-brand dark:text-brand-300 font-mono text-base">{formatPrice(currentOrder.total)}</span>
+                <span>Total Paid</span>
+                <span className="text-brand dark:text-brand-300 font-mono text-base">{formatUsd(currentOrder.total)}</span>
               </div>
             </div>
 

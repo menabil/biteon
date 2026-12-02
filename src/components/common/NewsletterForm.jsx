@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useLanguage } from "@/context/LanguageContext";
 
 export const NewsletterForm = () => {
-  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState(null);
@@ -64,7 +62,7 @@ export const NewsletterForm = () => {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder={t("checkout.email", "Enter your email address...")}
+          placeholder="Enter your email address..."
           className="w-full bg-transparent py-2 text-xs sm:text-sm text-white outline-none placeholder:text-white/40"
         />
         <button
@@ -75,7 +73,7 @@ export const NewsletterForm = () => {
           {loading ? (
             <i className="ri-loader-4-line animate-spin" />
           ) : (
-            t("footer.subscribe", "Subscribe")
+            "Subscribe"
           )}
         </button>
       </form>

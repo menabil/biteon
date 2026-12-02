@@ -7,12 +7,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { useStore } from "@/context/StoreContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { FoodQuickViewModal } from "@/components/ui/FoodQuickViewModal";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const PopularCategories = () => {
   const { menuItems } = useStore();
-  const { formatPrice } = useLanguage();
   const [quickViewDish, setQuickViewDish] = useState(null);
 
   return (
@@ -64,7 +63,7 @@ export const PopularCategories = () => {
                       <h3>{item.menuItemName}</h3>
                       <p>{item.menuItemDesc}</p>
                     </div>
-                    <span className="signature-price">{formatPrice(item.menuItemPrice)}</span>
+                    <span className="signature-price">{formatUsd(item.menuItemPrice)}</span>
                   </div>
                 </article>
               </Reveal>

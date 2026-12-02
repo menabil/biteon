@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useStore } from "@/context/StoreContext";
 import { useAuth } from "@/context/AuthContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const CartDrawer = () => {
   const {
@@ -26,7 +26,6 @@ export const CartDrawer = () => {
     orders,
   } = useStore();
   const { isAuthenticated } = useAuth();
-  const { formatPrice } = useLanguage();
 
   const [couponInput, setCouponInput] = useState("");
   const [couponMessage, setCouponMessage] = useState(null);
@@ -195,7 +194,7 @@ export const CartDrawer = () => {
                       {item.menuItemName}
                     </h3>
                     <p className="text-xs font-semibold text-brand dark:text-brand-300">
-                      {formatPrice(item.menuItemPrice)}
+                      {formatUsd(item.menuItemPrice)}
                     </p>
 
                     {/* Quantity controls */}
@@ -223,7 +222,7 @@ export const CartDrawer = () => {
                       </div>
 
                       <span className="text-xs font-extrabold text-ink dark:text-white">
-                        {formatPrice(item.itemTotal)}
+                        {formatUsd(item.itemTotal)}
                       </span>
                     </div>
                   </div>
@@ -334,14 +333,14 @@ export const CartDrawer = () => {
                 <div className="flex justify-between text-ink-700 dark:text-white/70">
                   <span>Subtotal</span>
                   <span className="font-semibold text-ink dark:text-white">
-                    {formatPrice(cartSubtotal)}
+                    {formatUsd(cartSubtotal)}
                   </span>
                 </div>
 
                 {couponDiscount > 0 && (
                   <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
                     <span>Discount ({appliedCoupon?.code})</span>
-                    <span>-{formatPrice(couponDiscount)}</span>
+                    <span>-{formatUsd(couponDiscount)}</span>
                   </div>
                 )}
 
@@ -351,7 +350,7 @@ export const CartDrawer = () => {
                     {deliveryFee === 0 ? (
                       <span className="text-emerald-600 font-bold">FREE</span>
                     ) : (
-                      formatPrice(deliveryFee)
+                      formatUsd(deliveryFee)
                     )}
                   </span>
                 </div>
@@ -359,7 +358,7 @@ export const CartDrawer = () => {
                 <div className="flex justify-between pt-2 text-sm font-extrabold text-ink dark:text-white border-t border-ink/8 dark:border-white/10">
                   <span>Total Amount</span>
                   <span className="text-base text-brand dark:text-brand-300 font-display">
-                    {formatPrice(cartTotal)}
+                    {formatUsd(cartTotal)}
                   </span>
                 </div>
               </div>

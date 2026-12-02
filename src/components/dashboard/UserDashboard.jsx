@@ -5,12 +5,11 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { useAuth } from "@/context/AuthContext";
 import { useStore } from "@/context/StoreContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { ReceiptModal } from "@/components/checkout/ReceiptModal";
+import { formatUsd } from "@/lib/formatUsd";
 
 export const UserDashboard = () => {
   const { user: authUser, isAuthenticated, mounted, updateProfile } = useAuth();
-  const { t, formatPrice } = useLanguage();
   const {
     orders,
     reservations,
@@ -262,7 +261,7 @@ export const UserDashboard = () => {
                 </p>
                 <p className="mt-0.5 text-xs text-white/50">
                   Member since{" "}
-                  {new Date(user.createdAt).toLocaleDateString(undefined, {
+                  {new Date(user.createdAt).toLocaleDateString("en-US", {
                     month: "long",
                     year: "numeric",
                   })}
@@ -367,7 +366,7 @@ export const UserDashboard = () => {
                         {order.status}
                       </span>
                       <span className="font-display text-lg font-extrabold text-ink dark:text-white">
-                        {formatPrice(order.total)}
+                        {formatUsd(order.total)}
                       </span>
                     </div>
                   </div>

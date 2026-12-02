@@ -51,8 +51,8 @@ The admin role is assigned to the demo admin email in client-side code.
 Because both the role and account data can be changed in browser storage, the
 admin dashboard is not an access-control boundary.
 
-Menu and order prices are displayed in USD. Language and currency selectors
-have been removed from the header.
+The interface is English-only, and menu and order prices are fixed to USD.
+Language and currency switching are not supported.
 
 ## Learn More
 
