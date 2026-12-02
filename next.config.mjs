@@ -16,6 +16,20 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/book",
+        destination: "/reservation",
+        permanent: true,
+      },
+      {
+        source: "/track-order",
+        destination: "/order-tracking",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
