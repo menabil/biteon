@@ -32,7 +32,7 @@ export const Hero = () => {
             <i className="ri-sparkling-2-line" aria-hidden="true" />
             A dining experience to remember
           </span>
-          <h1>
+          <h1 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
             Gather around
             <br />
             <span>something</span> wonderful.

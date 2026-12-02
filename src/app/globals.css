@@ -14,6 +14,8 @@
   --theme-brand-bright: #a76f30;
   --theme-brand-gradient-start: #875528;
   --theme-button-text: #fff;
+  --font-poppins-family: var(--font-sans);
+  --font-jetbrains-mono-family: var(--font-mono);
 }
 
 html.dark {
@@ -51,14 +53,17 @@ html.dark {
   --color-soft-success: #e9f5ed;
   --color-soft-warning: #fff4e2;
   --color-soft-danger: #fff0f2;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-roboto-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --shadow-soft: 0 12px 30px -16px rgba(24, 37, 31, 0.2);
   --shadow-card: 0 24px 55px -25px rgba(24, 37, 31, 0.24);
   --radius-4xl: 2rem;
   --animate-float: float 5s ease-in-out infinite;
   --animate-wave: wave 2.4s ease-out infinite;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins-family), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-poppins-family), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono-family), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @keyframes float {
@@ -2607,4 +2612,51 @@ html.dark .swiper-pagination-bullet-active {
     background-color: #92400e !important;
     color: #ffffff !important;
   }
+}
+
+/* Responsive semantic type scale */
+h1,
+h1[class] {
+  @apply text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl;
+}
+
+h2,
+h2[class] {
+  @apply text-2xl font-semibold sm:text-3xl;
+}
+
+h3,
+h3[class] {
+  @apply text-lg font-semibold sm:text-xl;
+}
+
+p,
+p[class],
+.hero-copy > p,
+.subpage-hero p,
+.order-card-content > p,
+.order-summary-empty p,
+.order-empty p,
+.story-intro-copy > p,
+.signature-card-copy p,
+.gallery-heading > p {
+  @apply text-sm leading-relaxed sm:text-base;
+}
+
+.order-summary-heading p {
+  @apply text-xs leading-relaxed sm:text-sm;
+}
+
+small,
+small[class],
+.site-logo small,
+.hero-float-card small,
+.mobile-nav-user small,
+.about-photo-note small,
+.about-reason small,
+.order-summary-items small,
+.order-summary-empty small,
+.story-portrait-note small,
+.story-signature small {
+  @apply text-xs sm:text-sm;
 }

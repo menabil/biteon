@@ -13,7 +13,7 @@ export const SectionTitle = ({ eyebrow, title, align = "center", light = false }
       ) : null}
       <h2
         className={cn(
-          "font-display text-3xl font-bold leading-tight md:text-4xl lg:text-[2.75rem]",
+          "font-display text-2xl font-semibold sm:text-3xl",
           light ? "text-white" : "text-ink"
         )}
       >

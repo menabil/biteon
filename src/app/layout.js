@@ -1,4 +1,8 @@
-import { Manrope, Bricolage_Grotesque, Roboto_Mono } from "next/font/google";
+import {
+  Poppins,
+  Bricolage_Grotesque,
+  JetBrains_Mono,
+} from "next/font/google";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
 import { BackToTop } from "@/components/ui/BackToTop";
@@ -9,8 +13,9 @@ import { StoreProvider } from "@/context/StoreContext";
 import { siteConfig } from "@/constants/site";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const poppins = Poppins({
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -21,8 +26,8 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -108,7 +113,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${bricolage.variable} ${robotoMono.variable} h-full antialiased`}
+      className={`${poppins.variable} ${bricolage.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script
