@@ -47,6 +47,10 @@ authentication, shared server-side data, or online payment processing. Do not
 use it to handle real customer accounts or payments until those services are
 implemented.
 
+The admin role is assigned to the demo admin email in client-side code.
+Because both the role and account data can be changed in browser storage, the
+admin dashboard is not an access-control boundary.
+
 Menu and order prices are displayed in USD. Language and currency selectors
 have been removed from the header.
 

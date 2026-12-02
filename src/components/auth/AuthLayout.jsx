@@ -96,6 +96,15 @@ export const AuthLayout = ({ mode, title, description, children }) => {
               {description}
             </p>
 
+            <p
+              role="note"
+              className="mt-4 rounded-xl border border-amber-500/25 bg-amber-500/5 px-4 py-3 text-xs leading-5 text-amber-900 dark:text-amber-200"
+            >
+              Demo authentication only: accounts and admin roles are stored in
+              this browser and can be changed. Do not use real passwords or
+              rely on this for production security.
+            </p>
+
             <div className="mt-7">{children}</div>
 
             <p className="mt-7 border-t border-ink/10 pt-5 text-center text-xs text-ink-700/55 dark:border-white/10 dark:text-white/45">
