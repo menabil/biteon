@@ -10,11 +10,16 @@ import { AdminOverview } from "@/components/admin/AdminOverview";
 import { AdminMenuManagement } from "@/components/admin/AdminMenuManagement";
 import { AdminOrdersManagement } from "@/components/admin/AdminOrdersManagement";
 import { AdminReservationsManagement } from "@/components/admin/AdminReservationsManagement";
+import { AdminUsersManagement } from "@/components/admin/AdminUsersManagement";
 import { AddDishModal } from "@/components/admin/AddDishModal";
 import { formatUsd } from "@/lib/formatUsd";
 
+const scrollToPageTop = () => {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+};
+
 export const AdminDashboard = () => {
-  const { isAdmin, mounted } = useAuth();
+  const { isAdmin, mounted, users, updateUser, deleteUser } = useAuth();
   const {
     orders,
     updateOrderStatus,
@@ -41,6 +46,7 @@ export const AdminDashboard = () => {
   const activeOrdersCount = orders.filter(
     (order) => !["Delivered", "Cancelled"].includes(order.status),
   ).length;
+  const adminCount = users.filter((account) => account.role === "admin").length;
 
   const [activeTab, setActiveTab] = useState("overview"); // overview, menu, orders, reservations
   const [selectedOrderReceipt, setSelectedOrderReceipt] = useState(null);
@@ -159,7 +165,7 @@ export const AdminDashboard = () => {
 
   if (mounted && !isAdmin) {
     return (
-      <div className="min-h-screen bg-(--theme-page) pb-20 pt-32 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink flex items-center justify-center">
+      <div className="min-h-screen bg-(--theme-page) pb-20 pt-12 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink flex items-center justify-center">
         <Container className="max-w-md text-center">
           <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand/10 text-3xl text-brand">
@@ -190,7 +196,7 @@ export const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-(--theme-page) pb-20 pt-28 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink">
+    <div className="min-h-screen bg-(--theme-page) pb-20 pt-12 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink">
       {selectedOrderReceipt && (
         <ReceiptModal
           order={selectedOrderReceipt}
@@ -218,14 +224,36 @@ export const AdminDashboard = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link href="/order" className="btn-brand text-xs py-2.5! px-4!">
-              View Storefront <i className="ri-external-link-line" />
+            <Link
+              href="/"
+              scroll={true}
+              onClick={scrollToPageTop}
+              className="btn-brand text-xs py-2.5! px-4!"
+            >
+              View Landing Page <i className="ri-external-link-line" />
             </Link>
           </div>
         </div>
 
         {/* Quick Stats Grid */}
-        <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
+                Registered Users
+              </span>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand dark:text-brand-300">
+                <i className="ri-user-3-line text-xl" />
+              </span>
+            </div>
+            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-ink">
+              {users.length} Users
+            </p>
+            <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-sky-500">
+              {adminCount} {adminCount === 1 ? "admin" : "admins"}
+            </span>
+          </div>
+
           <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
@@ -346,6 +374,17 @@ export const AdminDashboard = () => {
             <i className="ri-calendar-check-line" /> Bookings &amp; Tables (
             {reservations.length})
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("users")}
+            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
+              activeTab === "users"
+                ? "bg-brand text-(--theme-button-text) shadow-sm"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-(--theme-surface) dark:text-ink/70 dark:hover:bg-ink/10"
+            }`}
+          >
+            <i className="ri-group-line" /> Users ({users.length})
+          </button>
         </div>
 
         <AdminOverview
@@ -394,6 +433,12 @@ export const AdminDashboard = () => {
           setResDateFilter={setResDateFilter}
           reservations={reservations}
           updateReservationStatus={updateReservationStatus}
+        />
+        <AdminUsersManagement
+          activeTab={activeTab}
+          users={users}
+          updateUser={updateUser}
+          deleteUser={deleteUser}
         />
         <AddDishModal
           showAddModal={showAddModal}

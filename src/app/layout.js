@@ -3,10 +3,7 @@ import {
   Bricolage_Grotesque,
   JetBrains_Mono,
 } from "next/font/google";
-import { Header } from "@/components/common/Header";
-import { Footer } from "@/components/common/Footer";
-import { BackToTop } from "@/components/ui/BackToTop";
-import { CartDrawer } from "@/components/cart/CartDrawer";
+import { SiteChrome } from "@/components/common/SiteChrome";
 import { ThemeProvider } from "@/components/common/ThemeProvider";
 import { AuthProvider } from "@/context/AuthContext";
 import { StoreProvider } from "@/context/StoreContext";
@@ -162,11 +159,7 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <AuthProvider>
             <StoreProvider>
-              <Header />
-              <CartDrawer />
-              <main className="flex-1">{children}</main>
-              <Footer />
-              <BackToTop />
+              <SiteChrome>{children}</SiteChrome>
             </StoreProvider>
           </AuthProvider>
         </ThemeProvider>

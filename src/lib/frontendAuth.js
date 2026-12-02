@@ -65,9 +65,10 @@ const readAccounts = () => {
   return accounts;
 };
 
-const toPublicUser = ({ passwordSalt, passwordHash, ...user }) => ({
+const toPublicUser = ({ passwordSalt, passwordHash, role, status, ...user }) => ({
   ...user,
-  role: getRoleForEmail(user.email),
+  role: role === "admin" || role === "user" ? role : getRoleForEmail(user.email),
+  status: status === "inactive" ? "inactive" : "active",
 });
 
 const createUserId = () => {
@@ -85,13 +86,15 @@ export const restoreFrontendSession = () => {
   }
 
   const account = readAccounts().find((candidate) => candidate.id === savedSession.id);
-  if (!account) {
+  if (!account || (account.status ?? "active") === "inactive") {
     removeAppStorageItem(SESSION_KEY);
     return null;
   }
 
   return toPublicUser(account);
 };
+
+export const getRegisteredUsers = () => readAccounts().map(toPublicUser);
 
 export const registerFrontendAccount = async ({
   name,
@@ -126,6 +129,7 @@ export const registerFrontendAccount = async ({
       email: normalizedEmail,
       phone: phone.trim(),
       role: getRoleForEmail(normalizedEmail),
+      status: "active",
       createdAt: new Date().toISOString(),
       passwordSalt: encodeBase64(salt),
       passwordHash: encodeBase64(passwordHash),
@@ -169,8 +173,13 @@ export const loginFrontendAccount = async ({ email, password }) => {
       return { success: false, error: "Email or password is incorrect." };
     }
 
-    account.role = getRoleForEmail(account.email);
-    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+    if ((account.status ?? "active") === "inactive") {
+      return {
+        success: false,
+        error: "This account is deactivated. Please contact an administrator.",
+      };
+    }
+
     const user = toPublicUser(account);
     localStorage.setItem(SESSION_KEY, JSON.stringify(user));
     return { success: true, user };
@@ -218,7 +227,7 @@ export const updateFrontendProfile = ({
       email: normalizedEmail,
       phone: phone.trim(),
       address: address.trim(),
-      role: getRoleForEmail(normalizedEmail),
+      role: accounts[accountIndex].role ?? getRoleForEmail(normalizedEmail),
     };
     const updatedAccounts = [...accounts];
     updatedAccounts[accountIndex] = updatedAccount;
@@ -240,4 +249,74 @@ export const updateFrontendProfile = ({
 
 export const clearFrontendSession = () => {
   removeAppStorageItem(SESSION_KEY);
+};
+
+export const updateFrontendUser = ({ userId, role, status }) => {
+  try {
+    const accounts = readAccounts();
+    const accountIndex = accounts.findIndex((account) => account.id === userId);
+    if (accountIndex < 0) {
+      return { success: false, error: "Account not found." };
+    }
+
+    const updatedAccount = { ...accounts[accountIndex] };
+    if (role === "admin" || role === "user") updatedAccount.role = role;
+    if (status === "active" || status === "inactive") {
+      updatedAccount.status = status;
+    }
+
+    const updatedAccounts = [...accounts];
+    updatedAccounts[accountIndex] = updatedAccount;
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(updatedAccounts));
+
+    const rawSession = readAppStorageItem(SESSION_KEY);
+    if (rawSession) {
+      const session = JSON.parse(rawSession);
+      if (session?.id === userId) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(toPublicUser(updatedAccount)));
+      }
+    }
+
+    return { success: true, user: toPublicUser(updatedAccount) };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not update the user. Please try again.",
+    };
+  }
+};
+
+export const deleteFrontendUser = ({ userId }) => {
+  try {
+    const accounts = readAccounts();
+    const remainingAccounts = accounts.filter(
+      (account) => account.id !== userId,
+    );
+    if (remainingAccounts.length === accounts.length) {
+      return { success: false, error: "Account not found." };
+    }
+
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(remainingAccounts));
+
+    const rawSession = readAppStorageItem(SESSION_KEY);
+    if (rawSession) {
+      const session = JSON.parse(rawSession);
+      if (session?.id === userId) {
+        removeAppStorageItem(SESSION_KEY);
+      }
+    }
+
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not delete the user. Please try again.",
+    };
+  }
 };
