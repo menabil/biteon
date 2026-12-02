@@ -29,8 +29,8 @@ export const Hero = () => {
       <Container className="hero-content relative z-10 flex items-center">
         <div className="hero-copy max-w-3xl">
           <span className="hero-eyebrow">
-            <i className="ri-sparkling-2-line" aria-hidden="true" />
-            A dining experience to remember
+            <i className="ri-sparkling-2-line" aria-hidden="true" />A dining
+            experience to remember
           </span>
           <h1 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
             Gather around
@@ -38,11 +38,13 @@ export const Hero = () => {
             <span>something</span> wonderful.
           </h1>
           <p>
-            Seasonal ingredients, a thoughtful pour, and the kind of welcome that makes you want to stay for one more course.
+            Seasonal ingredients, a thoughtful pour, and the kind of welcome
+            that makes you want to stay for one more course.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/menu" className="btn-brand hero-button">
-              Explore Menu <i className="ri-arrow-right-line" aria-hidden="true" />
+              Explore Menu{" "}
+              <i className="ri-arrow-right-line" aria-hidden="true" />
             </Link>
             <Link href="/reservation" className="btn-dark hero-button">
               Book a Table
@@ -65,7 +67,9 @@ export const Hero = () => {
             </div>
             <span>
               <strong>4.9/5</strong>
-              <span className="block text-xs text-white/60">Loved by 2,500+ foodies</span>
+              <span className="block text-xs text-white/60">
+                Loved by 2,500+ foodies
+              </span>
             </span>
             <span
               className="ml-1 flex gap-0.5 text-sm text-amber-300"
@@ -76,38 +80,6 @@ export const Hero = () => {
               <i className="ri-star-fill" />
               <i className="ri-star-fill" />
               <i className="ri-star-fill" />
-            </span>
-          </div>
-        </div>
-
-        <div className="hero-art relative mx-auto w-full max-w-[560px]">
-          <div className="hero-art-ring" />
-          <div className="hero-plate">
-            <Image
-              src={foodImages.hero}
-              alt="Freshly prepared healthy meal with greens and vegetables"
-              width={1100}
-              height={733}
-              sizes="(max-width: 768px) 100vw, 560px"
-              fetchPriority="high"
-            />
-          </div>
-          <div className="hero-float-card hero-float-left">
-            <span className="hero-float-icon">
-              <i className="ri-leaf-line" />
-            </span>
-            <span>
-              <strong>100% Fresh</strong>
-              <small>Locally sourced</small>
-            </span>
-          </div>
-          <div className="hero-float-card hero-float-right">
-            <span className="hero-float-icon warm">
-              <i className="ri-time-line" />
-            </span>
-            <span>
-              <strong>30 min</strong>
-              <small>Fast delivery</small>
             </span>
           </div>
         </div>
