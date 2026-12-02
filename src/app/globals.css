@@ -53,6 +53,7 @@ html.dark {
   --color-soft-danger: #fff0f2;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --shadow-soft: 0 12px 30px -16px rgba(24, 37, 31, 0.2);
   --shadow-card: 0 24px 55px -25px rgba(24, 37, 31, 0.24);
   --radius-4xl: 2rem;

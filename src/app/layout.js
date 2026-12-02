@@ -1,4 +1,4 @@
-import { Manrope, Bricolage_Grotesque } from "next/font/google";
+import { Manrope, Bricolage_Grotesque, Roboto_Mono } from "next/font/google";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
 import { BackToTop } from "@/components/ui/BackToTop";
@@ -17,6 +17,12 @@ const manrope = Manrope({
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const robotoMono = Roboto_Mono({
+  variable: "--font-roboto-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -102,7 +108,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${manrope.variable} ${bricolage.variable} ${robotoMono.variable} h-full antialiased`}
     >
       <head>
         <script
