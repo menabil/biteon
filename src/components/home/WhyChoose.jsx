@@ -16,7 +16,7 @@ export const WhyChoose = () => {
             <Reveal key={item.id} delay={index * 80}>
               <article className="h-full rounded-3xl bg-(--theme-surface)/80 p-8 text-center text-ink ring-1 ring-(--theme-border) transition duration-300 hover:-translate-y-1.5 hover:bg-(--theme-surface) dark:bg-ink/3 dark:text-ink dark:ring-(--theme-border) dark:hover:bg-ink/[0.07]">
                 <span
-                  className="mx-auto grid h-16 w-16 place-items-center rounded-3xl border border-brand-100 bg-brand-50 text-3xl text-brand-700"
+                  className="mx-auto grid h-16 w-16 place-items-center rounded-3xl border border-brand/40 bg-brand/10 text-3xl text-brand"
                 >
                   <i className={item.icon} />
                 </span>

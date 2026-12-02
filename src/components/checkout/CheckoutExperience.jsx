@@ -187,7 +187,7 @@ export const CheckoutExperience = () => {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href={`/order-tracking?orderId=${confirmedOrder.id}`}
-                  className="flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-6 py-3 text-xs font-bold text-white transition shadow-sm"
+                  className="btn-brand px-6 py-3 text-xs!"
                 >
                   <i className="ri-e-bike-2-fill text-base" /> Track Live
                   Delivery
@@ -204,7 +204,7 @@ export const CheckoutExperience = () => {
 
                 <Link
                   href="/dashboard"
-                  className="rounded-xl border border-(--theme-border) bg-transparent px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:text-ink dark:hover:bg-ink/5 transition"
+                  className="btn-outline px-5 py-3 text-xs!"
                 >
                   My Dashboard &rarr;
                 </Link>
