@@ -4,6 +4,10 @@ import { OrderExperience } from "@/components/order/OrderExperience";
 export const metadata = {
   title: { absolute: "Order Now | Biteon" },
   description: "Browse the Biteon menu and build your order.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 async function OrderRouteContent({ searchParams }) {

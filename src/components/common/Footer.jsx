@@ -13,18 +13,6 @@ const socials = [
     label: "Facebook",
     href: siteConfig.links.facebook,
   },
-  { icon: "ri-twitter-fill", label: "Twitter", href: siteConfig.links.twitter },
-  {
-    icon: "ri-linkedin-box-fill",
-    label: "LinkedIn",
-    href: siteConfig.links.linkedin,
-  },
-  {
-    icon: "ri-instagram-fill",
-    label: "Instagram",
-    href: siteConfig.links.instagram,
-  },
-  { icon: "ri-youtube-fill", label: "YouTube", href: siteConfig.links.youtube },
 ];
 
 export const Footer = () => {
@@ -188,7 +176,7 @@ export const Footer = () => {
 
             <div className="mt-4 space-y-2">
               <a
-                href={`tel:${siteConfig.contact.phone}`}
+                href={`tel:${siteConfig.contact.phone.replace(/[^\d+]/g, "")}`}
                 className="flex items-center gap-2 text-sm text-white/80 transition hover:text-brand"
               >
                 <i className="ri-phone-line text-brand" />

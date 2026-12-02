@@ -10,6 +10,12 @@ export const metadata = {
   title: { absolute: "About Us | Biteon" },
   description:
     "Learn more about Biteon, our team, history and our love for fresh culinary craft.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    url: "/about",
+  },
 };
 
 export default function AboutPage() {

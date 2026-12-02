@@ -164,7 +164,7 @@ export const ContactExperience = () => {
                       onChange={(e) =>
                         setForm({ ...form, phone: e.target.value })
                       }
-                      placeholder="e.g. +1 415-555-1234"
+                      placeholder="e.g. +880 1791-655368"
                       className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-brand-300"
                     />
                   </div>
@@ -297,26 +297,10 @@ export const ContactExperience = () => {
                 <div className="mt-4 divide-y divide-ink/5 text-xs dark:divide-white/5">
                   <div className="flex justify-between py-2.5">
                     <span className="text-ink-700/70 dark:text-white/60">
-                      Monday &ndash; Thursday
+                      Every day
                     </span>
                     <strong className="text-ink dark:text-white">
-                      10:00 AM &ndash; 10:00 PM
-                    </strong>
-                  </div>
-                  <div className="flex justify-between py-2.5">
-                    <span className="text-ink-700/70 dark:text-white/60">
-                      Friday &ndash; Saturday
-                    </span>
-                    <strong className="text-ink dark:text-white">
-                      09:00 AM &ndash; 11:30 PM
-                    </strong>
-                  </div>
-                  <div className="flex justify-between py-2.5">
-                    <span className="text-ink-700/70 dark:text-white/60">
-                      Sunday Brunch &amp; Dinner
-                    </span>
-                    <strong className="text-ink dark:text-white">
-                      10:00 AM &ndash; 10:00 PM
+                      Open 24 hours
                     </strong>
                   </div>
                 </div>
@@ -329,10 +313,10 @@ export const ContactExperience = () => {
                     <i className="ri-map-pin-2-fill" />
                   </span>
                   <strong className="mt-2 block font-display text-sm font-bold text-ink dark:text-white">
-                    Biteon Flagship Restaurant
+                    Biteon
                   </strong>
                   <p className="mt-0.5 text-[11px] text-ink-700/70 dark:text-white/60">
-                    Mason City, IA &bull; Valet parking available
+                    Dhaka 1215, Bangladesh
                   </p>
                 </div>
               </div>

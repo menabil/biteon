@@ -22,13 +22,76 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      inLanguage: "en-US",
+      publisher: {
+        "@id": `${siteConfig.url}/#organization`,
+      },
+    },
+    {
+      "@type": "Restaurant",
+      "@id": `${siteConfig.url}/#restaurant`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+      telephone: siteConfig.contact.phone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dhaka",
+        addressRegion: "Dhaka",
+        postalCode: "1215",
+        addressCountry: "BD",
+      },
+      openingHours: ["Mo-Su 00:00-23:59"],
+      acceptsReservations: true,
+      hasMenu: `${siteConfig.url}/menu`,
+      sameAs: [siteConfig.links.facebook],
+    },
+  ],
+};
+
 /** @type {import('next').Metadata} */
 export const metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
+    default: "Biteon | Restaurant Menu, Reservations & Online Ordering",
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: siteConfig.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport = {
@@ -43,6 +106,12 @@ export default function RootLayout({ children }) {
       className={`${manrope.variable} ${bricolage.variable} h-full antialiased`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

@@ -3,8 +3,9 @@
  */
 export const siteConfig = {
   name: "Biteon",
+  url: "https://biteon.vercel.app",
   description:
-    "Discover Biteon's fresh menu, reserve a table, and order your favorite meals for pickup or delivery.",
+    "Explore Biteon's restaurant menu, meet the team, reserve a table, and order meals online.",
   copyrightYear: 2026,
   navLinks: [
     { label: "Home", href: "/" },
@@ -14,16 +15,12 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   links: {
-    facebook: "https://www.facebook.com/biteon",
-    twitter: "https://twitter.com/biteon",
-    instagram: "https://www.instagram.com/biteon",
-    linkedin: "https://www.linkedin.com/company/biteon",
-    youtube: "https://www.youtube.com/@biteon",
+    facebook: "https://www.facebook.com/menabil.dev",
   },
   contact: {
-    phone: "+1 415-555-1234",
+    phone: "+880 1791-655368",
     email: "contact@biteon.com",
-    address: "3667 Nutters Washington Barn, Way Mason City, IA 50401",
-    hours: ["Monday - Sunday", "8:00am - 11:00pm"],
+    address: "Dhaka 1215, Bangladesh",
+    hours: ["Every day", "Open 24 hours"],
   },
 };

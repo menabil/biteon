@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useStore } from "@/context/StoreContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { ReceiptModal } from "@/components/checkout/ReceiptModal";
+import { siteConfig } from "@/constants/site";
 
 export const CheckoutExperience = () => {
   const { user, isAuthenticated, mounted } = useAuth();
@@ -70,7 +71,7 @@ export const CheckoutExperience = () => {
       ? `${formData.address}${formData.city ? `, ${formData.city}` : ""}${
           formData.zip ? ` - ${formData.zip}` : ""
         }`
-      : "Pickup at Biteon Restaurant Counter (3667 Nutters Washington Barn, IA)";
+      : `Pickup at Biteon Restaurant Counter (${siteConfig.contact.address})`;
 
   const handleSubmitOrder = (e) => {
     e.preventDefault();

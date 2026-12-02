@@ -9,6 +9,12 @@ export const metadata = {
   title: { absolute: "Meet Our Chefs | Biteon" },
   description:
     "Meet the world-class culinary artists, pastry masters, and executive chefs at Biteon.",
+  alternates: {
+    canonical: "/chefs",
+  },
+  openGraph: {
+    url: "/chefs",
+  },
 };
 
 const chefDetails = [

@@ -6,6 +6,12 @@ export const metadata = {
   title: { absolute: "Book a Table & Seating Zones | Biteon" },
   description:
     "Reserve your dining table at Biteon. Select outdoor patio, window corner, or VIP lounge with customized anniversary and birthday decoration notes.",
+  alternates: {
+    canonical: "/reservation",
+  },
+  openGraph: {
+    url: "/reservation",
+  },
 };
 
 const guidelines = [

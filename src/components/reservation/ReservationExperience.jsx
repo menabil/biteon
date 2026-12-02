@@ -197,7 +197,7 @@ export const ReservationExperience = () => {
 
   // WhatsApp confirmation url
   const getWhatsAppBookingUrl = (res) => {
-    const cleanPhone = (siteConfig.contact.phone || "+1 415-555-1234").replace(/[^\d]/g, "");
+    const cleanPhone = siteConfig.contact.phone.replace(/[^\d]/g, "");
     const msg = [
       `🏛️ *TABLE RESERVATION - BITEON RESTAURANT*`,
       `🔖 *Booking ID:* ${res.id}`,
