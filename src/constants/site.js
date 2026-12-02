@@ -19,7 +19,7 @@ export const siteConfig = {
   },
   contact: {
     phone: "+880 1791-655368",
-    email: "contact@biteon.com",
+    email: "mr.nabil.dev@gmail.com",
     address: "Dhaka 1215, Bangladesh",
     hours: ["Every day", "Open 24 hours"],
   },

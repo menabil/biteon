@@ -17,7 +17,7 @@ export const Discover = () => (
           alt="A Biteon chef preparing a dish with care"
         />
         <div className="story-portrait-note">
-          <span className="story-portrait-mark">R</span>
+          <span className="story-portrait-mark">B</span>
           <span>
             <strong>Rooted in good company</strong>
             <small>Thoughtful dining, every day</small>
@@ -62,7 +62,7 @@ export const Discover = () => (
       </Reveal>
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal className="about-photo-wrap">
-          <SafeImage src={foodImages.restaurant} alt="Warm and welcoming Reshto dining room" />
+          <SafeImage src={foodImages.restaurant} alt="Warm and welcoming Biteon dining room" />
           <div className="about-photo-note dark:bg-[#15241d]/90 dark:border-white/10 dark:text-white">
             <span className="about-note-icon dark:bg-white/10 dark:text-brand-300">
               <i className="ri-restaurant-2-line" />
@@ -78,7 +78,7 @@ export const Discover = () => (
             <i className="ri-leaf-line" /> Made With Care
           </span>
           <h3 className="mt-5 font-display text-3xl font-extrabold leading-tight text-ink dark:text-white md:text-4xl">
-            Good food, <span className="text-brand dark:text-brand-300">good mood</span> &mdash; that&apos;s the Reshto way.
+            Good food, <span className="text-brand dark:text-brand-300">good mood</span> &mdash; that&apos;s the Biteon way.
           </h3>
           <p className="mt-5 leading-7 text-ink-700/65 dark:text-white/60">
             We believe a great meal begins with ingredients you can feel good about. Our kitchen brings together honest produce, bold flavors, and the warmth of a meal shared with friends.

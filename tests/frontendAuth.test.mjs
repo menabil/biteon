@@ -27,7 +27,7 @@ test("admin demo registration hashes the password and supports sign-in", async (
   const password = "local-demo-password";
   const registration = await registerFrontendAccount({
     name: "Biteon Admin",
-    email: " BITEON@gmail.com ",
+    email: " MR.NABIL.DEV@GMAIL.COM ",
     phone: "",
     password,
   });
@@ -45,7 +45,7 @@ test("admin demo registration hashes the password and supports sign-in", async (
   );
 
   const rejectedLogin = await loginFrontendAccount({
-    email: "biteon@gmail.com",
+    email: "mr.nabil.dev@gmail.com",
     password: "incorrect-password",
   });
   assert.equal(rejectedLogin.success, false);
@@ -54,7 +54,7 @@ test("admin demo registration hashes the password and supports sign-in", async (
   assert.equal(restoreFrontendSession(), null);
 
   const login = await loginFrontendAccount({
-    email: "biteon@gmail.com",
+    email: "mr.nabil.dev@gmail.com",
     password,
   });
   assert.equal(login.success, true);

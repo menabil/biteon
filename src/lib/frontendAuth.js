@@ -1,6 +1,6 @@
 const ACCOUNTS_KEY = "reshto-auth-accounts-v1";
 const SESSION_KEY = "reshto-user";
-const ADMIN_EMAIL = "biteon@gmail.com";
+const ADMIN_EMAIL = "mr.nabil.dev@gmail.com";
 const PASSWORD_ITERATIONS = 210000;
 
 const getRoleForEmail = (email) =>
