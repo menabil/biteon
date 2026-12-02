@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+:root {
+  --theme-page: #f7f4ed;
+  --theme-surface: #fffdf8;
+  --theme-text: #18251f;
+  --theme-text-muted: #4c574f;
+  --theme-text-strong: #263a30;
+  --theme-border: rgba(24, 37, 31, 0.12);
+  --theme-overlay: #000;
+  --theme-brand: #a76f30;
+  --theme-brand-soft: #f7f1e7;
+  --theme-brand-strong: #684222;
+  --theme-brand-bright: #a76f30;
+  --theme-brand-gradient-start: #875528;
+  --theme-button-text: #fff;
+}
+
+html.dark {
+  --theme-page: #0c1612;
+  --theme-surface: #1a1816;
+  --theme-text: #e5ede8;
+  --theme-text-muted: #aab8ae;
+  --theme-text-strong: #f2f6f3;
+  --theme-border: rgba(255, 255, 255, 0.12);
+  --theme-overlay: #000;
+  --theme-brand: #a76f30;
+  --theme-brand-soft: #263a30;
+  --theme-brand-strong: #ead4af;
+  --theme-brand-bright: #d3ad70;
+  --theme-brand-gradient-start: #875528;
+  --theme-button-text: #fff;
+}
+
 @theme {
   --color-brand-50: #f7f1e7;
   --color-brand-100: #eee1c8;
@@ -11,11 +43,11 @@
   --color-brand-700: #875528;
   --color-brand-800: #684222;
   --color-brand-900: #4a321f;
-  --color-brand: #a76f30;
-  --color-ink: #18251f;
-  --color-ink-700: #4c574f;
-  --color-ink-800: #263a30;
-  --color-soft-primary: #f7f1e7;
+  --color-brand: var(--theme-brand);
+  --color-ink: var(--theme-text);
+  --color-ink-700: var(--theme-text-muted);
+  --color-ink-800: var(--theme-text-strong);
+  --color-soft-primary: var(--theme-brand-soft);
   --color-soft-success: #e9f5ed;
   --color-soft-warning: #fff4e2;
   --color-soft-danger: #fff0f2;

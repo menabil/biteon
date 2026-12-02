@@ -63,7 +63,7 @@ export const ContactExperience = () => {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
             {/* Contact Form */}
-            <div className="h-fit self-start rounded-4xl border border-ink/10 bg-white p-8 shadow-xl dark:border-white/10 dark:bg-[#1e1c1a] sm:p-10">
+            <div className="h-fit self-start rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-xl dark:border-white/10 dark:bg-[#1e1c1a] sm:p-10">
               <span className="section-pill dark:bg-brand-900/40 dark:text-brand-300">
                 <i className="ri-chat-smile-2-line" /> Send a Note
               </span>
@@ -233,7 +233,7 @@ export const ContactExperience = () => {
 
             {/* Info Cards & Hours */}
             <div className="flex flex-col gap-6">
-              <div className="rounded-4xl border border-ink/10 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
                 <h3 className="font-display text-xl font-bold text-ink dark:text-white">
                   Direct Contact
                 </h3>
@@ -290,7 +290,7 @@ export const ContactExperience = () => {
               </div>
 
               {/* Hours Card */}
-              <div className="rounded-4xl border border-ink/10 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
                 <h3 className="font-display text-xl font-bold text-ink dark:text-white">
                   Opening Hours
                 </h3>

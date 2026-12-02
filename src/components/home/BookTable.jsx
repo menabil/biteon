@@ -9,7 +9,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 
 const inputClass =
-  "w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-brand-300 focus:bg-white/15 dark:bg-black/25 dark:border-white/15";
+  "w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-brand-300 focus:bg-white/15 dark:bg-(--theme-overlay)/25 dark:border-white/15";
 const labelClass = "mb-2 block text-sm font-semibold text-white/90";
 
 export const BookTable = () => {

@@ -119,7 +119,7 @@ export const OrderTrackingExperience = () => {
         </section>
         <section className="bg-[#faf8f5] py-12 transition-colors duration-300 dark:bg-[#0f0e0d]">
           <Container className="max-w-2xl">
-            <div className="rounded-3xl border border-ink/10 bg-white p-6 text-center shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+            <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 text-center shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
               <p className="font-semibold text-ink dark:text-white">
                 {selectedOrderId
                   ? `No order found for #${selectedOrderId}.`
@@ -186,7 +186,7 @@ export const OrderTrackingExperience = () => {
         <Container className="max-w-4xl space-y-8">
           
           {/* Order Search & Selector Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-3xl border border-ink/10 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-3xl border border-ink/10 bg-(--theme-surface) p-4 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
             <form onSubmit={handleSearch} className="flex-1 flex items-center gap-2">
               <div className="relative flex-1">
                 <i className="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-700/50 dark:text-white/40" />
@@ -218,7 +218,7 @@ export const OrderTrackingExperience = () => {
                     setSelectedOrderId(e.target.value);
                     setSearchInput(e.target.value);
                   }}
-                  className="rounded-xl border border-ink/15 bg-white px-3 py-2 text-xs font-mono font-bold text-ink outline-none dark:border-white/15 dark:bg-[#22201d] dark:text-white"
+                  className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-2 text-xs font-mono font-bold text-ink outline-none dark:border-white/15 dark:bg-[#22201d] dark:text-white"
                 >
                   {customerOrders.map((o) => (
                     <option key={o.id} value={o.id}>
@@ -231,7 +231,7 @@ export const OrderTrackingExperience = () => {
           </div>
 
           {/* Live Tracking Card */}
-          <div className="overflow-hidden rounded-4xl border border-ink/10 bg-white shadow-xl dark:border-white/10 dark:bg-[#1a1816]">
+          <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-xl dark:border-white/10 dark:bg-[#1a1816]">
             
             {/* Order status summary */}
             <div className="bg-linear-to-r from-[#1c1a18] via-[#24211d] to-[#3a2916] p-6 md:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -310,7 +310,7 @@ export const OrderTrackingExperience = () => {
           </div>
 
           {/* Ordered Dishes & Invoice Summary Card */}
-          <div className="rounded-4xl border border-ink/10 bg-white p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
             <div className="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/10">
               <h3 className="font-display text-lg font-bold text-ink dark:text-white flex items-center gap-2">
                 <i className="ri-file-list-3-line text-brand" />

@@ -77,7 +77,7 @@ export const CartDrawer = () => {
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300 animate-in fade-in"
+        className="fixed inset-0 bg-(--theme-overlay)/60 backdrop-blur-xs transition-opacity duration-300 animate-in fade-in"
         onClick={closeCart}
         aria-hidden="true"
       />
@@ -180,7 +180,7 @@ export const CartDrawer = () => {
               cartItems.map((item) => (
                 <div
                   key={item.cartId}
-                  className="flex items-center gap-3 rounded-2xl border border-ink/8 bg-white p-3 shadow-xs transition hover:border-brand/40 dark:border-white/10 dark:bg-[#22201d]"
+                  className="flex items-center gap-3 rounded-2xl border border-ink/8 bg-(--theme-surface) p-3 shadow-xs transition hover:border-brand/40 dark:border-white/10 dark:bg-[#22201d]"
                 >
                   <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-ink/5 dark:bg-white/5">
                     <SafeImage
@@ -204,7 +204,7 @@ export const CartDrawer = () => {
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.cartId, -1)}
-                          className="grid h-5 w-5 place-items-center rounded text-xs text-ink hover:bg-white dark:text-white dark:hover:bg-white/10"
+                          className="grid h-5 w-5 place-items-center rounded text-xs text-ink hover:bg-(--theme-surface) dark:text-white dark:hover:bg-white/10"
                           aria-label="Decrease quantity"
                         >
                           <i className="ri-subtract-line" />
@@ -215,7 +215,7 @@ export const CartDrawer = () => {
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.cartId, 1)}
-                          className="grid h-5 w-5 place-items-center rounded text-xs text-ink hover:bg-white dark:text-white dark:hover:bg-white/10"
+                          className="grid h-5 w-5 place-items-center rounded text-xs text-ink hover:bg-(--theme-surface) dark:text-white dark:hover:bg-white/10"
                           aria-label="Increase quantity"
                         >
                           <i className="ri-add-line" />
@@ -263,7 +263,7 @@ export const CartDrawer = () => {
             {/* Quick Coupons Section */}
             {cartCount > 0 && (
               <div className="pt-2">
-                <div className="rounded-2xl border border-ink/10 bg-white p-3.5 dark:border-white/10 dark:bg-[#22201d]">
+                <div className="rounded-2xl border border-ink/10 bg-(--theme-surface) p-3.5 dark:border-white/10 dark:bg-[#22201d]">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-ink dark:text-white flex items-center gap-1.5">
                       <i className="ri-ticket-2-line text-brand" /> Promo Coupon
@@ -328,7 +328,7 @@ export const CartDrawer = () => {
 
           {/* Drawer Footer & Actions */}
           {cartCount > 0 && (
-            <div className="border-t border-ink/10 bg-white p-5 dark:border-white/10 dark:bg-[#1e1c1a]">
+            <div className="border-t border-ink/10 bg-(--theme-surface) p-5 dark:border-white/10 dark:bg-[#1e1c1a]">
               {/* Cost Summary */}
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-ink-700 dark:text-white/70">

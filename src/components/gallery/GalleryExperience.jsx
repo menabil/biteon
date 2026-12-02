@@ -123,7 +123,7 @@ export const GalleryExperience = () => {
               className={`rounded-full px-5 py-2.5 text-xs font-bold transition ${
                 activeTab === tab.key
                   ? "bg-brand text-white shadow-md dark:bg-brand dark:text-[#171512]"
-                  : "border border-ink/10 bg-white text-ink-700/80 hover:bg-brand/10 hover:text-brand dark:border-white/10 dark:bg-[#1e1c1a] dark:text-white/70 dark:hover:bg-white/10"
+                  : "border border-ink/10 bg-(--theme-surface) text-ink-700/80 hover:bg-brand/10 hover:text-brand dark:border-white/10 dark:bg-[#1e1c1a] dark:text-white/70 dark:hover:bg-white/10"
               }`}
             >
               {tab.label}
@@ -137,9 +137,9 @@ export const GalleryExperience = () => {
             <div
               key={item.id}
               onClick={() => setSelectedPhoto(item)}
-              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-[#1e1c1a]"
+              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-[#1e1c1a]"
             >
-              <div className="relative aspect-4/3 overflow-hidden bg-black/5">
+              <div className="relative aspect-4/3 overflow-hidden bg-(--theme-overlay)/5">
                 <SafeImage
                   src={item.image}
                   alt={item.title}
@@ -169,17 +169,17 @@ export const GalleryExperience = () => {
         {/* Lightbox Modal */}
         {selectedPhoto ? (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-(--theme-overlay)/80 p-4 backdrop-blur-md"
             onClick={() => setSelectedPhoto(null)}
           >
             <div
-              className="relative max-w-3xl overflow-hidden rounded-4xl bg-white shadow-2xl dark:bg-[#1e1c1a]"
+              className="relative max-w-3xl overflow-hidden rounded-4xl bg-(--theme-surface) shadow-2xl dark:bg-[#1e1c1a]"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setSelectedPhoto(null)}
-                className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black"
+                className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-(--theme-overlay)/60 text-white transition hover:bg-(--theme-overlay)"
               >
                 <i className="ri-close-line text-xl" />
               </button>

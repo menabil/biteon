@@ -30,7 +30,7 @@ export const AdminMenuManagement = ({
                 placeholder="Search dish title..."
                 value={menuSearch}
                 onChange={(e) => setMenuSearch(e.target.value)}
-                className="w-full rounded-xl border border-ink/15 bg-white py-2 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-2 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
               />
             </div>
 
@@ -38,7 +38,7 @@ export const AdminMenuManagement = ({
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="rounded-xl border border-ink/15 bg-white px-3 py-2 text-sm text-ink outline-none dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+              className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-2 text-sm text-ink outline-none dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
             >
               <option value="all">All Categories</option>
               {menuTabs.map((t) => (

@@ -95,7 +95,7 @@ export default function ChefsPage() {
             {chefDetails.map((chef, idx) => (
               <article
                 key={chef.id}
-                className="overflow-hidden rounded-4xl border border-ink/10 bg-white shadow-md transition hover:shadow-xl dark:border-white/10 dark:bg-[#1e1c1a]"
+                className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-md transition hover:shadow-xl dark:border-white/10 dark:bg-[#1e1c1a]"
               >
                 <div className="grid sm:grid-cols-[.95fr_1.05fr]">
                   <div className="relative min-h-70 sm:min-h-full">
@@ -104,7 +104,7 @@ export default function ChefsPage() {
                       alt={chef.name}
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute bottom-3 left-3 rounded-xl bg-black/60 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                    <span className="absolute bottom-3 left-3 rounded-xl bg-(--theme-overlay)/60 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
                       {chef.experience}
                     </span>
                   </div>
@@ -168,7 +168,7 @@ export default function ChefsPage() {
               {philosophyPoints.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-ink/10 bg-white p-7 text-center shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]"
+                  className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-7 text-center shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]"
                 >
                   <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand/10 text-2xl text-brand dark:bg-brand/20 dark:text-brand-300">
                     <i className={item.icon} />

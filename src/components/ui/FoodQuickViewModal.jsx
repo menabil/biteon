@@ -82,18 +82,18 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-xs animate-in fade-in sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-(--theme-overlay)/75 p-3 backdrop-blur-xs animate-in fade-in sm:p-6"
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-4xl border border-ink/10 bg-white text-ink shadow-2xl dark:border-white/10 dark:bg-[#1a1816] sm:max-h-[calc(100dvh-3rem)]">
+      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) text-ink shadow-2xl dark:border-white/10 dark:bg-[#1a1816] sm:max-h-[calc(100dvh-3rem)]">
         
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close food quick view"
-          className="absolute right-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur-md hover:bg-black/60 transition"
+          className="absolute right-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-full bg-(--theme-overlay)/40 text-white backdrop-blur-md hover:bg-(--theme-overlay)/60 transition"
         >
           <i className="ri-close-line text-xl" />
         </button>
@@ -270,7 +270,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                   value={reviewAuthor}
                   onChange={(e) => setReviewAuthor(e.target.value)}
                   placeholder="Your Name (e.g. Ayesha Rahman)"
-                  className="w-full rounded-xl border border-ink/15 bg-white dark:bg-[#1a1816] px-3 py-1.5 text-xs outline-none focus:border-brand"
+                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) dark:bg-[#1a1816] px-3 py-1.5 text-xs outline-none focus:border-brand"
                 />
 
                 <textarea
@@ -278,7 +278,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="How was the flavor, texture, and presentation? Share your thoughts..."
                   rows={2}
-                  className="w-full rounded-xl border border-ink/15 bg-white dark:bg-[#1a1816] px-3 py-2 text-xs outline-none focus:border-brand"
+                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) dark:bg-[#1a1816] px-3 py-2 text-xs outline-none focus:border-brand"
                   required
                 />
 
@@ -333,7 +333,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
           {/* Quantity Selector */}
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-ink dark:text-white">{t("modal.qty", "Qty:")}</span>
-            <div className="flex items-center gap-1 rounded-xl border border-ink/15 bg-white p-1 dark:border-white/15 dark:bg-[#1a1816]">
+            <div className="flex items-center gap-1 rounded-xl border border-ink/15 bg-(--theme-surface) p-1 dark:border-white/15 dark:bg-[#1a1816]">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}

@@ -136,7 +136,7 @@ export default function RootLayout({ children }) {
           href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-[#f7f4ed] text-ink transition-colors duration-300 dark:bg-[#0c1612] dark:text-[#e5ede8]">
+      <body className="flex min-h-screen flex-col bg-(--theme-page) text-(--theme-text) transition-colors duration-300">
         <ThemeProvider>
           <AuthProvider>
             <StoreProvider>

@@ -123,7 +123,7 @@ export const CheckoutExperience = () => {
 
         <div className="min-h-screen bg-[#faf8f5] pb-24 pt-32 transition-colors duration-300 dark:bg-[#0f0e0d] dark:text-[#f5f5f4]">
           <Container className="max-w-3xl">
-            <div className="overflow-hidden rounded-4xl border border-ink/10 bg-white p-8 text-center shadow-2xl dark:border-white/10 dark:bg-[#1a1816] md:p-12">
+            <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 text-center shadow-2xl dark:border-white/10 dark:bg-[#1a1816] md:p-12">
               <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-emerald-500/10 text-4xl text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
                 <i className="ri-checkbox-circle-fill" />
               </span>
@@ -222,7 +222,7 @@ export const CheckoutExperience = () => {
     return (
       <div className="min-h-screen bg-[#faf8f5] pb-24 pt-36 transition-colors duration-300 dark:bg-[#0f0e0d] dark:text-[#f5f5f4]">
         <Container className="max-w-md text-center">
-          <div className="rounded-4xl border border-ink/10 bg-white p-8 shadow-xl dark:border-white/10 dark:bg-[#1a1816]">
+          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-xl dark:border-white/10 dark:bg-[#1a1816]">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand/10 text-3xl text-brand dark:bg-white/5 dark:text-brand-300">
               <i className="ri-shopping-cart-2-line" />
             </span>
@@ -264,7 +264,7 @@ export const CheckoutExperience = () => {
     return (
       <div className="min-h-screen bg-[#faf8f5] pb-24 pt-36 transition-colors duration-300 dark:bg-[#0f0e0d] dark:text-[#f5f5f4]">
         <Container className="max-w-md text-center">
-          <div className="rounded-4xl border border-ink/10 bg-white p-8 shadow-xl dark:border-white/10 dark:bg-[#1a1816]">
+          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-xl dark:border-white/10 dark:bg-[#1a1816]">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand/10 text-3xl text-brand dark:bg-white/5 dark:text-brand-300">
               <i className="ri-user-line" />
             </span>
@@ -331,7 +331,7 @@ export const CheckoutExperience = () => {
                 className="space-y-6"
               >
                 {/* 1. Fulfillment Type (Delivery vs Pickup) */}
-                <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                   <h2 className="font-display text-lg font-bold text-ink dark:text-white flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">
                       1
@@ -377,7 +377,7 @@ export const CheckoutExperience = () => {
                 </div>
 
                 {/* 2. Customer Contact Information */}
-                <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                   <h2 className="font-display text-lg font-bold text-ink dark:text-white flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">
                       2
@@ -428,7 +428,7 @@ export const CheckoutExperience = () => {
 
                 {/* 3. Delivery Address (Visible only for delivery) */}
                 {orderType === "Delivery" && (
-                  <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+                  <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                     <h2 className="font-display text-lg font-bold text-ink dark:text-white flex items-center gap-2">
                       <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">
                         3
@@ -485,7 +485,7 @@ export const CheckoutExperience = () => {
                 )}
 
                 {/* 4. Special Cooking Instructions */}
-                <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                   <h2 className="font-display text-lg font-bold text-ink dark:text-white flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">
                       {orderType === "Delivery" ? "4" : "3"}
@@ -506,7 +506,7 @@ export const CheckoutExperience = () => {
                 </div>
 
                 {/* 5. Payment Method */}
-                <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                   <h2 className="font-display text-lg font-bold text-ink dark:text-white flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">
                       {orderType === "Delivery" ? "5" : "4"}
@@ -569,7 +569,7 @@ export const CheckoutExperience = () => {
             <div className="lg:col-span-5">
               <aside className="sticky top-28 space-y-6">
                 {/* Cart Items List Card */}
-                <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                   <div className="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/10">
                     <h3 className="font-display text-base font-bold text-ink dark:text-white">
                       Order Summary ({cartCount})

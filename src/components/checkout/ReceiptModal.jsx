@@ -16,11 +16,11 @@ export const ReceiptModal = ({ order, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm animate-in fade-in sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-(--theme-overlay)/75 p-3 backdrop-blur-sm animate-in fade-in sm:p-5"
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white text-ink shadow-2xl dark:border-white/10 dark:bg-[#1a1816] dark:text-white sm:max-h-[calc(100dvh-2.5rem)] print:my-0 print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
+      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) text-ink shadow-2xl dark:border-white/10 dark:bg-[#1a1816] dark:text-white sm:max-h-[calc(100dvh-2.5rem)] print:my-0 print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
         {/* Top Control Bar (Hidden when printing) */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-ink/10 bg-[#faf8f5] px-4 py-3 dark:border-white/10 dark:bg-[#22201d] sm:px-6 sm:py-4 print:hidden">
           <div className="flex items-center gap-2">
@@ -246,7 +246,7 @@ export const ReceiptModal = ({ order, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="flex flex-1 items-center justify-center rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-ink/5 dark:border-white/15 dark:bg-[#1a1816] dark:text-white sm:flex-none"
+              className="flex flex-1 items-center justify-center rounded-xl border border-ink/15 bg-(--theme-surface) px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-ink/5 dark:border-white/15 dark:bg-[#1a1816] dark:text-white sm:flex-none"
             >
               Close
             </button>

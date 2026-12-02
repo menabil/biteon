@@ -239,7 +239,7 @@ export const ReservationExperience = () => {
         <Container className="max-w-4xl">
           {confirmedReservation ? (
             /* Celebration Success Card */
-            <div className="overflow-hidden rounded-4xl border border-ink/10 bg-white p-8 text-center shadow-2xl dark:border-white/10 dark:bg-[#1a1816] md:p-12 animate-in fade-in">
+            <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 text-center shadow-2xl dark:border-white/10 dark:bg-[#1a1816] md:p-12 animate-in fade-in">
               <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-emerald-500/10 text-4xl text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
                 <i className="ri-checkbox-circle-fill" />
               </span>
@@ -331,7 +331,7 @@ export const ReservationExperience = () => {
                 <button
                   type="button"
                   onClick={() => setConfirmedReservation(null)}
-                  className="rounded-xl border border-ink/15 bg-white px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-white/15 dark:bg-[#1a1816] dark:text-white transition"
+                  className="rounded-xl border border-ink/15 bg-(--theme-surface) px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-white/15 dark:bg-[#1a1816] dark:text-white transition"
                 >
                   Reserve Another Table
                 </button>
@@ -342,7 +342,7 @@ export const ReservationExperience = () => {
             <form onSubmit={handleSubmit} className="space-y-8">
               
               {/* STEP 1: SEATING ZONE & INTERACTIVE TABLE SELECTION */}
-              <div className="rounded-4xl border border-ink/10 bg-white p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-ink/10 pb-4 dark:border-white/10">
                   <div>
                     <h2 className="font-display text-xl font-bold text-ink dark:text-white flex items-center gap-2">
@@ -482,7 +482,7 @@ export const ReservationExperience = () => {
               </div>
 
               {/* STEP 2: PARTY SIZE, DATE & TIME */}
-              <div className="rounded-4xl border border-ink/10 bg-white p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                 <div className="border-b border-ink/10 pb-4 dark:border-white/10">
                   <h2 className="font-display text-xl font-bold text-ink dark:text-white flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">2</span>
@@ -569,7 +569,7 @@ export const ReservationExperience = () => {
               </div>
 
               {/* STEP 3: OCCASION & DECORATIVE ADD-ONS (Task 4.2) */}
-              <div className="rounded-4xl border border-ink/10 bg-white p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                 <div className="border-b border-ink/10 pb-4 dark:border-white/10">
                   <h2 className="font-display text-xl font-bold text-ink dark:text-white flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">3</span>
@@ -658,7 +658,7 @@ export const ReservationExperience = () => {
               </div>
 
               {/* STEP 4: GUEST CONTACT INFO */}
-              <div className="rounded-4xl border border-ink/10 bg-white p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
                 <div className="border-b border-ink/10 pb-4 dark:border-white/10">
                   <h2 className="font-display text-xl font-bold text-ink dark:text-white flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">4</span>

@@ -93,7 +93,7 @@ export const AboutContent = () => {
             </Link>
             <Link
               href="/order"
-              className="dietary-cta rounded-2xl border border-white/30 bg-black/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-black/20"
+              className="dietary-cta rounded-2xl border border-white/30 bg-(--theme-overlay)/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-(--theme-overlay)/20"
             >
               {t("menu.browseOrder", "Browse Order Catalog")}{" "}
               <i className="ri-shopping-bag-3-line" />
@@ -116,13 +116,13 @@ export const AboutContent = () => {
           <div className="mt-6 flex justify-center gap-4">
             <Link
               href="/reservation"
-              className="rounded-2xl bg-white px-6 py-3 text-sm font-bold text-ink shadow-lg transition hover:bg-white/90"
+              className="rounded-2xl bg-(--theme-surface) px-6 py-3 text-sm font-bold text-ink shadow-lg transition hover:bg-(--theme-surface)/90"
             >
               Reserve Your Table <i className="ri-calendar-line" />
             </Link>
             <Link
               href="/contact"
-              className="rounded-2xl border border-white/30 bg-black/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-black/20"
+              className="rounded-2xl border border-white/30 bg-(--theme-overlay)/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-(--theme-overlay)/20"
             >
               Get Directions &amp; Hours
             </Link>

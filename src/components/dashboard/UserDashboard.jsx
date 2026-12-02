@@ -127,11 +127,11 @@ export const UserDashboard = () => {
       {/* Client-Side Review & Rating Modal (Task 5.4) */}
       {reviewModalData && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-(--theme-overlay)/70 backdrop-blur-xs animate-in fade-in"
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl dark:bg-[#1a1816] dark:text-white border border-ink/10 dark:border-white/10">
+          <div className="relative w-full max-w-md rounded-3xl bg-(--theme-surface) p-6 shadow-2xl dark:bg-[#1a1816] dark:text-white border border-ink/10 dark:border-white/10">
             <button
               type="button"
               onClick={() => setReviewModalData(null)}
@@ -284,7 +284,7 @@ export const UserDashboard = () => {
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "orders"
                 ? "bg-brand text-white shadow-sm"
-                : "bg-white/60 text-ink-700 hover:bg-white dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
             }`}
           >
             <i className="ri-shopping-bag-3-line" /> My Orders ({userOrders.length})
@@ -296,7 +296,7 @@ export const UserDashboard = () => {
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "bookings"
                 ? "bg-brand text-white shadow-sm"
-                : "bg-white/60 text-ink-700 hover:bg-white dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
             }`}
           >
             <i className="ri-calendar-check-line" /> My Reservations ({userReservations.length})
@@ -308,7 +308,7 @@ export const UserDashboard = () => {
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "reviews"
                 ? "bg-brand text-white shadow-sm dark:text-[#171512]"
-                : "bg-white/60 text-ink-700 hover:bg-white dark:bg-[#1e1c1a] dark:text-white/70 dark:hover:bg-white/10"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#1e1c1a] dark:text-white/70 dark:hover:bg-white/10"
             }`}
           >
             <i className="ri-star-smile-line" /> My Reviews &amp; Ratings ({userReviews.length})
@@ -320,7 +320,7 @@ export const UserDashboard = () => {
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "profile"
                 ? "bg-brand text-white shadow-sm"
-                : "bg-white/60 text-ink-700 hover:bg-white dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
             }`}
           >
             <i className="ri-user-settings-line" /> Account Settings
@@ -635,7 +635,7 @@ export const UserDashboard = () => {
                     value={user.name}
                     required
                     onChange={(e) => setProfileDraft({ ...user, name: e.target.value })}
-                    className="w-full rounded-xl border border-ink/15 bg-white p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                    className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
                   />
                 </div>
                 <div>
@@ -647,7 +647,7 @@ export const UserDashboard = () => {
                     value={user.email}
                     required
                     onChange={(e) => setProfileDraft({ ...user, email: e.target.value })}
-                    className="w-full rounded-xl border border-ink/15 bg-white p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                    className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
                   />
                 </div>
               </div>
@@ -660,7 +660,7 @@ export const UserDashboard = () => {
                   type="tel"
                   value={user.phone || ""}
                   onChange={(e) => setProfileDraft({ ...user, phone: e.target.value })}
-                  className="w-full rounded-xl border border-ink/15 bg-white p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
                 />
               </div>
 
@@ -672,7 +672,7 @@ export const UserDashboard = () => {
                   type="text"
                   value={user.address || ""}
                   onChange={(e) => setProfileDraft({ ...user, address: e.target.value })}
-                  className="w-full rounded-xl border border-ink/15 bg-white p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
                 />
               </div>
 

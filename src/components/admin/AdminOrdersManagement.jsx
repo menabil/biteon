@@ -30,7 +30,7 @@ export const AdminOrdersManagement = ({
 
             {/* Filter & Search Toolbar (Task 5.3) */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-2 rounded-xl border border-ink/15 bg-white px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-[#171614] dark:text-white">
+              <div className="flex items-center gap-2 rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-[#171614] dark:text-white">
                 <i className="ri-search-line text-ink-700/60 dark:text-white/40" />
                 <input
                   type="text"
@@ -53,7 +53,7 @@ export const AdminOrdersManagement = ({
               <select
                 value={orderStatusFilter}
                 onChange={(e) => setOrderStatusFilter(e.target.value)}
-                className="rounded-xl border border-ink/15 bg-white px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-white/15 dark:bg-[#171614] dark:text-white"
+                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-white/15 dark:bg-[#171614] dark:text-white"
               >
                 <option value="all">All Statuses</option>
                 <option value="Preparing">Preparing</option>
@@ -145,7 +145,7 @@ export const AdminOrdersManagement = ({
                             onChange={(e) =>
                               updateOrderStatus(ord.id, e.target.value)
                             }
-                            className="rounded-lg border border-ink/15 bg-white px-2.5 py-1 text-xs font-bold text-ink outline-none dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                            className="rounded-lg border border-ink/15 bg-(--theme-surface) px-2.5 py-1 text-xs font-bold text-ink outline-none dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
                           >
                             <option value="Pending">Pending</option>
                             <option value="Preparing">Preparing</option>
@@ -155,7 +155,7 @@ export const AdminOrdersManagement = ({
                           <button
                             type="button"
                             onClick={() => setSelectedOrderReceipt(ord)}
-                            className="grid h-7 w-7 place-items-center rounded-lg border border-ink/15 bg-white text-xs font-bold text-ink hover:bg-ink/5 dark:border-white/15 dark:bg-[#2c2925] dark:text-white transition"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-ink/15 bg-(--theme-surface) text-xs font-bold text-ink hover:bg-ink/5 dark:border-white/15 dark:bg-[#2c2925] dark:text-white transition"
                             title="Print Invoice / View Receipt"
                           >
                             <i className="ri-printer-line" />

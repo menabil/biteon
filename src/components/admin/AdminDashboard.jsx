@@ -308,7 +308,7 @@ export const AdminDashboard = () => {
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "overview"
                 ? "bg-brand text-white shadow-sm"
-                : "bg-white/60 text-ink-700 hover:bg-white dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
             }`}
           >
             <i className="ri-dashboard-3-line" /> Overview
@@ -319,7 +319,7 @@ export const AdminDashboard = () => {
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "menu"
                 ? "bg-brand text-white shadow-sm"
-                : "bg-white/60 text-ink-700 hover:bg-white dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
             }`}
           >
             <i className="ri-restaurant-line" /> Menu Management (
@@ -331,7 +331,7 @@ export const AdminDashboard = () => {
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "orders"
                 ? "bg-brand text-white shadow-sm"
-                : "bg-white/60 text-ink-700 hover:bg-white dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
             }`}
           >
             <i className="ri-list-check-2" /> Orders ({orders.length})
@@ -342,7 +342,7 @@ export const AdminDashboard = () => {
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "reservations"
                 ? "bg-brand text-white shadow-sm"
-                : "bg-white/60 text-ink-700 hover:bg-white dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
             }`}
           >
             <i className="ri-calendar-check-line" /> Bookings &amp; Tables (

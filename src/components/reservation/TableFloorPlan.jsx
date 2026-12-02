@@ -68,7 +68,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition ${
             activeFilter === "ALL"
               ? "bg-brand text-white shadow-xs"
-              : "border border-ink/10 bg-white text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
           }`}
         >
           All Floor ({RESTAURANT_TABLES.length} Tables)
@@ -79,7 +79,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition flex items-center gap-1 ${
             activeFilter === "Outdoor Garden Patio"
               ? "bg-brand text-white shadow-xs"
-              : "border border-ink/10 bg-white text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
           }`}
         >
           <i className="ri-leaf-line" /> Garden Patio
@@ -90,7 +90,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition flex items-center gap-1 ${
             activeFilter === "Romantic Window Corner"
               ? "bg-brand text-white shadow-xs"
-              : "border border-ink/10 bg-white text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
           }`}
         >
           <i className="ri-heart-line" /> Window Corner
@@ -101,7 +101,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition flex items-center gap-1 ${
             activeFilter === "Indoor Grand Dining"
               ? "bg-brand text-white shadow-xs"
-              : "border border-ink/10 bg-white text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
           }`}
         >
           <i className="ri-hotel-line" /> Grand Dining
@@ -112,7 +112,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition flex items-center gap-1 ${
             activeFilter === "Private VIP Lounge"
               ? "bg-brand text-white shadow-xs"
-              : "border border-ink/10 bg-white text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
           }`}
         >
           <i className="ri-vip-crown-line" /> VIP Lounge
@@ -120,7 +120,7 @@ export const TableFloorPlan = ({
       </div>
 
       {/* Restaurant Architecture Map Grid */}
-      <div className="relative mt-3 overflow-hidden rounded-2xl border border-ink/10 bg-white/70 p-4 dark:border-white/10 dark:bg-[#181614] backdrop-blur-xs">
+      <div className="relative mt-3 overflow-hidden rounded-2xl border border-ink/10 bg-(--theme-surface)/70 p-4 dark:border-white/10 dark:bg-[#181614] backdrop-blur-xs">
         
         {/* Landmarks Banner */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-2 dark:border-white/5 text-[11px] text-ink-700/60 dark:text-white/40">
@@ -161,7 +161,7 @@ export const TableFloorPlan = ({
                     ? "cursor-not-allowed opacity-50 bg-rose-50/50 border border-rose-200/50 dark:bg-rose-950/10 dark:border-rose-900/20"
                     : isSelected
                     ? "cursor-pointer bg-brand/10 border-2 border-brand shadow-lg ring-4 ring-brand/20 dark:bg-brand/20 dark:border-brand-400"
-                    : "cursor-pointer bg-white border border-ink/10 hover:border-emerald-500 hover:shadow-md dark:bg-[#201d1a] dark:border-white/10 dark:hover:border-emerald-400"
+                    : "cursor-pointer bg-(--theme-surface) border border-ink/10 hover:border-emerald-500 hover:shadow-md dark:bg-[#201d1a] dark:border-white/10 dark:hover:border-emerald-400"
                 }`}
               >
                 {/* Table Top Header */}

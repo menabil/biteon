@@ -32,7 +32,7 @@ export const AdminReservationsManagement = ({
 
             {/* Filter & Search Toolbar (Task 5.3) */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-2 rounded-xl border border-ink/15 bg-white px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-[#171614] dark:text-white">
+              <div className="flex items-center gap-2 rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-[#171614] dark:text-white">
                 <i className="ri-search-line text-ink-700/60 dark:text-white/40" />
                 <input
                   type="text"
@@ -55,7 +55,7 @@ export const AdminReservationsManagement = ({
               <select
                 value={resZoneFilter}
                 onChange={(e) => setResZoneFilter(e.target.value)}
-                className="rounded-xl border border-ink/15 bg-white px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-white/15 dark:bg-[#171614] dark:text-white"
+                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-white/15 dark:bg-[#171614] dark:text-white"
               >
                 <option value="all">All Seating Zones</option>
                 <option value="Outdoor Garden Patio">Outdoor Patio</option>
@@ -67,7 +67,7 @@ export const AdminReservationsManagement = ({
               <select
                 value={resStatusFilter}
                 onChange={(e) => setResStatusFilter(e.target.value)}
-                className="rounded-xl border border-ink/15 bg-white px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-white/15 dark:bg-[#171614] dark:text-white"
+                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-white/15 dark:bg-[#171614] dark:text-white"
               >
                 <option value="all">All Statuses</option>
                 <option value="Confirmed">Confirmed</option>
