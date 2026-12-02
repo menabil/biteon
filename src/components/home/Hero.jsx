@@ -54,10 +54,13 @@ export const Hero = () => {
           <div className="hero-rating mt-8 flex items-center gap-3">
             <div className="flex -space-x-2" aria-hidden="true">
               {foodImages.chefs.slice(0, 3).map((image) => (
-                <img
+                <Image
                   key={image}
                   src={image}
                   alt=""
+                  width={36}
+                  height={36}
+                  sizes="36px"
                   className="h-9 w-9 rounded-full border-2 border-[#12231d] object-cover"
                   loading="lazy"
                 />
@@ -83,9 +86,12 @@ export const Hero = () => {
         <div className="hero-art relative mx-auto w-full max-w-[560px]">
           <div className="hero-art-ring" />
           <div className="hero-plate">
-            <img
+            <Image
               src={foodImages.hero}
               alt="Freshly prepared healthy meal with greens and vegetables"
+              width={1100}
+              height={733}
+              sizes="(max-width: 768px) 100vw, 560px"
               fetchPriority="high"
             />
           </div>
