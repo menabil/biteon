@@ -13,7 +13,7 @@ export default function ErrorBoundary({ error, reset }) {
   return (
     <div className="error-page flex flex-1 items-center justify-center px-4 pt-[120px] pb-[50px] md:pt-[132px]">
       <Container className="max-w-lg">
-        <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 text-center shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface) sm:p-10">
+        <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 text-center shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface) sm:p-10">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-rose-500/10 text-2xl text-rose-600 dark:text-rose-400">
             <i className="ri-error-warning-line" aria-hidden="true" />
           </span>

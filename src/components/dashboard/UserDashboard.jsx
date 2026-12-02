@@ -85,7 +85,7 @@ export const UserDashboard = () => {
     return (
       <div className="min-h-screen bg-(--theme-page) pb-20 pt-32 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink flex items-center justify-center">
         <Container className="max-w-md text-center">
-          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand/10 text-3xl text-brand">
               <i className="ri-user-smile-line" />
             </span>
@@ -130,7 +130,7 @@ export const UserDashboard = () => {
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-md rounded-3xl bg-(--theme-surface) p-6 shadow-2xl dark:bg-(--theme-surface) dark:text-ink border border-ink/10 dark:border-(--theme-border)">
+          <div className="relative w-full max-w-md rounded-3xl bg-(--theme-surface) p-6 shadow-2xl dark:bg-(--theme-surface) dark:text-ink border border-(--theme-border) dark:border-(--theme-border)">
             <button
               type="button"
               onClick={() => setReviewModalData(null)}
@@ -139,7 +139,7 @@ export const UserDashboard = () => {
               <i className="ri-close-line text-lg" />
             </button>
 
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-500/10 text-2xl text-amber-500">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-2xl text-brand">
               <i className="ri-star-smile-fill" />
             </span>
 
@@ -200,7 +200,7 @@ export const UserDashboard = () => {
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="How was the flavor, texture, warmth, and culinary presentation?..."
-                  className="w-full rounded-2xl border border-ink/15 bg-(--theme-surface) p-3 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink resize-none"
+                  className="w-full rounded-2xl border border-(--theme-border) bg-(--theme-surface) p-3 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink resize-none"
                 />
               </div>
 
@@ -213,7 +213,7 @@ export const UserDashboard = () => {
                   <button
                     type="button"
                     onClick={() => setReviewModalData(null)}
-                    className="rounded-xl border border-ink/15 px-4 py-2 text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:text-ink"
+                    className="rounded-xl border border-(--theme-border) px-4 py-2 text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:text-ink"
                   >
                     Cancel
                   </button>
@@ -232,7 +232,7 @@ export const UserDashboard = () => {
 
       <Container>
         {/* User Profile Header Card */}
-        <div className="relative mb-8 overflow-hidden rounded-4xl border border-ink/10 bg-linear-to-br from-[#171512] via-[#24211d] to-[#171512] p-6 text-white shadow-xl dark:border-(--theme-border) md:p-8">
+        <div className="relative mb-8 overflow-hidden rounded-4xl border border-(--theme-border) bg-linear-to-br from-[#171512] via-[#24211d] to-[#171512] p-6 text-white shadow-xl dark:border-(--theme-border) md:p-8">
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand/30 blur-3xl" />
 
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
@@ -276,7 +276,7 @@ export const UserDashboard = () => {
         </div>
 
         {/* Tab Switcher */}
-        <div className="mb-6 flex flex-wrap gap-2 border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+        <div className="mb-6 flex flex-wrap gap-2 border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
           <button
             type="button"
             onClick={() => setActiveTab("orders")}
@@ -330,7 +330,7 @@ export const UserDashboard = () => {
         {activeTab === "orders" ? (
           <div className="space-y-4">
             {userOrders.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-ink/20 p-12 text-center dark:border-(--theme-border)">
+              <div className="rounded-3xl border border-dashed border-(--theme-border) p-12 text-center dark:border-(--theme-border)">
                 <i className="ri-shopping-bag-3-line text-4xl text-ink-700/40 dark:text-ink/40" />
                 <h3 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">No orders yet</h3>
                 <p className="mt-1 text-xs text-ink-700/60 dark:text-ink/60">Explore our delicious menu and place your first order.</p>
@@ -342,9 +342,9 @@ export const UserDashboard = () => {
               userOrders.map((order) => (
                 <div
                   key={order.id}
-                  className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm transition-all hover:border-brand/40 dark:border-(--theme-border) dark:bg-(--theme-surface)"
+                  className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm transition-all hover:border-brand/40 dark:border-(--theme-border) dark:bg-(--theme-surface)"
                 >
-                  <div className="flex flex-col justify-between gap-3 border-b border-ink/5 pb-4 dark:border-(--theme-border) sm:flex-row sm:items-center">
+                  <div className="flex flex-col justify-between gap-3 border-b border-(--theme-border) pb-4 dark:border-(--theme-border) sm:flex-row sm:items-center">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-sm font-extrabold text-brand dark:text-brand-300">
@@ -424,7 +424,7 @@ export const UserDashboard = () => {
         {activeTab === "bookings" ? (
           <div className="space-y-4">
             {userReservations.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-ink/20 p-12 text-center dark:border-(--theme-border)">
+              <div className="rounded-3xl border border-dashed border-(--theme-border) p-12 text-center dark:border-(--theme-border)">
                 <i className="ri-calendar-check-line text-4xl text-ink-700/40 dark:text-ink/40" />
                 <h3 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">No table bookings yet</h3>
                 <p className="mt-1 text-xs text-ink-700/60 dark:text-ink/60">Reserve a table in advance for an unforgettable dining experience.</p>
@@ -436,7 +436,7 @@ export const UserDashboard = () => {
               userReservations.map((res) => (
                 <div
                   key={res.id}
-                  className="flex flex-col justify-between gap-4 rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface) hover:border-brand/40 transition-all"
+                  className="flex flex-col justify-between gap-4 rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface) hover:border-brand/40 transition-all"
                 >
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center gap-2">
@@ -531,7 +531,7 @@ export const UserDashboard = () => {
         {/* TAB 3: MY REVIEWS & RATINGS (Task 5.4) */}
         {activeTab === "reviews" ? (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
               <div>
                 <h3 className="font-display text-xl font-bold text-ink dark:text-ink">
                   My Dish Reviews &amp; Ratings
@@ -556,7 +556,7 @@ export const UserDashboard = () => {
             </div>
 
             {userReviews.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-ink/20 p-10 text-center dark:border-(--theme-border)">
+              <div className="rounded-3xl border border-dashed border-(--theme-border) p-10 text-center dark:border-(--theme-border)">
                 <i className="ri-star-smile-line text-4xl text-ink-700/40 dark:text-ink/40" />
                 <h3 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">
                   No reviews yet
@@ -570,7 +570,7 @@ export const UserDashboard = () => {
                 {userReviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="flex flex-col justify-between rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface) hover:border-brand/30 transition-all"
+                    className="flex flex-col justify-between rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface) hover:border-brand/30 transition-all"
                   >
                     <div>
                       <div className="flex items-center justify-between">
@@ -589,7 +589,7 @@ export const UserDashboard = () => {
                       </p>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-ink/5 pt-3 text-[11px] text-ink-700/60 dark:border-(--theme-border) dark:text-ink/50">
+                    <div className="mt-4 flex items-center justify-between border-t border-(--theme-border) pt-3 text-[11px] text-ink-700/60 dark:border-(--theme-border) dark:text-ink/50">
                       <span className="font-bold text-ink dark:text-ink">
                         By: {rev.customerName}
                       </span>
@@ -604,7 +604,7 @@ export const UserDashboard = () => {
 
         {/* TAB 4: ACCOUNT SETTINGS */}
         {activeTab === "profile" ? (
-          <div className="max-w-2xl rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="max-w-2xl rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <h3 className="font-display text-xl font-bold text-ink dark:text-ink">
               Profile &amp; Delivery Preferences
             </h3>
@@ -634,7 +634,7 @@ export const UserDashboard = () => {
                     value={user.name}
                     required
                     onChange={(e) => setProfileDraft({ ...user, name: e.target.value })}
-                    className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
+                    className="w-full rounded-xl border border-(--theme-border) bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
                   />
                 </div>
                 <div>
@@ -646,7 +646,7 @@ export const UserDashboard = () => {
                     value={user.email}
                     required
                     onChange={(e) => setProfileDraft({ ...user, email: e.target.value })}
-                    className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
+                    className="w-full rounded-xl border border-(--theme-border) bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
                   />
                 </div>
               </div>
@@ -659,7 +659,7 @@ export const UserDashboard = () => {
                   type="tel"
                   value={user.phone || ""}
                   onChange={(e) => setProfileDraft({ ...user, phone: e.target.value })}
-                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
+                  className="w-full rounded-xl border border-(--theme-border) bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
                 />
               </div>
 
@@ -671,7 +671,7 @@ export const UserDashboard = () => {
                   type="text"
                   value={user.address || ""}
                   onChange={(e) => setProfileDraft({ ...user, address: e.target.value })}
-                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
+                  className="w-full rounded-xl border border-(--theme-border) bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
                 />
               </div>
 

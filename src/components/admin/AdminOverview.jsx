@@ -16,7 +16,7 @@ export const AdminOverview = ({
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8 space-y-6">
           {/* Recent Orders Box */}
-          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-ink dark:text-ink">
                 Order Queue
@@ -28,7 +28,7 @@ export const AdminOverview = ({
                 View All Orders &rarr;
               </button>
             </div>
-            <div className="divide-y divide-ink/5 dark:divide-white/5">
+            <div className="divide-y divide-(--theme-border) dark:divide-(--theme-border)">
               {orders.length === 0 ? (
                 <p className="py-8 text-center text-sm text-ink-700/60 dark:text-ink/50">
                   No orders yet. Customer orders will appear here.
@@ -85,7 +85,7 @@ export const AdminOverview = ({
           </div>
 
           {/* Popular Dishes Highlight */}
-          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <h3 className="mb-4 font-display text-lg font-bold text-ink dark:text-ink">
               Current Menu Items
             </h3>
@@ -98,7 +98,7 @@ export const AdminOverview = ({
                 menuItems.slice(0, 4).map((dish) => (
                   <div
                     key={dish.cartId}
-                    className="flex items-center gap-3 rounded-2xl border border-ink/5 p-3 dark:border-(--theme-border)"
+                    className="flex items-center gap-3 rounded-2xl border border-(--theme-border) p-3 dark:border-(--theme-border)"
                   >
                     <SafeImage
                       src={dish.image}
@@ -122,7 +122,7 @@ export const AdminOverview = ({
 
         {/* Right Column: Upcoming Bookings & System Health */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-ink dark:text-ink">
                 Recent Reservations
@@ -143,7 +143,7 @@ export const AdminOverview = ({
                 reservations.slice(0, 3).map((res) => (
                   <div
                     key={res.id}
-                    className="rounded-2xl border border-ink/5 p-3 dark:border-(--theme-border)"
+                    className="rounded-2xl border border-(--theme-border) p-3 dark:border-(--theme-border)"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-ink dark:text-ink">

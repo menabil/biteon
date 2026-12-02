@@ -75,7 +75,7 @@ export const Testimonials = () => {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-700/70 dark:text-ink/65">
                   {item.review}
                 </p>
-                <div className="mt-6 flex items-center gap-3 border-t border-ink/5 dark:border-(--theme-border) pt-5">
+                <div className="mt-6 flex items-center gap-3 border-t border-(--theme-border) dark:border-(--theme-border) pt-5">
                   <span
                     className={`grid h-12 w-12 shrink-0 place-items-center rounded-full bg-linear-to-br text-sm font-bold text-white shadow-xs ${
                       avatarTones[index % avatarTones.length]

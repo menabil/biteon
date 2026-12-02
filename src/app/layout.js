@@ -148,7 +148,7 @@ export default function RootLayout({ children }) {
                   (storedTheme !== 'light' && prefersDark);
                 document.documentElement.classList.toggle('dark', isDark);
                 var themeColor = document.querySelector('meta[name="theme-color"]');
-                if (themeColor) themeColor.setAttribute('content', isDark ? '#0f0e0d' : '#faf8f5');
+                if (themeColor) themeColor.setAttribute('content', isDark ? '#0A0A0A' : '#FFFFFF');
               })();
             `,
           }}

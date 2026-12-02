@@ -18,8 +18,8 @@ export const AdminReservationsManagement = ({
     {/* TAB 4: RESERVATIONS */}
     {activeTab === "reservations" ? (
       <div className="space-y-6">
-        <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
-          <div className="border-b border-ink/10 p-5 dark:border-(--theme-border) flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="border-b border-(--theme-border) p-5 dark:border-(--theme-border) flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h3 className="font-display text-lg font-bold text-ink dark:text-ink">
                 Table Reservations ({filteredReservations.length})
@@ -32,7 +32,7 @@ export const AdminReservationsManagement = ({
 
             {/* Filter & Search Toolbar (Task 5.3) */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-2 rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs text-ink dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink">
+              <div className="flex items-center gap-2 rounded-xl border border-(--theme-border) bg-(--theme-surface) px-3 py-1.5 text-xs text-ink dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink">
                 <i className="ri-search-line text-ink-700/60 dark:text-ink/40" />
                 <input
                   type="text"
@@ -55,7 +55,7 @@ export const AdminReservationsManagement = ({
               <select
                 value={resZoneFilter}
                 onChange={(e) => setResZoneFilter(e.target.value)}
-                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
+                className="rounded-xl border border-(--theme-border) bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
               >
                 <option value="all">All Seating Zones</option>
                 <option value="Outdoor Garden Patio">Outdoor Patio</option>
@@ -67,7 +67,7 @@ export const AdminReservationsManagement = ({
               <select
                 value={resStatusFilter}
                 onChange={(e) => setResStatusFilter(e.target.value)}
-                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
+                className="rounded-xl border border-(--theme-border) bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
               >
                 <option value="all">All Statuses</option>
                 <option value="Confirmed">Confirmed</option>
@@ -96,7 +96,7 @@ export const AdminReservationsManagement = ({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-ink/10 bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-(--theme-border) dark:bg-ink/2 dark:text-ink/60">
+              <thead className="border-b border-(--theme-border) bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-(--theme-border) dark:bg-ink/2 dark:text-ink/60">
                 <tr>
                   <th className="px-5 py-4">Booking ID &amp; Guest</th>
                   <th className="px-5 py-4">Seating Zone &amp; Table</th>
@@ -105,7 +105,7 @@ export const AdminReservationsManagement = ({
                   <th className="px-5 py-4">Live Status &amp; Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink/5 dark:divide-white/5">
+              <tbody className="divide-y divide-(--theme-border) dark:divide-(--theme-border)">
                 {filteredReservations.length === 0 ? (
                   <tr>
                     <td

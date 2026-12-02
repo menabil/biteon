@@ -83,9 +83,9 @@ export const CartDrawer = () => {
 
       {/* Drawer Container */}
       <div className="fixed inset-y-0 right-0 flex max-w-full pl-10">
-        <div className="relative w-screen max-w-md bg-(--theme-surface) shadow-2xl transition-all duration-300 dark:bg-(--theme-surface) flex flex-col border-l border-ink/10 dark:border-(--theme-border)">
+        <div className="relative w-screen max-w-md bg-(--theme-surface) shadow-2xl transition-all duration-300 dark:bg-(--theme-surface) flex flex-col border-l border-(--theme-border) dark:border-(--theme-border)">
           {/* Drawer Header */}
-          <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4 dark:border-(--theme-border)">
+          <div className="flex items-center justify-between border-b border-(--theme-border) px-5 py-4 dark:border-(--theme-border)">
             <div className="flex items-center gap-2">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-300">
                 <i className="ri-shopping-bag-3-line text-lg" />
@@ -179,7 +179,7 @@ export const CartDrawer = () => {
               cartItems.map((item) => (
                 <div
                   key={item.cartId}
-                  className="flex items-center gap-3 rounded-2xl border border-ink/8 bg-(--theme-surface) p-3 shadow-xs transition hover:border-brand/40 dark:border-(--theme-border) dark:bg-(--theme-surface)"
+                  className="flex items-center gap-3 rounded-2xl border border-(--theme-border) bg-(--theme-surface) p-3 shadow-xs transition hover:border-brand/40 dark:border-(--theme-border) dark:bg-(--theme-surface)"
                 >
                   <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-ink/5 dark:bg-ink/5">
                     <SafeImage
@@ -199,7 +199,7 @@ export const CartDrawer = () => {
 
                     {/* Quantity controls */}
                     <div className="mt-2 flex items-center justify-between">
-                      <div className="flex items-center gap-1 rounded-lg border border-ink/10 bg-(--theme-surface) p-0.5 dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                      <div className="flex items-center gap-1 rounded-lg border border-(--theme-border) bg-(--theme-surface) p-0.5 dark:border-(--theme-border) dark:bg-(--theme-surface)">
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.cartId, -1)}
@@ -262,7 +262,7 @@ export const CartDrawer = () => {
             {/* Quick Coupons Section */}
             {cartCount > 0 && (
               <div className="pt-2">
-                <div className="rounded-2xl border border-ink/10 bg-(--theme-surface) p-3.5 dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="rounded-2xl border border-(--theme-border) bg-(--theme-surface) p-3.5 dark:border-(--theme-border) dark:bg-(--theme-surface)">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-ink dark:text-ink flex items-center gap-1.5">
                       <i className="ri-ticket-2-line text-brand" /> Promo Coupon
@@ -298,7 +298,7 @@ export const CartDrawer = () => {
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value)}
                         placeholder="SAVE20"
-                        className="flex-1 rounded-xl border border-ink/15 bg-transparent px-3 py-1.5 text-xs font-semibold uppercase text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                        className="flex-1 rounded-xl border border-(--theme-border) bg-transparent px-3 py-1.5 text-xs font-semibold uppercase text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                       />
                       <button
                         type="submit"
@@ -327,7 +327,7 @@ export const CartDrawer = () => {
 
           {/* Drawer Footer & Actions */}
           {cartCount > 0 && (
-            <div className="border-t border-ink/10 bg-(--theme-surface) p-5 dark:border-(--theme-border) dark:bg-(--theme-surface)">
+            <div className="border-t border-(--theme-border) bg-(--theme-surface) p-5 dark:border-(--theme-border) dark:bg-(--theme-surface)">
               {/* Cost Summary */}
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-ink-700 dark:text-ink/70">
@@ -355,7 +355,7 @@ export const CartDrawer = () => {
                   </span>
                 </div>
 
-                <div className="flex justify-between pt-2 text-sm font-extrabold text-ink dark:text-ink border-t border-ink/8 dark:border-(--theme-border)">
+                <div className="flex justify-between pt-2 text-sm font-extrabold text-ink dark:text-ink border-t border-(--theme-border) dark:border-(--theme-border)">
                   <span>Total Amount</span>
                   <span className="text-base text-brand dark:text-brand-300 font-display">
                     {formatUsd(cartTotal)}

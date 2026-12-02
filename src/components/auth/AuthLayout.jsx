@@ -110,7 +110,7 @@ export const AuthLayout = ({ mode, title, description, children }) => {
 
             <div className="mt-7">{children}</div>
 
-            <p className="mt-7 border-t border-ink/10 pt-5 text-center text-xs text-ink-700/55 dark:border-(--theme-border) dark:text-ink/45">
+            <p className="mt-7 border-t border-(--theme-border) pt-5 text-center text-xs text-ink-700/55 dark:border-(--theme-border) dark:text-ink/45">
               {isLogin ? "New to Biteon?" : "Already have an account?"}{" "}
               <Link
                 href={isLogin ? "/register" : "/login"}

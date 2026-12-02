@@ -118,7 +118,7 @@ export const OrderTrackingExperience = () => {
         </section>
         <section className="bg-(--theme-surface) py-12 transition-colors duration-300 dark:bg-(--theme-page)">
           <Container className="max-w-2xl">
-            <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 text-center shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+            <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 text-center shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
               <p className="font-semibold text-ink dark:text-ink">
                 {selectedOrderId
                   ? `No order found for #${selectedOrderId}.`
@@ -134,7 +134,7 @@ export const OrderTrackingExperience = () => {
                   onChange={(event) => setSearchInput(event.target.value)}
                   placeholder="Enter your order ID"
                   aria-label="Order ID"
-                  className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-transparent px-3 py-2.5 text-xs font-mono text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                  className="min-w-0 flex-1 rounded-xl border border-(--theme-border) bg-transparent px-3 py-2.5 text-xs font-mono text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                 />
                 <button
                   type="submit"
@@ -185,7 +185,7 @@ export const OrderTrackingExperience = () => {
         <Container className="max-w-4xl space-y-8">
           
           {/* Order Search & Selector Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-3xl border border-ink/10 bg-(--theme-surface) p-4 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-4 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <form onSubmit={handleSearch} className="flex-1 flex items-center gap-2">
               <div className="relative flex-1">
                 <i className="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-700/50 dark:text-ink/40" />
@@ -194,7 +194,7 @@ export const OrderTrackingExperience = () => {
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Enter Order ID (e.g. ORD-982 or ORD-101)..."
-                  className="w-full rounded-2xl border border-ink/15 bg-transparent py-2.5 pl-10 pr-4 text-xs font-mono text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                  className="w-full rounded-2xl border border-(--theme-border) bg-transparent py-2.5 pl-10 pr-4 text-xs font-mono text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                 />
               </div>
               <button
@@ -217,7 +217,7 @@ export const OrderTrackingExperience = () => {
                     setSelectedOrderId(e.target.value);
                     setSearchInput(e.target.value);
                   }}
-                  className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-2 text-xs font-mono font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
+                  className="rounded-xl border border-(--theme-border) bg-(--theme-surface) px-3 py-2 text-xs font-mono font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
                 >
                   {customerOrders.map((o) => (
                     <option key={o.id} value={o.id}>
@@ -230,7 +230,7 @@ export const OrderTrackingExperience = () => {
           </div>
 
           {/* Live Tracking Card */}
-          <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="overflow-hidden rounded-4xl border border-(--theme-border) bg-(--theme-surface) shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
             
             {/* Order status summary */}
             <div className="bg-linear-to-r from-[#1c1a18] via-[#24211d] to-[#3a2916] p-6 md:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -254,7 +254,7 @@ export const OrderTrackingExperience = () => {
             </div>
 
             {/* Stepper Progress Bar */}
-            <div className="p-6 md:p-8 border-b border-ink/10 dark:border-(--theme-border)">
+            <div className="p-6 md:p-8 border-b border-(--theme-border) dark:border-(--theme-border)">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative">
                 {TRACKING_STAGES.map((stage, idx) => {
                   const isDone = idx < activeStepIndex;
@@ -309,8 +309,8 @@ export const OrderTrackingExperience = () => {
           </div>
 
           {/* Ordered Dishes & Invoice Summary Card */}
-          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
-            <div className="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+          <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+            <div className="flex items-center justify-between border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
               <h3 className="font-display text-lg font-bold text-ink dark:text-ink flex items-center gap-2">
                 <i className="ri-file-list-3-line text-brand" />
                 Items in Order #{currentOrder.id}
@@ -325,7 +325,7 @@ export const OrderTrackingExperience = () => {
             </div>
 
             {/* Dishes list */}
-            <div className="mt-4 divide-y divide-ink/5 dark:divide-white/5">
+            <div className="mt-4 divide-y divide-(--theme-border) dark:divide-(--theme-border)">
               {currentOrder.items && currentOrder.items.length > 0 ? (
                 currentOrder.items.map((dish, i) => (
                   <div key={i} className="flex items-center justify-between py-3">
@@ -361,7 +361,7 @@ export const OrderTrackingExperience = () => {
             </div>
 
             {/* Financial summary */}
-            <div className="mt-4 border-t border-ink/10 pt-4 dark:border-(--theme-border) space-y-1.5 text-xs text-ink-700 dark:text-ink/70">
+            <div className="mt-4 border-t border-(--theme-border) pt-4 dark:border-(--theme-border) space-y-1.5 text-xs text-ink-700 dark:text-ink/70">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <strong className="text-ink dark:text-ink">{formatUsd(currentOrder.subtotal)}</strong>
@@ -376,14 +376,14 @@ export const OrderTrackingExperience = () => {
                 <span>Delivery Fee</span>
                 <strong className="text-ink dark:text-ink">{formatUsd(currentOrder.delivery || 5)}</strong>
               </div>
-              <div className="flex justify-between border-t border-ink/10 pt-2 text-sm font-black text-ink dark:text-ink dark:border-(--theme-border)">
+              <div className="flex justify-between border-t border-(--theme-border) pt-2 text-sm font-black text-ink dark:text-ink dark:border-(--theme-border)">
                 <span>Total Paid</span>
                 <span className="text-brand dark:text-brand-300 font-mono text-base">{formatUsd(currentOrder.total)}</span>
               </div>
             </div>
 
             {/* Quick Actions Footer */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-ink/10 dark:border-(--theme-border)">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-(--theme-border) dark:border-(--theme-border)">
               <Link
                 href="/dashboard"
                 className="text-xs font-bold text-ink-700 hover:text-brand dark:text-ink/70 dark:hover:text-brand-300 flex items-center gap-1"

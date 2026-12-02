@@ -91,7 +91,7 @@ export default function ChefsPage() {
             {chefDetails.map((chef, idx) => (
               <article
                 key={chef.id}
-                className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-md transition hover:shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)"
+                className="overflow-hidden rounded-4xl border border-(--theme-border) bg-(--theme-surface) shadow-md transition hover:shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)"
               >
                 <div className="grid sm:grid-cols-[.95fr_1.05fr]">
                   <div className="relative min-h-70 sm:min-h-full">
@@ -127,7 +127,7 @@ export default function ChefsPage() {
                       </div>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-ink/5 pt-4 dark:border-(--theme-border)">
+                    <div className="mt-6 flex items-center justify-between border-t border-(--theme-border) pt-4 dark:border-(--theme-border)">
                       <div className="flex gap-2 text-ink-700/60 dark:text-ink/50">
                         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="grid h-8 w-8 place-items-center rounded-full hover:bg-brand hover:text-(--theme-button-text) transition">
                           <i className="ri-instagram-line" />
@@ -164,7 +164,7 @@ export default function ChefsPage() {
               {philosophyPoints.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-7 text-center shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)"
+                  className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-7 text-center shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)"
                 >
                   <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand/10 text-2xl text-brand dark:bg-brand/20 dark:text-brand-300">
                     <i className={item.icon} />

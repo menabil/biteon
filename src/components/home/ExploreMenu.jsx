@@ -113,7 +113,7 @@ export const ExploreMenu = () => {
                     {item.menuItemDesc}
                   </p>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-ink/5 pt-2.5 dark:border-(--theme-border)">
+                  <div className="mt-3 flex items-center justify-between border-t border-(--theme-border) pt-2.5 dark:border-(--theme-border)">
                     <span className="text-[11px] font-bold text-ink-700/60 dark:text-ink/50 flex items-center gap-1">
                       <i className="ri-information-line" /> Quick View
                     </span>

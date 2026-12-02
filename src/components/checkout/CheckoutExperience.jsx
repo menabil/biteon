@@ -146,7 +146,7 @@ export const CheckoutExperience = () => {
 
               {/* Order Quick Summary Card */}
               <div className="mt-8 rounded-3xl bg-(--theme-page) p-6 text-left">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-b border-ink/10 pb-4 dark:border-(--theme-border) text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-b border-(--theme-border) pb-4 dark:border-(--theme-border) text-xs">
                   <div>
                     <span className="text-ink-700 dark:text-ink/50 block">
                       Customer
@@ -204,7 +204,7 @@ export const CheckoutExperience = () => {
 
                 <Link
                   href="/dashboard"
-                  className="rounded-xl border border-ink/15 bg-transparent px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:text-ink dark:hover:bg-ink/5 transition"
+                  className="rounded-xl border border-(--theme-border) bg-transparent px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:text-ink dark:hover:bg-ink/5 transition"
                 >
                   My Dashboard &rarr;
                 </Link>
@@ -221,7 +221,7 @@ export const CheckoutExperience = () => {
     return (
       <div className="min-h-screen bg-(--theme-page) pb-24 pt-36 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink">
         <Container className="max-w-md text-center">
-          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand/10 text-3xl text-brand dark:bg-ink/5 dark:text-brand-300">
               <i className="ri-shopping-cart-2-line" />
             </span>
@@ -263,7 +263,7 @@ export const CheckoutExperience = () => {
     return (
       <div className="min-h-screen bg-(--theme-page) pb-24 pt-36 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink">
         <Container className="max-w-md text-center">
-          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand/10 text-3xl text-brand dark:bg-ink/5 dark:text-brand-300">
               <i className="ri-user-line" />
             </span>
@@ -330,7 +330,7 @@ export const CheckoutExperience = () => {
                 className="space-y-6"
               >
                 {/* 1. Fulfillment Type (Delivery vs Pickup) */}
-                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
                   <h2 className="font-display text-lg font-bold text-ink dark:text-ink flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">
                       1
@@ -345,7 +345,7 @@ export const CheckoutExperience = () => {
                       className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-4 text-center transition ${
                         orderType === "Delivery"
                           ? "border-brand bg-brand/5 dark:bg-brand/10 text-brand dark:text-brand-300 font-bold shadow-xs"
-                          : "border-ink/10 dark:border-(--theme-border) text-ink dark:text-ink hover:border-brand/40"
+                          : "border-(--theme-border) dark:border-(--theme-border) text-ink dark:text-ink hover:border-brand/40"
                       }`}
                     >
                       <i className="ri-e-bike-2-line text-2xl" />
@@ -361,7 +361,7 @@ export const CheckoutExperience = () => {
                       className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-4 text-center transition ${
                         orderType === "Pickup"
                           ? "border-brand bg-brand/5 dark:bg-brand/10 text-brand dark:text-brand-300 font-bold shadow-xs"
-                          : "border-ink/10 dark:border-(--theme-border) text-ink dark:text-ink hover:border-brand/40"
+                          : "border-(--theme-border) dark:border-(--theme-border) text-ink dark:text-ink hover:border-brand/40"
                       }`}
                     >
                       <i className="ri-store-2-line text-2xl" />
@@ -376,7 +376,7 @@ export const CheckoutExperience = () => {
                 </div>
 
                 {/* 2. Customer Contact Information */}
-                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
                   <h2 className="font-display text-lg font-bold text-ink dark:text-ink flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">
                       2
@@ -410,7 +410,7 @@ export const CheckoutExperience = () => {
                           onChange={handleInputChange}
                           placeholder="Add a contact phone number"
                           aria-label="Contact phone number"
-                          className="mt-1 w-full rounded-lg border border-ink/15 bg-transparent px-2.5 py-2 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                          className="mt-1 w-full rounded-lg border border-(--theme-border) bg-transparent px-2.5 py-2 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                         />
                       )}
                     </div>
@@ -427,7 +427,7 @@ export const CheckoutExperience = () => {
 
                 {/* 3. Delivery Address (Visible only for delivery) */}
                 {orderType === "Delivery" && (
-                  <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                  <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
                     <h2 className="font-display text-lg font-bold text-ink dark:text-ink flex items-center gap-2">
                       <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">
                         3
@@ -448,7 +448,7 @@ export const CheckoutExperience = () => {
                           value={formData.address}
                           onChange={handleInputChange}
                           placeholder="House 24, Road 7, Banani"
-                          className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                          className="w-full rounded-xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                         />
                       </div>
 
@@ -462,7 +462,7 @@ export const CheckoutExperience = () => {
                           value={formData.city}
                           onChange={handleInputChange}
                           placeholder="Dhaka"
-                          className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                          className="w-full rounded-xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                         />
                       </div>
 
@@ -476,7 +476,7 @@ export const CheckoutExperience = () => {
                           value={formData.zip}
                           onChange={handleInputChange}
                           placeholder="1213"
-                          className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                          className="w-full rounded-xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                         />
                       </div>
                     </div>
@@ -484,7 +484,7 @@ export const CheckoutExperience = () => {
                 )}
 
                 {/* 4. Special Cooking Instructions */}
-                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
                   <h2 className="font-display text-lg font-bold text-ink dark:text-ink flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">
                       {orderType === "Delivery" ? "4" : "3"}
@@ -499,13 +499,13 @@ export const CheckoutExperience = () => {
                       value={formData.notes}
                       onChange={handleInputChange}
                       placeholder="Any allergen preferences, spice levels, or delivery instructions (e.g. Ring the bell, extra spicy, no peanuts)..."
-                      className="w-full rounded-xl border border-ink/15 bg-transparent p-3 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink resize-none"
+                      className="w-full rounded-xl border border-(--theme-border) bg-transparent p-3 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink resize-none"
                     />
                   </div>
                 </div>
 
                 {/* 5. Payment Method */}
-                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
                   <h2 className="font-display text-lg font-bold text-ink dark:text-ink flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">
                       {orderType === "Delivery" ? "5" : "4"}
@@ -514,7 +514,7 @@ export const CheckoutExperience = () => {
                   </h2>
 
                   <div className="mt-4 space-y-3">
-                    <label className="flex items-center gap-3 rounded-2xl border border-ink/10 p-3.5 cursor-pointer dark:border-(--theme-border) hover:border-brand/40 transition">
+                    <label className="flex items-center gap-3 rounded-2xl border border-(--theme-border) p-3.5 cursor-pointer dark:border-(--theme-border) hover:border-brand/40 transition">
                       <input
                         type="radio"
                         name="paymentMethod"
@@ -536,7 +536,7 @@ export const CheckoutExperience = () => {
                       <i className="ri-hand-coin-line text-xl text-brand" />
                     </label>
 
-                    <div className="flex items-center gap-3 rounded-2xl border border-ink/10 p-3.5 opacity-60 dark:border-(--theme-border)">
+                    <div className="flex items-center gap-3 rounded-2xl border border-(--theme-border) p-3.5 opacity-60 dark:border-(--theme-border)">
                       <div className="flex-1">
                         <span className="text-xs font-bold text-ink dark:text-ink block">
                           Credit / Debit Card (Unavailable)
@@ -548,7 +548,7 @@ export const CheckoutExperience = () => {
                       <i className="ri-bank-card-line text-xl text-brand" />
                     </div>
 
-                    <div className="flex items-center gap-3 rounded-2xl border border-ink/10 p-3.5 opacity-60 dark:border-(--theme-border)">
+                    <div className="flex items-center gap-3 rounded-2xl border border-(--theme-border) p-3.5 opacity-60 dark:border-(--theme-border)">
                       <div className="flex-1">
                         <span className="text-xs font-bold text-ink dark:text-ink block">
                           bKash / Nagad / Rocket (Unavailable)
@@ -568,8 +568,8 @@ export const CheckoutExperience = () => {
             <div className="lg:col-span-5">
               <aside className="sticky top-28 space-y-6">
                 {/* Cart Items List Card */}
-                <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
-                  <div className="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+                <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                  <div className="flex items-center justify-between border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
                     <h3 className="font-display text-base font-bold text-ink dark:text-ink">
                       Order Summary ({cartCount})
                     </h3>
@@ -582,7 +582,7 @@ export const CheckoutExperience = () => {
                   </div>
 
                   {/* Items scroll */}
-                  <div className="divide-y divide-ink/8 dark:divide-white/8 max-h-72 overflow-y-auto my-3 pr-1">
+                  <div className="divide-y divide-(--theme-border) dark:divide-(--theme-border) max-h-72 overflow-y-auto my-3 pr-1">
                     {cartItems.map((item) => (
                       <div
                         key={item.cartId}
@@ -607,7 +607,7 @@ export const CheckoutExperience = () => {
                         </div>
 
                         {/* Quantity mini buttons */}
-                        <div className="flex items-center gap-1 rounded-md border border-ink/10 bg-(--theme-surface) p-0.5 dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                        <div className="flex items-center gap-1 rounded-md border border-(--theme-border) bg-(--theme-surface) p-0.5 dark:border-(--theme-border) dark:bg-(--theme-surface)">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.cartId, -1)}
@@ -635,7 +635,7 @@ export const CheckoutExperience = () => {
                   </div>
 
                   {/* Promo Code Input Box */}
-                  <div className="border-t border-ink/10 pt-4 dark:border-(--theme-border)">
+                  <div className="border-t border-(--theme-border) pt-4 dark:border-(--theme-border)">
                     <span className="text-xs font-bold text-ink dark:text-ink flex items-center justify-between mb-2">
                       <span className="flex items-center gap-1">
                         <i className="ri-coupon-3-line text-brand" />{" "}
@@ -669,7 +669,7 @@ export const CheckoutExperience = () => {
                           value={couponCodeInput}
                           onChange={(e) => setCouponCodeInput(e.target.value)}
                           placeholder="SAVE20"
-                          className="flex-1 rounded-xl border border-ink/15 bg-transparent px-3 py-2 text-xs font-semibold uppercase text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                          className="flex-1 rounded-xl border border-(--theme-border) bg-transparent px-3 py-2 text-xs font-semibold uppercase text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                         />
                         <button
                           type="submit"
@@ -694,7 +694,7 @@ export const CheckoutExperience = () => {
                   </div>
 
                   {/* Price Breakdown */}
-                  <div className="mt-4 border-t border-ink/10 pt-4 space-y-2 text-xs dark:border-(--theme-border)">
+                  <div className="mt-4 border-t border-(--theme-border) pt-4 space-y-2 text-xs dark:border-(--theme-border)">
                     <div className="flex justify-between text-ink-700 dark:text-ink/70">
                       <span>Food Subtotal</span>
                       <span className="font-bold text-ink dark:text-ink">
@@ -734,7 +734,7 @@ export const CheckoutExperience = () => {
                       </span>
                     </div>
 
-                    <div className="flex justify-between border-t border-ink/10 pt-3 text-base font-black text-ink dark:border-(--theme-border) dark:text-ink">
+                    <div className="flex justify-between border-t border-(--theme-border) pt-3 text-base font-black text-ink dark:border-(--theme-border) dark:text-ink">
                       <span>Total Amount</span>
                       <span className="font-display text-lg text-brand dark:text-brand-300">
                         {formatUsd(currentTotal)}
@@ -763,7 +763,7 @@ export const CheckoutExperience = () => {
                 </div>
 
                 {/* Guarantee Banner */}
-                <div className="rounded-2xl border border-ink/10 bg-(--theme-surface) p-4 text-xs dark:border-(--theme-border) dark:bg-(--theme-surface) flex items-center gap-3">
+                <div className="rounded-2xl border border-(--theme-border) bg-(--theme-surface) p-4 text-xs dark:border-(--theme-border) dark:bg-(--theme-surface) flex items-center gap-3">
                   <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 text-lg">
                     <i className="ri-shield-check-line" />
                   </span>

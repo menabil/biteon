@@ -61,7 +61,7 @@ export const ContactExperience = () => {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
             {/* Contact Form */}
-            <div className="h-fit self-start rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface) sm:p-10">
+            <div className="h-fit self-start rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface) sm:p-10">
               <span className="section-pill dark:bg-brand-900/40 dark:text-brand-300">
                 <i className="ri-chat-smile-2-line" /> Send a Note
               </span>
@@ -132,7 +132,7 @@ export const ContactExperience = () => {
                         setForm({ ...form, name: e.target.value })
                       }
                       placeholder="e.g. John Doe"
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-(--theme-border) bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
                     />
                   </div>
 
@@ -148,7 +148,7 @@ export const ContactExperience = () => {
                         setForm({ ...form, email: e.target.value })
                       }
                       placeholder="e.g. john@example.com"
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-(--theme-border) bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
                     />
                   </div>
 
@@ -163,7 +163,7 @@ export const ContactExperience = () => {
                         setForm({ ...form, phone: e.target.value })
                       }
                       placeholder="e.g. +880 1791-655368"
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-(--theme-border) bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
                     />
                   </div>
 
@@ -176,7 +176,7 @@ export const ContactExperience = () => {
                       onChange={(e) =>
                         setForm({ ...form, subject: e.target.value })
                       }
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-(--theme-border) bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink dark:focus:border-brand-300"
                     >
                       <option value="General Inquiry">General Inquiry</option>
                       <option value="Private Event & Catering">
@@ -203,7 +203,7 @@ export const ContactExperience = () => {
                         setForm({ ...form, message: e.target.value })
                       }
                       placeholder="Write your note, request, or questions here..."
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 p-4 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-(--theme-border) bg-ink/5 p-4 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
                     />
                   </div>
 
@@ -231,7 +231,7 @@ export const ContactExperience = () => {
 
             {/* Info Cards & Hours */}
             <div className="flex flex-col gap-6">
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+              <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
                 <h3 className="font-display text-xl font-bold text-ink dark:text-ink">
                   Direct Contact
                 </h3>
@@ -288,11 +288,11 @@ export const ContactExperience = () => {
               </div>
 
               {/* Hours Card */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+              <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
                 <h3 className="font-display text-xl font-bold text-ink dark:text-ink">
                   Opening Hours
                 </h3>
-                <div className="mt-4 divide-y divide-ink/5 text-xs dark:divide-white/5">
+                <div className="mt-4 divide-y divide-(--theme-border) text-xs dark:divide-(--theme-border)">
                   <div className="flex justify-between py-2.5">
                     <span className="text-ink-700/70 dark:text-ink/60">
                       Every day
@@ -305,7 +305,7 @@ export const ContactExperience = () => {
               </div>
 
               {/* Map Container */}
-              <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-inner dark:border-(--theme-border) dark:bg-(--theme-surface) h-52 relative flex items-center justify-center text-center p-6">
+              <div className="overflow-hidden rounded-4xl border border-(--theme-border) bg-(--theme-surface) shadow-inner dark:border-(--theme-border) dark:bg-(--theme-surface) h-52 relative flex items-center justify-center text-center p-6">
                 <div className="relative z-10">
                   <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-2xl text-(--theme-button-text) shadow-lg">
                     <i className="ri-map-pin-2-fill" />

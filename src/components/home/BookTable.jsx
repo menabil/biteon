@@ -80,7 +80,7 @@ export const BookTable = () => {
 
             {done ? (
               <div className="mx-auto max-w-xl rounded-3xl bg-ink/10 p-8 text-center text-white ring-1 ring-white/15 backdrop-blur-md">
-                <i className="ri-checkbox-circle-fill text-5xl text-emerald-400" />
+                <i className="ri-checkbox-circle-fill text-5xl text-brand" />
                 <h3 className="mt-4 font-display text-2xl font-bold">Your Table is Reserved!</h3>
                 <p className="mt-2 text-sm text-white/80">
                   Thank you, <strong>{formData.name}</strong>! We&apos;ve reserved a table for{" "}

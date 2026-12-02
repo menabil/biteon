@@ -123,7 +123,7 @@ export const GalleryExperience = () => {
               className={`rounded-full px-5 py-2.5 text-xs font-bold transition ${
                 activeTab === tab.key
                   ? "bg-brand text-(--theme-button-text) shadow-md dark:bg-brand"
-                  : "border border-ink/10 bg-(--theme-surface) text-ink-700/80 hover:bg-brand/10 hover:text-brand dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink/70 dark:hover:bg-ink/10"
+                  : "border border-(--theme-border) bg-(--theme-surface) text-ink-700/80 hover:bg-brand/10 hover:text-brand dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink/70 dark:hover:bg-ink/10"
               }`}
             >
               {tab.label}
@@ -137,7 +137,7 @@ export const GalleryExperience = () => {
             <div
               key={item.id}
               onClick={() => setSelectedPhoto(item)}
-              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)"
+              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-(--theme-border) bg-(--theme-surface) shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)"
             >
               <div className="relative aspect-4/3 overflow-hidden bg-(--theme-overlay)/5">
                 <SafeImage

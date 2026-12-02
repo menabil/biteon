@@ -17,8 +17,8 @@ export const AdminOrdersManagement = ({
     {/* TAB 3: ORDERS MANAGEMENT */}
     {activeTab === "orders" ? (
       <div className="space-y-6">
-        <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
-          <div className="border-b border-ink/10 p-5 dark:border-(--theme-border) flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="border-b border-(--theme-border) p-5 dark:border-(--theme-border) flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h3 className="font-display text-lg font-bold text-ink dark:text-ink">
                 Incoming &amp; Recent Orders ({filteredOrders.length})
@@ -30,7 +30,7 @@ export const AdminOrdersManagement = ({
 
             {/* Filter & Search Toolbar (Task 5.3) */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-2 rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs text-ink dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink">
+              <div className="flex items-center gap-2 rounded-xl border border-(--theme-border) bg-(--theme-surface) px-3 py-1.5 text-xs text-ink dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink">
                 <i className="ri-search-line text-ink-700/60 dark:text-ink/40" />
                 <input
                   type="text"
@@ -53,7 +53,7 @@ export const AdminOrdersManagement = ({
               <select
                 value={orderStatusFilter}
                 onChange={(e) => setOrderStatusFilter(e.target.value)}
-                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
+                className="rounded-xl border border-(--theme-border) bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
               >
                 <option value="all">All Statuses</option>
                 <option value="Preparing">Preparing</option>
@@ -82,7 +82,7 @@ export const AdminOrdersManagement = ({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-ink/10 bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-(--theme-border) dark:bg-ink/2 dark:text-ink/60">
+              <thead className="border-b border-(--theme-border) bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-(--theme-border) dark:bg-ink/2 dark:text-ink/60">
                 <tr>
                   <th className="px-5 py-4">Order ID</th>
                   <th className="px-5 py-4">Customer</th>
@@ -92,7 +92,7 @@ export const AdminOrdersManagement = ({
                   <th className="px-5 py-4">Status &amp; Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink/5 dark:divide-white/5">
+              <tbody className="divide-y divide-(--theme-border) dark:divide-(--theme-border)">
                 {filteredOrders.length === 0 ? (
                   <tr>
                     <td
@@ -145,7 +145,7 @@ export const AdminOrdersManagement = ({
                             onChange={(e) =>
                               updateOrderStatus(ord.id, e.target.value)
                             }
-                            className="rounded-lg border border-ink/15 bg-(--theme-surface) px-2.5 py-1 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
+                            className="rounded-lg border border-(--theme-border) bg-(--theme-surface) px-2.5 py-1 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
                           >
                             <option value="Pending">Pending</option>
                             <option value="Preparing">Preparing</option>
@@ -155,7 +155,7 @@ export const AdminOrdersManagement = ({
                           <button
                             type="button"
                             onClick={() => setSelectedOrderReceipt(ord)}
-                            className="grid h-7 w-7 place-items-center rounded-lg border border-ink/15 bg-(--theme-surface) text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink transition"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-(--theme-border) bg-(--theme-surface) text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink transition"
                             title="Print Invoice / View Receipt"
                           >
                             <i className="ri-printer-line" />

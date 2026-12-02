@@ -57,7 +57,7 @@ export default function ReservationPage() {
             {guidelines.map((item) => (
               <div
                 key={item.title}
-                className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm transition-all hover:shadow-md dark:border-(--theme-border) dark:bg-(--theme-surface)"
+                className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-6 shadow-sm transition-all hover:shadow-md dark:border-(--theme-border) dark:bg-(--theme-surface)"
               >
                 <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-xl text-brand dark:bg-brand/20 dark:text-brand-300">
                   <i className={item.icon} />

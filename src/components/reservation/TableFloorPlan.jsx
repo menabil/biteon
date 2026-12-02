@@ -30,9 +30,9 @@ export const TableFloorPlan = ({
   };
 
   return (
-    <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 dark:border-(--theme-border) dark:bg-(--theme-page) shadow-inner">
+    <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 dark:border-(--theme-border) dark:bg-(--theme-page) shadow-inner">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
         <div>
           <h3 className="font-display text-base font-bold text-ink dark:text-ink flex items-center gap-2">
             <i className="ri-map-2-line text-brand text-lg" />
@@ -68,7 +68,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition ${
             activeFilter === "ALL"
               ? "bg-brand text-(--theme-button-text) shadow-xs"
-              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
+              : "border border-(--theme-border) bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
           }`}
         >
           All Floor ({RESTAURANT_TABLES.length} Tables)
@@ -79,7 +79,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition flex items-center gap-1 ${
             activeFilter === "Outdoor Garden Patio"
               ? "bg-brand text-(--theme-button-text) shadow-xs"
-              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
+              : "border border-(--theme-border) bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
           }`}
         >
           <i className="ri-leaf-line" /> Garden Patio
@@ -90,7 +90,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition flex items-center gap-1 ${
             activeFilter === "Romantic Window Corner"
               ? "bg-brand text-(--theme-button-text) shadow-xs"
-              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
+              : "border border-(--theme-border) bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
           }`}
         >
           <i className="ri-heart-line" /> Window Corner
@@ -101,7 +101,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition flex items-center gap-1 ${
             activeFilter === "Indoor Grand Dining"
               ? "bg-brand text-(--theme-button-text) shadow-xs"
-              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
+              : "border border-(--theme-border) bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
           }`}
         >
           <i className="ri-hotel-line" /> Grand Dining
@@ -112,7 +112,7 @@ export const TableFloorPlan = ({
           className={`rounded-full px-3 py-1 text-xs font-bold transition flex items-center gap-1 ${
             activeFilter === "Private VIP Lounge"
               ? "bg-brand text-(--theme-button-text) shadow-xs"
-              : "border border-ink/10 bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
+              : "border border-(--theme-border) bg-(--theme-surface) text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
           }`}
         >
           <i className="ri-vip-crown-line" /> VIP Lounge
@@ -120,21 +120,21 @@ export const TableFloorPlan = ({
       </div>
 
       {/* Restaurant Architecture Map Grid */}
-      <div className="relative mt-3 overflow-hidden rounded-2xl border border-ink/10 bg-(--theme-surface)/70 p-4 dark:border-(--theme-border) dark:bg-(--theme-surface) backdrop-blur-xs">
+      <div className="relative mt-3 overflow-hidden rounded-2xl border border-(--theme-border) bg-(--theme-surface)/70 p-4 dark:border-(--theme-border) dark:bg-(--theme-surface) backdrop-blur-xs">
         
         {/* Landmarks Banner */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-2 dark:border-(--theme-border) text-[11px] text-ink-700/60 dark:text-ink/40">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-(--theme-border) pb-2 dark:border-(--theme-border) text-[11px] text-ink-700/60 dark:text-ink/40">
           <span className="flex items-center gap-1">
             <i className="ri-door-open-line text-brand" /> Entrance &amp; Host Stand
           </span>
           <span className="flex items-center gap-1">
-            <i className="ri-mic-line text-purple-400" /> Live Acoustic Stage
+            <i className="ri-mic-line text-brand" /> Live Acoustic Stage
           </span>
           <span className="flex items-center gap-1">
-            <i className="ri-restaurant-line text-amber-500" /> Open Show Kitchen &amp; Bar
+            <i className="ri-restaurant-line text-brand" /> Open Show Kitchen &amp; Bar
           </span>
           <span className="flex items-center gap-1">
-            <i className="ri-sun-line text-emerald-500" /> Glass Panoramic Windows
+            <i className="ri-sun-line text-brand" /> Glass Panoramic Windows
           </span>
         </div>
 
@@ -161,7 +161,7 @@ export const TableFloorPlan = ({
                     ? "cursor-not-allowed opacity-50 bg-rose-50/50 border border-rose-200/50 dark:bg-rose-950/10 dark:border-rose-900/20"
                     : isSelected
                     ? "cursor-pointer bg-brand/10 border-2 border-brand shadow-lg ring-4 ring-brand/20 dark:bg-brand/20 dark:border-brand-400"
-                    : "cursor-pointer bg-(--theme-surface) border border-ink/10 hover:border-emerald-500 hover:shadow-md dark:bg-(--theme-surface) dark:border-(--theme-border) dark:hover:border-emerald-400"
+                    : "cursor-pointer bg-(--theme-surface) border border-(--theme-border) hover:border-emerald-500 hover:shadow-md dark:bg-(--theme-surface) dark:border-(--theme-border) dark:hover:border-emerald-400"
                 }`}
               >
                 {/* Table Top Header */}

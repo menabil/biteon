@@ -13,7 +13,7 @@ const getRequestedRedirect = () => {
 };
 
 const inputClassName =
-  "w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-3.5 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-700/45 focus:border-brand focus:ring-4 focus:ring-brand/10 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink dark:placeholder:text-ink/45";
+  "w-full rounded-xl border border-(--theme-border) bg-(--theme-surface) py-3.5 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-700/45 focus:border-brand focus:ring-4 focus:ring-brand/10 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink dark:placeholder:text-ink/45";
 
 export const LoginExperience = () => {
   const router = useRouter();

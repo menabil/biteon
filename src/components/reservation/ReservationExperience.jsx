@@ -266,7 +266,7 @@ export const ReservationExperience = () => {
 
               {/* Reservation Details Card */}
               <div className="mt-8 rounded-3xl bg-(--theme-page) p-6 text-left space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-ink/10 pb-4 dark:border-(--theme-border) text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-(--theme-border) pb-4 dark:border-(--theme-border) text-xs">
                   <div>
                     <span className="text-ink-700 dark:text-ink/50 block">Guests</span>
                     <strong className="text-ink dark:text-ink text-sm font-bold">
@@ -331,7 +331,7 @@ export const ReservationExperience = () => {
                 <button
                   type="button"
                   onClick={() => setConfirmedReservation(null)}
-                  className="rounded-xl border border-ink/15 bg-(--theme-surface) px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink transition"
+                  className="rounded-xl border border-(--theme-border) bg-(--theme-surface) px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink transition"
                 >
                   Reserve Another Table
                 </button>
@@ -342,8 +342,8 @@ export const ReservationExperience = () => {
             <form onSubmit={handleSubmit} className="space-y-8">
               
               {/* STEP 1: SEATING ZONE & INTERACTIVE TABLE SELECTION */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+              <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
                   <div>
                     <h2 className="font-display text-xl font-bold text-ink dark:text-ink flex items-center gap-2">
                       <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">1</span>
@@ -406,7 +406,7 @@ export const ReservationExperience = () => {
                           className={`group relative flex cursor-pointer flex-col justify-between rounded-3xl border p-5 transition-all ${
                             isSelected
                               ? "border-brand bg-brand/5 shadow-md dark:border-brand-300 dark:bg-brand/10"
-                              : "border-ink/10 hover:border-brand/40 dark:border-(--theme-border) dark:hover:border-(--theme-border)"
+                              : "border-(--theme-border) hover:border-brand/40 dark:border-(--theme-border) dark:hover:border-(--theme-border)"
                           }`}
                         >
                           <div className="flex items-start justify-between">
@@ -482,8 +482,8 @@ export const ReservationExperience = () => {
               </div>
 
               {/* STEP 2: PARTY SIZE, DATE & TIME */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
-                <div className="border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+              <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
                   <h2 className="font-display text-xl font-bold text-ink dark:text-ink flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">2</span>
                     Date, Time &amp; Party Size
@@ -502,7 +502,7 @@ export const ReservationExperience = () => {
                     <select
                       value={guests}
                       onChange={(e) => setGuests(e.target.value)}
-                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                      className="w-full rounded-2xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     >
                       <option value="1" className="text-ink">1 Person (Solo Table)</option>
                       <option value="2" className="text-ink">2 People (Couple Table)</option>
@@ -524,7 +524,7 @@ export const ReservationExperience = () => {
                       required
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                      className="w-full rounded-2xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
 
@@ -539,7 +539,7 @@ export const ReservationExperience = () => {
                       value={time}
                       onChange={(e) => setTime(e.target.value)}
                       placeholder="e.g. 07:30 PM"
-                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                      className="w-full rounded-2xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
                 </div>
@@ -558,7 +558,7 @@ export const ReservationExperience = () => {
                         className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                           time === slot
                             ? "bg-brand text-(--theme-button-text) shadow-xs"
-                            : "border border-ink/10 bg-ink/5 text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
+                            : "border border-(--theme-border) bg-ink/5 text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
                         }`}
                       >
                         {slot}
@@ -569,8 +569,8 @@ export const ReservationExperience = () => {
               </div>
 
               {/* STEP 3: OCCASION & DECORATIVE ADD-ONS (Task 4.2) */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
-                <div className="border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+              <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
                   <h2 className="font-display text-xl font-bold text-ink dark:text-ink flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">3</span>
                     Special Occasion &amp; Table Decorations
@@ -596,7 +596,7 @@ export const ReservationExperience = () => {
                           className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center transition ${
                             isSelected
                               ? "border-brand bg-brand/10 text-brand dark:text-brand-300 font-bold shadow-xs"
-                              : "border-ink/10 text-ink dark:border-(--theme-border) dark:text-ink hover:border-brand/40"
+                              : "border-(--theme-border) text-ink dark:border-(--theme-border) dark:text-ink hover:border-brand/40"
                           }`}
                         >
                           <i className={`${occ.icon} text-xl`} />
@@ -621,7 +621,7 @@ export const ReservationExperience = () => {
                           className={`flex items-center gap-3 rounded-2xl border p-3.5 cursor-pointer transition ${
                             isChecked
                               ? "border-brand bg-brand/5 dark:bg-brand/10 shadow-xs"
-                              : "border-ink/10 hover:border-brand/40 dark:border-(--theme-border)"
+                              : "border-(--theme-border) hover:border-brand/40 dark:border-(--theme-border)"
                           }`}
                         >
                           <input
@@ -652,14 +652,14 @@ export const ReservationExperience = () => {
                     value={decorationNotes}
                     onChange={(e) => setDecorationNotes(e.target.value)}
                     placeholder="E.g. Write 'Happy 30th Birthday Farhana!' on dessert, prepare baby high chair, or arrange flowers..."
-                    className="w-full rounded-2xl border border-ink/15 bg-transparent p-3 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink resize-none"
+                    className="w-full rounded-2xl border border-(--theme-border) bg-transparent p-3 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink resize-none"
                   />
                 </div>
               </div>
 
               {/* STEP 4: GUEST CONTACT INFO */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
-                <div className="border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+              <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
                   <h2 className="font-display text-xl font-bold text-ink dark:text-ink flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">4</span>
                     Primary Guest Contact
@@ -681,7 +681,7 @@ export const ReservationExperience = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="e.g. Tahmid Hassan"
-                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                      className="w-full rounded-xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
 
@@ -696,7 +696,7 @@ export const ReservationExperience = () => {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="e.g. +880 1711-234567"
-                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                      className="w-full rounded-xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
 
@@ -710,7 +710,7 @@ export const ReservationExperience = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="tahmid@example.com"
-                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
+                      className="w-full rounded-xl border border-(--theme-border) bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
                 </div>

@@ -121,8 +121,8 @@ export const Header = () => {
 
                   {/* Dropdown Menu */}
                   {userMenuOpen ? (
-                    <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-ink/10 bg-(--theme-surface) p-2 text-ink shadow-2xl backdrop-blur-xl dark:border-(--theme-border) z-50">
-                      <div className="border-b border-ink/10 px-3 py-2 dark:border-(--theme-border)">
+                    <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-(--theme-border) bg-(--theme-surface) p-2 text-ink shadow-2xl backdrop-blur-xl dark:border-(--theme-border) z-50">
+                      <div className="border-b border-(--theme-border) px-3 py-2 dark:border-(--theme-border)">
                         <p className="truncate text-xs font-bold">
                           {user.name}
                         </p>

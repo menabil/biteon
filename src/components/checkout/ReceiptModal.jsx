@@ -19,9 +19,9 @@ export const ReceiptModal = ({ order, onClose }) => {
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) text-ink shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink sm:max-h-[calc(100dvh-2.5rem)] print:my-0 print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
+      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-(--theme-border) bg-(--theme-surface) text-ink shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink sm:max-h-[calc(100dvh-2.5rem)] print:my-0 print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
         {/* Top Control Bar (Hidden when printing) */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-ink/10 bg-(--theme-surface) px-4 py-3 dark:border-(--theme-border) dark:bg-(--theme-surface) sm:px-6 sm:py-4 print:hidden">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-(--theme-border) bg-(--theme-surface) px-4 py-3 dark:border-(--theme-border) dark:bg-(--theme-surface) sm:px-6 sm:py-4 print:hidden">
           <div className="flex items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand/10 text-brand font-bold">
               <i className="ri-bill-line" />
@@ -57,7 +57,7 @@ export const ReceiptModal = ({ order, onClose }) => {
           className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-7 print:m-0 print:overflow-visible print:p-0"
         >
           {/* Invoice Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-ink/10 pb-6 dark:border-(--theme-border)">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-(--theme-border) pb-6 dark:border-(--theme-border)">
             <div>
               <div className="flex items-center gap-2">
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-(--theme-button-text) font-black text-sm">
@@ -133,14 +133,14 @@ export const ReceiptModal = ({ order, onClose }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-ink/10 pb-2 text-ink-700 dark:border-(--theme-border) dark:text-ink/60">
+                <tr className="border-b border-(--theme-border) pb-2 text-ink-700 dark:border-(--theme-border) dark:text-ink/60">
                   <th className="py-2.5 font-bold">Dish Item</th>
                   <th className="py-2.5 text-center font-bold">Qty</th>
                   <th className="py-2.5 text-right font-bold">Price</th>
                   <th className="py-2.5 text-right font-bold">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink/8 dark:divide-white/8">
+              <tbody className="divide-y divide-(--theme-border) dark:divide-(--theme-border)">
                 {(order.items || []).map((item, idx) => {
                   const qty = item.qty || item.quantity || 1;
                   const priceStr = item.price || item.menuItemPrice || "$0.00";
@@ -170,7 +170,7 @@ export const ReceiptModal = ({ order, onClose }) => {
           </div>
 
           {/* Financial Breakdown */}
-          <div className="border-t border-ink/10 pt-4 dark:border-(--theme-border)">
+          <div className="border-t border-(--theme-border) pt-4 dark:border-(--theme-border)">
             <div className="ml-auto max-w-xs space-y-1.5 text-xs">
               <div className="flex justify-between text-ink-700 dark:text-ink/70">
                 <span>Items Subtotal:</span>
@@ -208,7 +208,7 @@ export const ReceiptModal = ({ order, onClose }) => {
                 </div>
               )}
 
-              <div className="flex justify-between border-t border-ink/10 pt-2 text-base font-extrabold text-ink dark:border-(--theme-border) dark:text-ink">
+              <div className="flex justify-between border-t border-(--theme-border) pt-2 text-base font-extrabold text-ink dark:border-(--theme-border) dark:text-ink">
                 <span>Grand Total:</span>
                 <span className="font-display text-lg text-brand dark:text-brand-300">
                   {formatUsd(order.total)}
@@ -218,7 +218,7 @@ export const ReceiptModal = ({ order, onClose }) => {
           </div>
 
           {/* Receipt Footer */}
-          <div className="border-t border-dashed border-ink/15 pt-4 text-center text-[11px] text-ink-700 dark:border-(--theme-border) dark:text-ink/50">
+          <div className="border-t border-dashed border-(--theme-border) pt-4 text-center text-[11px] text-ink-700 dark:border-(--theme-border) dark:text-ink/50">
             <p className="font-bold">
               Thank you for dining with {siteConfig.name}!
             </p>
@@ -230,7 +230,7 @@ export const ReceiptModal = ({ order, onClose }) => {
         </div>
 
         {/* Modal Bottom Actions (Hidden when printing) */}
-        <div className="flex shrink-0 flex-col items-center justify-between gap-3 border-t border-ink/10 bg-(--theme-surface) px-4 py-3 dark:border-(--theme-border) dark:bg-(--theme-surface) sm:flex-row sm:px-6 sm:py-4 print:hidden">
+        <div className="flex shrink-0 flex-col items-center justify-between gap-3 border-t border-(--theme-border) bg-(--theme-surface) px-4 py-3 dark:border-(--theme-border) dark:bg-(--theme-surface) sm:flex-row sm:px-6 sm:py-4 print:hidden">
           <p className="text-xs text-ink-700 dark:text-ink/60">
             Receipt saved in your order history.
           </p>
@@ -245,7 +245,7 @@ export const ReceiptModal = ({ order, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="flex flex-1 items-center justify-center rounded-xl border border-ink/15 bg-(--theme-surface) px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-ink/5 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink sm:flex-none"
+              className="flex flex-1 items-center justify-center rounded-xl border border-(--theme-border) bg-(--theme-surface) px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-ink/5 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink sm:flex-none"
             >
               Close
             </button>

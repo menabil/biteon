@@ -161,8 +161,8 @@ export const AdminDashboard = () => {
     return (
       <div className="min-h-screen bg-(--theme-page) pb-20 pt-32 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink flex items-center justify-center">
         <Container className="max-w-md text-center">
-          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-amber-500/10 text-3xl text-amber-500">
+          <div className="rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
+            <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand/10 text-3xl text-brand">
               <i className="ri-shield-keyhole-line" />
             </span>
             <h1 className="mt-4 font-display text-2xl font-bold text-ink dark:text-ink">
@@ -199,7 +199,7 @@ export const AdminDashboard = () => {
       )}
       <Container>
         {/* Top Header / Breadcrumb */}
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-ink/10 pb-6 dark:border-(--theme-border) md:flex-row md:items-center">
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-(--theme-border) pb-6 dark:border-(--theme-border) md:flex-row md:items-center">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand dark:text-brand-300">
               <Link href="/" className="hover:underline">
@@ -226,12 +226,12 @@ export const AdminDashboard = () => {
 
         {/* Quick Stats Grid */}
         <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
                 Today&apos;s Order Value
               </span>
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand dark:text-brand-300">
                 <i className="ri-money-dollar-circle-line text-xl" />
               </span>
             </div>
@@ -244,7 +244,7 @@ export const AdminDashboard = () => {
             </span>
           </div>
 
-          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
                 Active Orders
@@ -262,12 +262,12 @@ export const AdminDashboard = () => {
             </span>
           </div>
 
-          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
                 Reservations
               </span>
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand dark:text-brand-300">
                 <i className="ri-calendar-event-line text-xl" />
               </span>
             </div>
@@ -280,12 +280,12 @@ export const AdminDashboard = () => {
             </span>
           </div>
 
-          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
                 Menu Dishes
               </span>
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand dark:text-brand-300">
                 <i className="ri-restaurant-2-line text-xl" />
               </span>
             </div>
@@ -299,7 +299,7 @@ export const AdminDashboard = () => {
         </div>
 
         {/* Tab Navigation */}
-        <div className="mb-6 flex flex-wrap gap-2 border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+        <div className="mb-6 flex flex-wrap gap-2 border-b border-(--theme-border) pb-4 dark:border-(--theme-border)">
           <button
             type="button"
             onClick={() => setActiveTab("overview")}

@@ -20,7 +20,7 @@ export const AdminMenuManagement = ({
     {activeTab === "menu" ? (
       <div className="space-y-6">
         {/* Action Bar */}
-        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface) md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface) md:flex-row md:items-center">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             {/* Search */}
             <div className="relative min-w-55 flex-1">
@@ -30,7 +30,7 @@ export const AdminMenuManagement = ({
                 placeholder="Search dish title..."
                 value={menuSearch}
                 onChange={(e) => setMenuSearch(e.target.value)}
-                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-2 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
+                className="w-full rounded-xl border border-(--theme-border) bg-(--theme-surface) py-2 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
               />
             </div>
 
@@ -38,7 +38,7 @@ export const AdminMenuManagement = ({
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-2 text-sm text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
+              className="rounded-xl border border-(--theme-border) bg-(--theme-surface) px-3 py-2 text-sm text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
             >
               <option value="all">All Categories</option>
               {menuTabs.map((t) => (
@@ -59,10 +59,10 @@ export const AdminMenuManagement = ({
         </div>
 
         {/* Menu Table */}
-        <div className="overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+        <div className="overflow-hidden rounded-3xl border border-(--theme-border) bg-(--theme-surface) shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-ink/10 bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-(--theme-border) dark:bg-ink/2 dark:text-ink/60">
+              <thead className="border-b border-(--theme-border) bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-(--theme-border) dark:bg-ink/2 dark:text-ink/60">
                 <tr>
                   <th className="px-5 py-4">Dish</th>
                   <th className="px-5 py-4">Category</th>
@@ -71,7 +71,7 @@ export const AdminMenuManagement = ({
                   <th className="px-5 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink/5 dark:divide-white/5">
+              <tbody className="divide-y divide-(--theme-border) dark:divide-(--theme-border)">
                 {filteredMenu.length === 0 ? (
                   <tr>
                     <td
