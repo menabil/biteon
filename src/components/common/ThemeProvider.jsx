@@ -8,6 +8,9 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { readAppStorageItem } from "@/lib/storage";
+
+const THEME_STORAGE_KEY = "biteon-theme";
 
 const ThemeContext = createContext({
   theme: "light",
@@ -25,7 +28,7 @@ const getStoredTheme = () => {
   }
 
   try {
-    const storedTheme = localStorage.getItem("reshto-theme");
+    const storedTheme = readAppStorageItem(THEME_STORAGE_KEY);
     if (storedTheme === "dark" || storedTheme === "light") {
       return storedTheme;
     }
@@ -79,7 +82,7 @@ export const ThemeProvider = ({ children }) => {
       applyTheme(nextTheme);
     };
     const handleStorageChange = (event) => {
-      if (event.key !== "reshto-theme") {
+      if (event.key !== THEME_STORAGE_KEY) {
         return;
       }
       const nextTheme =
@@ -115,7 +118,7 @@ export const ThemeProvider = ({ children }) => {
     setThemeState(newTheme);
     applyTheme(newTheme);
     try {
-      localStorage.setItem("reshto-theme", newTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, newTheme);
     } catch {
       // ignore
     }

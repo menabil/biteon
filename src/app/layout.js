@@ -123,7 +123,16 @@ export default function RootLayout({ children }) {
               (function() {
                 var storedTheme = null;
                 try {
-                  storedTheme = localStorage.getItem('reshto-theme');
+                  storedTheme = localStorage.getItem('biteon-theme');
+                  if (storedTheme === null) {
+                    storedTheme = localStorage.getItem('reshto-theme');
+                    if (storedTheme === 'dark' || storedTheme === 'light') {
+                      localStorage.setItem('biteon-theme', storedTheme);
+                      localStorage.removeItem('reshto-theme');
+                    }
+                  } else {
+                    localStorage.removeItem('reshto-theme');
+                  }
                 } catch (e) {}
                 var prefersDark = window.matchMedia &&
                   window.matchMedia('(prefers-color-scheme: dark)').matches;

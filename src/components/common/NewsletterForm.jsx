@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { readAppStorageItem } from "@/lib/storage";
 
 export const NewsletterForm = () => {
   const [email, setEmail] = useState("");
@@ -17,12 +18,12 @@ export const NewsletterForm = () => {
     setTimeout(() => {
       try {
         const subscribers = JSON.parse(
-          localStorage.getItem("reshto-subscribers") || "[]",
+          readAppStorageItem("biteon-subscribers") || "[]",
         );
         if (!subscribers.includes(email.trim().toLowerCase())) {
           subscribers.push(email.trim().toLowerCase());
           localStorage.setItem(
-            "reshto-subscribers",
+            "biteon-subscribers",
             JSON.stringify(subscribers),
           );
         }

@@ -53,6 +53,8 @@ admin dashboard is not an access-control boundary.
 
 The interface is English-only, and menu and order prices are fixed to USD.
 Language and currency switching are not supported.
+Existing Reshto-prefixed browser data is migrated to Biteon-prefixed keys when
+accessed.
 
 ## Learn More
 

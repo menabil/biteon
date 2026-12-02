@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, useMemo } from "react";
 import { menu, menuTabs } from "@/data/data";
+import { readAppStorageItem } from "@/lib/storage";
 
 const StoreContext = createContext(null);
 
@@ -117,16 +118,16 @@ export const StoreProvider = ({ children }) => {
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     try {
-      const savedMenu = localStorage.getItem("reshto-menu");
+      const savedMenu = readAppStorageItem("biteon-menu");
       if (savedMenu) {
         const parsedMenu = JSON.parse(savedMenu);
         setMenuItems(restoreMenuItems(parsedMenu));
       }
 
-      const savedCart = localStorage.getItem("reshto-cart");
+      const savedCart = readAppStorageItem("biteon-cart");
       if (savedCart) setQuantities(JSON.parse(savedCart));
 
-      const savedOrders = localStorage.getItem("reshto-orders");
+      const savedOrders = readAppStorageItem("biteon-orders");
       if (savedOrders) {
         const parsedOrders = JSON.parse(savedOrders);
         const customerOrders = Array.isArray(parsedOrders)
@@ -144,11 +145,11 @@ export const StoreProvider = ({ children }) => {
           !Array.isArray(parsedOrders) ||
           customerOrders.length !== parsedOrders.length
         ) {
-          localStorage.setItem("reshto-orders", JSON.stringify(customerOrders));
+          localStorage.setItem("biteon-orders", JSON.stringify(customerOrders));
         }
       }
 
-      const savedReservations = localStorage.getItem("reshto-reservations");
+      const savedReservations = readAppStorageItem("biteon-reservations");
       if (savedReservations) {
         const parsedReservations = JSON.parse(savedReservations);
         const customerReservations = Array.isArray(parsedReservations)
@@ -168,13 +169,13 @@ export const StoreProvider = ({ children }) => {
           customerReservations.length !== parsedReservations.length
         ) {
           localStorage.setItem(
-            "reshto-reservations",
+            "biteon-reservations",
             JSON.stringify(customerReservations),
           );
         }
       }
 
-      const savedReviews = localStorage.getItem("reshto-reviews");
+      const savedReviews = readAppStorageItem("biteon-reviews");
       if (savedReviews) {
         const parsedReviews = JSON.parse(savedReviews);
         const customerReviews = Array.isArray(parsedReviews)
@@ -188,7 +189,7 @@ export const StoreProvider = ({ children }) => {
           !Array.isArray(parsedReviews) ||
           customerReviews.length !== parsedReviews.length
         ) {
-          localStorage.setItem("reshto-reviews", JSON.stringify(customerReviews));
+          localStorage.setItem("biteon-reviews", JSON.stringify(customerReviews));
         }
       }
     } catch {
@@ -217,7 +218,7 @@ export const StoreProvider = ({ children }) => {
       } else {
         delete next[cartId];
       }
-      saveToStorage("reshto-cart", next);
+      saveToStorage("biteon-cart", next);
       return next;
     });
   };
@@ -226,14 +227,14 @@ export const StoreProvider = ({ children }) => {
     setQuantities((current) => {
       const next = { ...current };
       delete next[cartId];
-      saveToStorage("reshto-cart", next);
+      saveToStorage("biteon-cart", next);
       return next;
     });
   };
 
   const clearCart = () => {
     setQuantities({});
-    saveToStorage("reshto-cart", {});
+    saveToStorage("biteon-cart", {});
   };
 
   // Cart Drawer open/close
@@ -389,7 +390,7 @@ export const StoreProvider = ({ children }) => {
 
     const nextOrders = [newOrder, ...orders];
     setOrders(nextOrders);
-    saveToStorage("reshto-orders", nextOrders);
+    saveToStorage("biteon-orders", nextOrders);
     clearCart();
     setAppliedCoupon(null);
     return newOrder;
@@ -400,7 +401,7 @@ export const StoreProvider = ({ children }) => {
       o.id === orderId ? { ...o, status: newStatus } : o
     );
     setOrders(nextOrders);
-    saveToStorage("reshto-orders", nextOrders);
+    saveToStorage("biteon-orders", nextOrders);
   };
 
   // --- RESERVATION OPERATIONS ---
@@ -428,7 +429,7 @@ export const StoreProvider = ({ children }) => {
 
     const nextRes = [newRes, ...reservations];
     setReservations(nextRes);
-    saveToStorage("reshto-reservations", nextRes);
+    saveToStorage("biteon-reservations", nextRes);
     return newRes;
   };
 
@@ -437,7 +438,7 @@ export const StoreProvider = ({ children }) => {
       r.id === resId ? { ...r, status: newStatus } : r
     );
     setReservations(nextRes);
-    saveToStorage("reshto-reservations", nextRes);
+    saveToStorage("biteon-reservations", nextRes);
   };
 
   // --- MENU MANAGEMENT (ADMIN CRUD) ---
@@ -461,14 +462,14 @@ export const StoreProvider = ({ children }) => {
 
     const nextMenu = [newItem, ...menuItems];
     setMenuItems(nextMenu);
-    saveToStorage("reshto-menu", serializeMenuItems(nextMenu));
+    saveToStorage("biteon-menu", serializeMenuItems(nextMenu));
     return newItem;
   };
 
   const deleteMenuItem = (itemId) => {
     const nextMenu = menuItems.filter((i) => i.id !== itemId && i.cartId !== itemId);
     setMenuItems(nextMenu);
-    saveToStorage("reshto-menu", serializeMenuItems(nextMenu));
+    saveToStorage("biteon-menu", serializeMenuItems(nextMenu));
   };
 
   const toggleMenuItemStock = (itemId) => {
@@ -476,7 +477,7 @@ export const StoreProvider = ({ children }) => {
       i.id === itemId || i.cartId === itemId ? { ...i, inStock: !i.inStock } : i
     );
     setMenuItems(nextMenu);
-    saveToStorage("reshto-menu", serializeMenuItems(nextMenu));
+    saveToStorage("biteon-menu", serializeMenuItems(nextMenu));
   };
 
   // --- REVIEWS OPERATIONS ---
@@ -495,7 +496,7 @@ export const StoreProvider = ({ children }) => {
     };
     const nextReviews = [newRev, ...reviews];
     setReviews(nextReviews);
-    saveToStorage("reshto-reviews", nextReviews);
+    saveToStorage("biteon-reviews", nextReviews);
     return newRev;
   };
 

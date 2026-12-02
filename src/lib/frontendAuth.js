@@ -1,5 +1,7 @@
-const ACCOUNTS_KEY = "reshto-auth-accounts-v1";
-const SESSION_KEY = "reshto-user";
+import { readAppStorageItem, removeAppStorageItem } from "./storage.js";
+
+const ACCOUNTS_KEY = "biteon-auth-accounts-v1";
+const SESSION_KEY = "biteon-user";
 const ADMIN_EMAIL = "mr.nabil.dev@gmail.com";
 const PASSWORD_ITERATIONS = 210000;
 
@@ -42,7 +44,7 @@ const hashPassword = async (password, salt) => {
 };
 
 const readAccounts = () => {
-  const rawAccounts = localStorage.getItem(ACCOUNTS_KEY);
+  const rawAccounts = readAppStorageItem(ACCOUNTS_KEY);
   if (!rawAccounts) return [];
 
   const accounts = JSON.parse(rawAccounts);
@@ -74,7 +76,7 @@ const createUserId = () => {
 };
 
 export const restoreFrontendSession = () => {
-  const rawSession = localStorage.getItem(SESSION_KEY);
+  const rawSession = readAppStorageItem(SESSION_KEY);
   if (!rawSession) return null;
 
   const savedSession = JSON.parse(rawSession);
@@ -84,7 +86,7 @@ export const restoreFrontendSession = () => {
 
   const account = readAccounts().find((candidate) => candidate.id === savedSession.id);
   if (!account) {
-    localStorage.removeItem(SESSION_KEY);
+    removeAppStorageItem(SESSION_KEY);
     return null;
   }
 
@@ -237,5 +239,5 @@ export const updateFrontendProfile = ({
 };
 
 export const clearFrontendSession = () => {
-  localStorage.removeItem(SESSION_KEY);
+  removeAppStorageItem(SESSION_KEY);
 };

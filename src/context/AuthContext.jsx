@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     const handleStorage = (event) => {
-      if (event.key !== "reshto-user") return;
+      if (event.key !== "biteon-user") return;
       try {
         setUser(restoreFrontendSession());
       } catch {
