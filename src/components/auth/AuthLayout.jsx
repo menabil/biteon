@@ -7,7 +7,10 @@ export const AuthLayout = ({ mode, title, description, children }) => {
   const isLogin = mode === "login";
 
   return (
-    <main className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-(--theme-page) px-4 pt-28 pb-8 transition-colors duration-300 dark:bg-(--theme-page) md:pb-10">
+    <section
+      aria-label={isLogin ? "Sign in" : "Create account"}
+      className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-(--theme-page) px-4 pt-28 pb-8 transition-colors duration-300 dark:bg-(--theme-page) md:pb-10"
+    >
       <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-brand/10 blur-3xl dark:bg-brand/5" />
       <div className="pointer-events-none absolute -bottom-40 -right-32 h-120 w-120 rounded-full bg-brand/5 blur-3xl" />
 
@@ -119,6 +122,6 @@ export const AuthLayout = ({ mode, title, description, children }) => {
           </section>
         </div>
       </Container>
-    </main>
+    </section>
   );
 };

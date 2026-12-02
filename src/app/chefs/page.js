@@ -4,18 +4,14 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { GalleryExperience } from "@/components/gallery/GalleryExperience";
 import { foodImages } from "@/constants/images";
 import { chefs } from "@/data/data";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "Meet Our Chefs | Biteon" },
+export const metadata = createPageMetadata({
+  title: "Meet Our Chefs | Biteon",
   description:
-    "Meet the world-class culinary artists, pastry masters, and executive chefs at Biteon.",
-  alternates: {
-    canonical: "/chefs",
-  },
-  openGraph: {
-    url: "/chefs",
-  },
-};
+    "Meet Biteon's chefs and discover the people, craft, and fresh ingredients behind our restaurant menu.",
+  path: "/chefs",
+});
 
 const chefDetails = [
   {

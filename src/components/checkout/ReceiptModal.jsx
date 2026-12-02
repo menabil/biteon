@@ -82,9 +82,9 @@ export const ReceiptModal = ({ order, onClose }) => {
               <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-extrabold text-brand">
                 {order.paymentStatus || "Order Confirmed"}
               </span>
-              <h1 className="mt-2 text-lg font-black text-ink dark:text-ink font-mono">
+              <h2 className="mt-2 text-lg font-black text-ink dark:text-ink font-mono">
                 {order.id}
-              </h1>
+              </h2>
               <p className="text-xs text-ink-700 dark:text-ink/60">
                 Date: {order.date || "Today"}
               </p>

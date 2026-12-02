@@ -5,18 +5,14 @@ import { Chefs } from "@/components/home/Chefs";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { foodImages } from "@/constants/images";
 import { AboutContent } from "@/components/about/AboutContent";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "About Us | Biteon" },
+export const metadata = createPageMetadata({
+  title: "About Us | Biteon",
   description:
-    "Learn more about Biteon, our team, history and our love for fresh culinary craft.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    url: "/about",
-  },
-};
+    "Discover Biteon's story, kitchen values, and the people behind our fresh, thoughtful dining experience in Dhaka.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return <AboutContent />;

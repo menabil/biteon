@@ -69,9 +69,9 @@ export const Testimonials = () => {
                     <i key={i} className="ri-star-fill text-sm" />
                   ))}
                 </div>
-                <h5 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">
+                <h3 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">
                   {item.reviewHL}
-                </h5>
+                </h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-700/70 dark:text-ink/65">
                   {item.review}
                 </p>

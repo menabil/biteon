@@ -168,9 +168,9 @@ export const AdminOverview = ({
 
           {/* Quick Actions */}
           <div className="rounded-3xl border border-amber-500/20 bg-amber-500/5 p-6 dark:border-amber-500/20 dark:bg-amber-500/5">
-            <h4 className="font-display font-bold text-amber-800 dark:text-amber-300">
+            <h3 className="font-display font-bold text-amber-800 dark:text-amber-300">
               <i className="ri-settings-3-line mr-1" /> Quick Actions
-            </h4>
+            </h3>
             <p className="mt-2 text-xs leading-relaxed text-amber-900/70 dark:text-amber-200/70">
               Add a menu item here. Your changes are saved in this browser.
             </p>

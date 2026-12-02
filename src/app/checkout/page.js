@@ -1,14 +1,13 @@
 import { CheckoutExperience } from "@/components/checkout/CheckoutExperience";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "Checkout & Order Confirmation | Biteon" },
+export const metadata = createPageMetadata({
+  title: "Checkout & Order Confirmation | Biteon",
   description:
-    "Complete your food order from Biteon restaurant. Select delivery or pickup, enter shipping details, apply discount coupons, and pay online or via Cash on Delivery.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+    "Review your Biteon order, choose delivery or pickup, and enter the details needed to complete checkout.",
+  path: "/checkout",
+  noIndex: true,
+});
 
 export default function CheckoutPage() {
   return <CheckoutExperience />;

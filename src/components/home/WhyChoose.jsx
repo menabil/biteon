@@ -20,7 +20,7 @@ export const WhyChoose = () => {
                 >
                   <i className={item.icon} />
                 </span>
-                <h5 className="mt-5 font-display text-xl font-bold">{item.title}</h5>
+                <h3 className="mt-5 font-display text-xl font-bold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-700/70 dark:text-ink/60">{item.text}</p>
               </article>
             </Reveal>

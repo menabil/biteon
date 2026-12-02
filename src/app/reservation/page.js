@@ -1,18 +1,14 @@
 import { Container } from "@/components/ui/Container";
 import { ReservationExperience } from "@/components/reservation/ReservationExperience";
 import { siteConfig } from "@/constants/site";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "Book a Table & Seating Zones | Biteon" },
+export const metadata = createPageMetadata({
+  title: "Book a Table | Biteon Restaurant Reservations",
   description:
     "Reserve your dining table at Biteon. Select outdoor patio, window corner, or VIP lounge with customized anniversary and birthday decoration notes.",
-  alternates: {
-    canonical: "/reservation",
-  },
-  openGraph: {
-    url: "/reservation",
-  },
-};
+  path: "/reservation",
+});
 
 const guidelines = [
   {

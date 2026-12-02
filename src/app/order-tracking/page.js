@@ -1,15 +1,14 @@
 import { Suspense } from "react";
 import OrderTrackingExperience from "@/components/tracking/OrderTrackingExperience";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "Live Order Tracking | Biteon" },
+export const metadata = createPageMetadata({
+  title: "Order Tracking | Biteon",
   description:
-    "Track your fresh meal in real-time from our kitchen to your doorstep with live GPS route and courier updates.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+    "Check the latest saved status for your Biteon order using its order ID.",
+  path: "/order-tracking",
+  noIndex: true,
+});
 
 export default function OrderTrackingPage() {
   return (

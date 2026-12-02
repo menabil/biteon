@@ -1,16 +1,12 @@
 import { ContactExperience } from "@/components/contact/ContactExperience";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "Contact Us | Biteon" },
+export const metadata = createPageMetadata({
+  title: "Contact Us | Biteon",
   description:
-    "Get in touch with Biteon restaurant for table inquiries, private catering, feedback, or directions.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    url: "/contact",
-  },
-};
+    "Contact Biteon in Dhaka for table inquiries, restaurant details, feedback, and help with your visit.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return <ContactExperience />;

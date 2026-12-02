@@ -165,9 +165,9 @@ export const AdminDashboard = () => {
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-amber-500/10 text-3xl text-amber-500">
               <i className="ri-shield-keyhole-line" />
             </span>
-            <h2 className="mt-4 font-display text-2xl font-bold text-ink dark:text-ink">
+            <h1 className="mt-4 font-display text-2xl font-bold text-ink dark:text-ink">
               Admin Access Required
-            </h2>
+            </h1>
             <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-ink/60">
               This dashboard is reserved for restaurant managers and kitchen
               chefs. Please sign in with administrator credentials.

@@ -1,18 +1,12 @@
 import { HomeLanding } from "@/components/home/HomeLanding";
 import { siteConfig } from "@/constants/site";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: {
-    absolute: "Biteon | Fresh Restaurant Menu, Reservations & Online Ordering",
-  },
+export const metadata = createPageMetadata({
+  title: "Biteon | Fresh Restaurant Menu, Reservations & Online Ordering",
   description: siteConfig.description,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    url: "/",
-  },
-};
+  path: "/",
+});
 
 export default function HomePage() {
   return <HomeLanding />;

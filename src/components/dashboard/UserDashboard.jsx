@@ -89,9 +89,9 @@ export const UserDashboard = () => {
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand/10 text-3xl text-brand">
               <i className="ri-user-smile-line" />
             </span>
-            <h2 className="mt-4 font-display text-2xl font-bold text-ink dark:text-ink">
+            <h1 className="mt-4 font-display text-2xl font-bold text-ink dark:text-ink">
               Customer Sign In
-            </h2>
+            </h1>
             <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-ink/60">
               Please sign in or register to view your order history and manage table reservations.
             </p>
@@ -332,7 +332,7 @@ export const UserDashboard = () => {
             {userOrders.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-ink/20 p-12 text-center dark:border-(--theme-border)">
                 <i className="ri-shopping-bag-3-line text-4xl text-ink-700/40 dark:text-ink/40" />
-                <h4 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">No orders yet</h4>
+                <h3 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">No orders yet</h3>
                 <p className="mt-1 text-xs text-ink-700/60 dark:text-ink/60">Explore our delicious menu and place your first order.</p>
                 <Link href="/order" className="btn-brand mt-4 inline-flex py-2! text-xs!">
                   Order Now <i className="ri-arrow-right-line" />
@@ -426,7 +426,7 @@ export const UserDashboard = () => {
             {userReservations.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-ink/20 p-12 text-center dark:border-(--theme-border)">
                 <i className="ri-calendar-check-line text-4xl text-ink-700/40 dark:text-ink/40" />
-                <h4 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">No table bookings yet</h4>
+                <h3 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">No table bookings yet</h3>
                 <p className="mt-1 text-xs text-ink-700/60 dark:text-ink/60">Reserve a table in advance for an unforgettable dining experience.</p>
                 <Link href="/reservation" className="btn-brand mt-4 inline-flex py-2! text-xs!">
                   Book a Table <i className="ri-arrow-right-line" />
@@ -558,9 +558,9 @@ export const UserDashboard = () => {
             {userReviews.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-ink/20 p-10 text-center dark:border-(--theme-border)">
                 <i className="ri-star-smile-line text-4xl text-ink-700/40 dark:text-ink/40" />
-                <h4 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">
+                <h3 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">
                   No reviews yet
-                </h4>
+                </h3>
                 <p className="mt-1 text-xs text-ink-700/60 dark:text-ink/60">
                   Reviews you write will appear here.
                 </p>

@@ -38,9 +38,9 @@ export const Footer = () => {
               an experience. Seasonal ingredients, thoughtful cooking, and
               memorable hospitality.
             </p>
-            <h5 className="mt-6 font-display text-base font-bold">
+            <h2 className="mt-6 font-display text-base font-bold">
               Follow Us
-            </h5>
+            </h2>
             <div className="mt-3 flex items-center gap-3">
               {socials.map((s) => (
                 <a
@@ -58,9 +58,9 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <h5 className="font-display text-base font-bold">
+            <h2 className="font-display text-base font-bold">
               Explore
-            </h5>
+            </h2>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <Link
@@ -114,9 +114,9 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <h5 className="font-display text-base font-bold">
+            <h2 className="font-display text-base font-bold">
               Portals &amp; Info
-            </h5>
+            </h2>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <Link
@@ -154,9 +154,9 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-4">
-            <h5 className="font-display text-base font-bold">
+            <h2 className="font-display text-base font-bold">
               Opening Hours
-            </h5>
+            </h2>
             <Link
               href="/contact"
               className="mt-4 block text-sm text-white/60 transition hover:text-brand"

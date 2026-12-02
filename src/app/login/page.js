@@ -1,13 +1,12 @@
 import { LoginExperience } from "@/components/auth/LoginExperience";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "Sign In | Biteon" },
+export const metadata = createPageMetadata({
+  title: "Sign In | Biteon",
   description: "Sign in to your Biteon account with your email and password.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+  path: "/login",
+  noIndex: true,
+});
 
 export default function LoginPage() {
   return <LoginExperience />;

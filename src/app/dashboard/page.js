@@ -1,13 +1,12 @@
 import { UserDashboard } from "@/components/dashboard/UserDashboard";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "User Dashboard | Biteon" },
+export const metadata = createPageMetadata({
+  title: "User Dashboard | Biteon",
   description: "View your Biteon food orders and table bookings.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+  path: "/dashboard",
+  noIndex: true,
+});
 
 export default function DashboardPage() {
   return <UserDashboard />;

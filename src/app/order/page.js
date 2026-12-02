@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 import { OrderExperience } from "@/components/order/OrderExperience";
+import { createPageMetadata } from "@/lib/seoMetadata";
 
-export const metadata = {
-  title: { absolute: "Order Now | Biteon" },
-  description: "Browse the Biteon menu and build your order.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata = createPageMetadata({
+  title: "Order Food Online | Biteon",
+  description:
+    "Choose dishes from the Biteon menu and prepare an online order for delivery or pickup.",
+  path: "/order",
+  noIndex: true,
+});
 
 async function OrderRouteContent({ searchParams }) {
   const params = await searchParams;
