@@ -113,7 +113,7 @@ export const Header = () => {
                     <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-xs font-bold text-white uppercase">
                       {user.name ? user.name[0] : "U"}
                     </span>
-                    <span className="max-w-[70px] truncate text-xs font-semibold">
+                    <span className="max-w-17.5 truncate text-xs font-semibold">
                       {user.name.split(" ")[0]}
                     </span>
                     <i className="ri-arrow-down-s-line text-xs" />
@@ -121,7 +121,7 @@ export const Header = () => {
 
                   {/* Dropdown Menu */}
                   {userMenuOpen ? (
-                    <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-ink/10 bg-[var(--theme-surface)] p-2 text-ink shadow-2xl backdrop-blur-xl dark:border-white/10 z-50">
+                    <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-ink/10 bg-(--theme-surface) p-2 text-ink shadow-2xl backdrop-blur-xl dark:border-white/10 z-50">
                       <div className="border-b border-ink/10 px-3 py-2 dark:border-white/10">
                         <p className="truncate text-xs font-bold">
                           {user.name}
