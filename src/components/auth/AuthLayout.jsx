@@ -7,14 +7,14 @@ export const AuthLayout = ({ mode, title, description, children }) => {
   const isLogin = mode === "login";
 
   return (
-    <main className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-(--theme-page) px-4 pt-28 pb-8 transition-colors duration-300 dark:bg-[#0f0e0d] md:pb-10">
+    <main className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-(--theme-page) px-4 pt-28 pb-8 transition-colors duration-300 dark:bg-(--theme-page) md:pb-10">
       <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-brand/10 blur-3xl dark:bg-brand/5" />
       <div className="pointer-events-none absolute -bottom-40 -right-32 h-120 w-120 rounded-full bg-brand/5 blur-3xl" />
 
       <Container className="relative z-10 max-w-6xl">
-        <div className="grid overflow-hidden rounded-[28px] border border-(--theme-border) bg-(--theme-surface) shadow-[0_18px_52px_-30px_rgba(26,26,26,.24)] dark:border-white/10 dark:bg-[#1e1c1a] lg:grid-cols-[.86fr_1.14fr]">
+        <div className="grid overflow-hidden rounded-[28px] border border-(--theme-border) bg-(--theme-surface) shadow-[0_18px_52px_-30px_rgba(26,26,26,.24)] dark:border-(--theme-border) dark:bg-(--theme-surface) lg:grid-cols-[.86fr_1.14fr]">
           <aside className="relative flex min-h-60 flex-col justify-between overflow-hidden bg-linear-to-br from-[#171512] via-[#24211d] to-[#39332b] p-7 text-white sm:p-9 lg:min-h-180 lg:p-11">
-            <div className="pointer-events-none absolute -right-24 -top-20 h-80 w-80 rounded-full border border-white/10" />
+            <div className="pointer-events-none absolute -right-24 -top-20 h-80 w-80 rounded-full border border-(--theme-border)" />
             <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-brand/15 blur-3xl" />
 
             <div className="relative z-10">
@@ -31,7 +31,7 @@ export const AuthLayout = ({ mode, title, description, children }) => {
             </div>
 
             <div className="relative z-10 mt-10 max-w-md lg:mt-16">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.16em] text-white/75">
+              <span className="inline-flex items-center gap-2 rounded-full border border-(--theme-border) bg-ink/5 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.16em] text-white/75">
                 <i className="ri-sparkling-2-line text-white/80" />
                 Your Biteon account
               </span>
@@ -54,7 +54,7 @@ export const AuthLayout = ({ mode, title, description, children }) => {
                     key={text}
                     className="flex items-center gap-3 text-sm font-semibold text-white/80"
                   >
-                    <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/80">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl border border-(--theme-border) bg-ink/5 text-white/80">
                       <i className={icon} />
                     </span>
                     {text}
@@ -63,7 +63,7 @@ export const AuthLayout = ({ mode, title, description, children }) => {
               </div>
             </div>
 
-            <div className="relative z-10 mt-8 hidden border-t border-white/10 pt-5 text-xs text-white/55 lg:block">
+            <div className="relative z-10 mt-8 hidden border-t border-(--theme-border) pt-5 text-xs text-white/55 lg:block">
               Fresh meals and warm hospitality, every time.
             </div>
           </aside>
@@ -78,7 +78,7 @@ export const AuthLayout = ({ mode, title, description, children }) => {
               </span>
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-ink transition hover:text-brand dark:text-white/80 dark:hover:text-brand-300"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-ink transition hover:text-brand dark:text-ink/80 dark:hover:text-brand-300"
               >
                 <i className="ri-arrow-left-line" />
                 <span className="hidden sm:inline">Back to Biteon</span>
@@ -88,11 +88,11 @@ export const AuthLayout = ({ mode, title, description, children }) => {
 
             <h2
               id="auth-heading"
-              className="mt-8 font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white sm:text-4xl"
+              className="mt-8 font-display text-3xl font-extrabold tracking-tight text-ink dark:text-ink sm:text-4xl"
             >
               {title}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-ink-700/65 dark:text-white/55">
+            <p className="mt-2 text-sm leading-6 text-ink-700/65 dark:text-ink/55">
               {description}
             </p>
 
@@ -107,7 +107,7 @@ export const AuthLayout = ({ mode, title, description, children }) => {
 
             <div className="mt-7">{children}</div>
 
-            <p className="mt-7 border-t border-ink/10 pt-5 text-center text-xs text-ink-700/55 dark:border-white/10 dark:text-white/45">
+            <p className="mt-7 border-t border-ink/10 pt-5 text-center text-xs text-ink-700/55 dark:border-(--theme-border) dark:text-ink/45">
               {isLogin ? "New to Biteon?" : "Already have an account?"}{" "}
               <Link
                 href={isLogin ? "/register" : "/login"}

@@ -29,7 +29,7 @@ export const AboutContent = () => {
         </Container>
       </section>
 
-      <section className="section bg-soft-primary transition-colors duration-300 dark:bg-[#0f0e0d]">
+      <section className="section bg-soft-primary transition-colors duration-300 dark:bg-(--theme-page)">
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <div className="about-photo-wrap overflow-hidden rounded-3xl shadow-xl">
             <SafeImage
@@ -42,10 +42,10 @@ export const AboutContent = () => {
               <i className="ri-leaf-line" />{" "}
               Our Philosophy
             </span>
-            <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight text-ink dark:text-white md:text-4xl">
+            <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight text-ink dark:text-ink md:text-4xl">
               A little care makes every plate special.
             </h2>
-            <p className="mt-5 leading-7 text-ink-700/65 dark:text-white/60">
+            <p className="mt-5 leading-7 text-ink-700/65 dark:text-ink/60">
               At Biteon, we bring together fresh produce, comforting classics,
               and the kind of hospitality that makes you want to stay a little
               longer. Every dish starts with quality ingredients and ends with
@@ -67,12 +67,12 @@ export const AboutContent = () => {
       <WhyChoose />
       <PopularCategories />
 
-      <section className="bg-brand py-14 text-center text-white dark:bg-[#1e1c1a]">
+      <section className="bg-brand py-14 text-center text-(--theme-button-text)">
         <Container>
           <h2 className="font-display text-3xl font-extrabold md:text-4xl">
             Have a special dietary request?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-white/80 md:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-(--theme-button-text)/80 md:text-base">
             We are happy to accommodate vegan, gluten-free, or specific
             allergen preferences. Let our servers know or give us a call before
             ordering.
@@ -80,14 +80,14 @@ export const AboutContent = () => {
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
-              className="dietary-cta rounded-2xl border border-brand-100 bg-brand-50 px-6 py-3 text-sm font-bold text-brand-800 shadow-lg transition hover:bg-brand-100 dark:border-white/10"
+              className="dietary-cta rounded-2xl border border-brand-100 bg-brand-50 px-6 py-3 text-sm font-bold text-brand-800 shadow-lg transition hover:bg-brand-100 dark:border-(--theme-border)"
             >
               Contact Kitchen{" "}
               <i className="ri-chat-3-line" />
             </Link>
             <Link
               href="/order"
-              className="dietary-cta rounded-2xl border border-white/30 bg-(--theme-overlay)/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-(--theme-overlay)/20"
+              className="dietary-cta rounded-2xl border border-(--theme-border) bg-(--theme-overlay)/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-(--theme-overlay)/20"
             >
               Browse Order Catalog{" "}
               <i className="ri-shopping-bag-3-line" />
@@ -114,7 +114,7 @@ export const AboutContent = () => {
             </Link>
             <Link
               href="/contact"
-              className="rounded-2xl border border-white/30 bg-(--theme-overlay)/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-(--theme-overlay)/20"
+              className="rounded-2xl border border-(--theme-border) bg-(--theme-overlay)/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-(--theme-overlay)/20"
             >
               Get Directions &amp; Hours
             </Link>

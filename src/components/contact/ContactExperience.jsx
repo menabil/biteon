@@ -57,31 +57,31 @@ export const ContactExperience = () => {
         </Container>
       </section>
 
-      <section className="section bg-[#f7f3eb] transition-colors duration-300 dark:bg-[#0f0e0d]">
+      <section className="section bg-(--theme-surface) transition-colors duration-300 dark:bg-(--theme-page)">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
             {/* Contact Form */}
-            <div className="h-fit self-start rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-xl dark:border-white/10 dark:bg-[#1e1c1a] sm:p-10">
+            <div className="h-fit self-start rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface) sm:p-10">
               <span className="section-pill dark:bg-brand-900/40 dark:text-brand-300">
                 <i className="ri-chat-smile-2-line" /> Send a Note
               </span>
-              <h2 className="mt-4 font-display text-2xl font-bold text-ink dark:text-white sm:text-3xl">
+              <h2 className="mt-4 font-display text-2xl font-bold text-ink dark:text-ink sm:text-3xl">
                 Leave us a message
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-white/60">
+              <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-ink/60">
                 Fill in the form below and our management team will reply within
                 24 hours.
               </p>
 
               {submitted ? (
-                <div className="mt-8 rounded-3xl bg-emerald-500/10 p-8 text-center ring-1 ring-emerald-500/20 dark:bg-emerald-500/15">
-                  <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500 text-3xl text-white">
+                <div className="mt-8 rounded-3xl border border-(--theme-border) bg-(--theme-surface) p-8 text-center">
+                  <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand/10 text-3xl text-brand">
                     <i className="ri-check-line" />
                   </span>
-                  <h3 className="mt-4 font-display text-xl font-bold text-ink dark:text-white">
+                  <h3 className="mt-4 font-display text-xl font-bold text-ink">
                     Message Sent Successfully!
                   </h3>
-                  <p className="mt-2 text-xs text-ink-700/70 dark:text-white/70">
+                  <p className="mt-2 text-xs text-ink-700/70">
                     Thank you, <strong>{form.name}</strong>. Your inquiry
                     regarding &quot;{form.subject}&quot; has been delivered
                     directly to our management inbox (
@@ -121,7 +121,7 @@ export const ContactExperience = () => {
                     </p>
                   )}
                   <div className="sm:col-span-1">
-                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-white">
+                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-ink">
                       Your Full Name *
                     </label>
                     <input
@@ -132,12 +132,12 @@ export const ContactExperience = () => {
                         setForm({ ...form, name: e.target.value })
                       }
                       placeholder="e.g. John Doe"
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
                     />
                   </div>
 
                   <div className="sm:col-span-1">
-                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-white">
+                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-ink">
                       Email Address *
                     </label>
                     <input
@@ -148,12 +148,12 @@ export const ContactExperience = () => {
                         setForm({ ...form, email: e.target.value })
                       }
                       placeholder="e.g. john@example.com"
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
                     />
                   </div>
 
                   <div className="sm:col-span-1">
-                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-white">
+                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-ink">
                       Phone Number
                     </label>
                     <input
@@ -163,12 +163,12 @@ export const ContactExperience = () => {
                         setForm({ ...form, phone: e.target.value })
                       }
                       placeholder="e.g. +880 1791-655368"
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
                     />
                   </div>
 
                   <div className="sm:col-span-1">
-                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-white">
+                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-ink">
                       Subject
                     </label>
                     <select
@@ -176,7 +176,7 @@ export const ContactExperience = () => {
                       onChange={(e) =>
                         setForm({ ...form, subject: e.target.value })
                       }
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-[#171614] dark:text-white dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink dark:focus:border-brand-300"
                     >
                       <option value="General Inquiry">General Inquiry</option>
                       <option value="Private Event & Catering">
@@ -192,7 +192,7 @@ export const ContactExperience = () => {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-white">
+                    <label className="mb-1.5 block text-xs font-bold text-ink dark:text-ink">
                       Your Message *
                     </label>
                     <textarea
@@ -203,7 +203,7 @@ export const ContactExperience = () => {
                         setForm({ ...form, message: e.target.value })
                       }
                       placeholder="Write your note, request, or questions here..."
-                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 p-4 text-xs text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-brand-300"
+                      className="w-full rounded-2xl border border-ink/15 bg-ink/5 p-4 text-xs text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink dark:focus:border-brand-300"
                     />
                   </div>
 
@@ -231,8 +231,8 @@ export const ContactExperience = () => {
 
             {/* Info Cards & Hours */}
             <div className="flex flex-col gap-6">
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
-                <h3 className="font-display text-xl font-bold text-ink dark:text-white">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <h3 className="font-display text-xl font-bold text-ink dark:text-ink">
                   Direct Contact
                 </h3>
 
@@ -242,10 +242,10 @@ export const ContactExperience = () => {
                       <i className="ri-map-pin-line" />
                     </span>
                     <div>
-                      <strong className="block text-xs font-bold text-ink dark:text-white">
+                      <strong className="block text-xs font-bold text-ink dark:text-ink">
                         Restaurant Location
                       </strong>
-                      <p className="mt-0.5 text-xs text-ink-700/70 dark:text-white/60">
+                      <p className="mt-0.5 text-xs text-ink-700/70 dark:text-ink/60">
                         {siteConfig.contact.address}
                       </p>
                     </div>
@@ -256,7 +256,7 @@ export const ContactExperience = () => {
                       <i className="ri-phone-line" />
                     </span>
                     <div>
-                      <strong className="block text-xs font-bold text-ink dark:text-white">
+                      <strong className="block text-xs font-bold text-ink dark:text-ink">
                         Phone &amp; Hotline
                       </strong>
                       <a
@@ -273,7 +273,7 @@ export const ContactExperience = () => {
                       <i className="ri-mail-line" />
                     </span>
                     <div>
-                      <strong className="block text-xs font-bold text-ink dark:text-white">
+                      <strong className="block text-xs font-bold text-ink dark:text-ink">
                         Email Address
                       </strong>
                       <a
@@ -288,16 +288,16 @@ export const ContactExperience = () => {
               </div>
 
               {/* Hours Card */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
-                <h3 className="font-display text-xl font-bold text-ink dark:text-white">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <h3 className="font-display text-xl font-bold text-ink dark:text-ink">
                   Opening Hours
                 </h3>
                 <div className="mt-4 divide-y divide-ink/5 text-xs dark:divide-white/5">
                   <div className="flex justify-between py-2.5">
-                    <span className="text-ink-700/70 dark:text-white/60">
+                    <span className="text-ink-700/70 dark:text-ink/60">
                       Every day
                     </span>
-                    <strong className="text-ink dark:text-white">
+                    <strong className="text-ink dark:text-ink">
                       Open 24 hours
                     </strong>
                   </div>
@@ -305,15 +305,15 @@ export const ContactExperience = () => {
               </div>
 
               {/* Map Container */}
-              <div className="overflow-hidden rounded-4xl border border-ink/10 bg-[#e5e3df] shadow-inner dark:border-white/10 dark:bg-[#171614] h-52 relative flex items-center justify-center text-center p-6">
+              <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-inner dark:border-(--theme-border) dark:bg-(--theme-surface) h-52 relative flex items-center justify-center text-center p-6">
                 <div className="relative z-10">
-                  <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-2xl text-white shadow-lg">
+                  <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-2xl text-(--theme-button-text) shadow-lg">
                     <i className="ri-map-pin-2-fill" />
                   </span>
-                  <strong className="mt-2 block font-display text-sm font-bold text-ink dark:text-white">
+                  <strong className="mt-2 block font-display text-sm font-bold text-ink dark:text-ink">
                     Biteon
                   </strong>
-                  <p className="mt-0.5 text-[11px] text-ink-700/70 dark:text-white/60">
+                  <p className="mt-0.5 text-[11px] text-ink-700/70 dark:text-ink/60">
                     Dhaka 1215, Bangladesh
                   </p>
                 </div>

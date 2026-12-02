@@ -24,7 +24,7 @@ export const ExploreMenu = () => {
   );
 
   return (
-    <section id="menu" className="section bg-[#f2ece1] transition-colors duration-300 dark:bg-[#171614]">
+    <section id="menu" className="section bg-(--theme-surface) transition-colors duration-300 dark:bg-(--theme-surface)">
       {quickViewDish && (
         <FoodQuickViewModal
           dish={quickViewDish}
@@ -39,7 +39,7 @@ export const ExploreMenu = () => {
           />
 
           {/* Search bar */}
-          <div className="menu-search dark:bg-[#182a21] dark:border-white/10 dark:text-white">
+          <div className="menu-search dark:bg-(--theme-surface) dark:border-(--theme-border) dark:text-ink">
             <i className="ri-search-line" aria-hidden="true" />
             <input
               type="search"
@@ -47,14 +47,14 @@ export const ExploreMenu = () => {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search dishes by name or ingredient..."
               aria-label="Filter menu dishes"
-              className="dark:text-white placeholder:dark:text-white/40"
+              className="dark:text-ink placeholder:dark:text-ink/40"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="dark:bg-white/10 dark:text-white"
+                className="dark:bg-ink/10 dark:text-ink"
               >
                 <i className="ri-close-line" aria-hidden="true" />
               </button>
@@ -63,7 +63,7 @@ export const ExploreMenu = () => {
 
           {/* Category Tabs */}
           <div
-            className="menu-tabs dark:bg-[#182a21] dark:border-white/10"
+            className="menu-tabs dark:bg-(--theme-surface) dark:border-(--theme-border)"
             role="group"
             aria-label="Filter menu by meal"
           >
@@ -76,7 +76,7 @@ export const ExploreMenu = () => {
                 className={
                   activeTab === tab.key
                     ? "menu-tab active"
-                    : "menu-tab dark:text-white/70 hover:dark:text-white"
+                    : "menu-tab dark:text-ink/70 hover:dark:text-ink"
                 }
               >
                 {tab.label}
@@ -92,7 +92,7 @@ export const ExploreMenu = () => {
               <article
                 key={item.cartId}
                 onClick={() => setQuickViewDish(item)}
-                className="menu-item relative dark:bg-[#1e1c1a] dark:border-white/10 group cursor-pointer hover:border-brand/40 transition-all"
+                className="menu-item relative dark:bg-(--theme-surface) dark:border-(--theme-border) group cursor-pointer hover:border-brand/40 transition-all"
               >
                 <SafeImage
                   className="menu-item-image rounded-xl group-hover:scale-105 transition-transform duration-300"
@@ -101,7 +101,7 @@ export const ExploreMenu = () => {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-base font-bold text-ink dark:text-white md:text-lg">
+                    <h3 className="font-display text-base font-bold text-ink dark:text-ink md:text-lg">
                       {item.menuItemName}
                     </h3>
                     <span className="shrink-0 font-display font-extrabold text-brand dark:text-brand-300">
@@ -109,12 +109,12 @@ export const ExploreMenu = () => {
                     </span>
                   </div>
 
-                  <p className="mt-1 text-sm text-ink-700/70 dark:text-white/60">
+                  <p className="mt-1 text-sm text-ink-700/70 dark:text-ink/60">
                     {item.menuItemDesc}
                   </p>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-ink/5 pt-2.5 dark:border-white/5">
-                    <span className="text-[11px] font-bold text-ink-700/60 dark:text-white/50 flex items-center gap-1">
+                  <div className="mt-3 flex items-center justify-between border-t border-ink/5 pt-2.5 dark:border-(--theme-border)">
+                    <span className="text-[11px] font-bold text-ink-700/60 dark:text-ink/50 flex items-center gap-1">
                       <i className="ri-information-line" /> Quick View
                     </span>
                     <button
@@ -136,7 +136,7 @@ export const ExploreMenu = () => {
 
           {items.length === 0 ? (
             <p
-              className="menu-empty md:col-span-2 dark:border-white/15 dark:text-white/60"
+              className="menu-empty md:col-span-2 dark:border-(--theme-border) dark:text-ink/60"
               role="status"
             >
               No dishes found for &quot;{query}&quot;. Try another search.
@@ -147,7 +147,7 @@ export const ExploreMenu = () => {
         <div className="mt-10 text-center">
           <Link
             href="/order"
-            className="btn-outline dark:bg-[#182a21] dark:text-white dark:border-white/15 dark:hover:border-brand"
+            className="btn-outline dark:bg-(--theme-surface) dark:text-ink dark:border-(--theme-border) dark:hover:border-brand"
           >
             Order from the Full Menu <i className="ri-arrow-right-line" />
           </Link>

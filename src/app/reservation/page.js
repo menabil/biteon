@@ -43,16 +43,16 @@ export default function ReservationPage() {
       <ReservationExperience />
 
       {/* Reservation Guidelines & FAQs */}
-      <section className="section bg-[#f7f3eb] transition-colors duration-300 dark:bg-[#0f0e0d]">
+      <section className="section bg-(--theme-surface) transition-colors duration-300 dark:bg-(--theme-page)">
         <Container>
           <div className="mb-12 text-center">
             <span className="section-pill dark:bg-brand-900/40 dark:text-brand-300">
               <i className="ri-information-line" /> Useful Information
             </span>
-            <h2 className="mt-4 font-display text-3xl font-extrabold text-ink dark:text-white md:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-extrabold text-ink dark:text-ink md:text-4xl">
               Reservation Guidelines &amp; Policies
             </h2>
-            <p className="mt-2 text-sm text-ink-700/70 dark:text-white/60">
+            <p className="mt-2 text-sm text-ink-700/70 dark:text-ink/60">
               A few things to help make your visit smooth and pleasant.
             </p>
           </div>
@@ -61,15 +61,15 @@ export default function ReservationPage() {
             {guidelines.map((item) => (
               <div
                 key={item.title}
-                className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm transition-all hover:shadow-md dark:border-white/10 dark:bg-[#1e1c1a]"
+                className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm transition-all hover:shadow-md dark:border-(--theme-border) dark:bg-(--theme-surface)"
               >
                 <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-xl text-brand dark:bg-brand/20 dark:text-brand-300">
                   <i className={item.icon} />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-ink dark:text-white">
+                <h3 className="mt-4 font-display text-lg font-bold text-ink dark:text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-white/60">
+                <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-ink/60">
                   {item.desc}
                 </p>
               </div>

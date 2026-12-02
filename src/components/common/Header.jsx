@@ -53,7 +53,7 @@ export const Header = () => {
       <header
         className={`site-header${isAuthPage ? " site-header-auth" : ""}${isMenuPage ? " site-header-menu" : ""}${isAdminPage ? " site-header-admin" : ""}${isDashboardPage ? " site-header-dashboard" : ""} transition-all duration-300 ${
           scrolled
-            ? "is-scrolled shadow-lg backdrop-blur-md dark:bg-[#0c1612]/95"
+            ? "is-scrolled shadow-lg backdrop-blur-md dark:bg-(--theme-page)/95"
             : "bg-transparent"
         }`}
       >
@@ -107,10 +107,10 @@ export const Header = () => {
                   <button
                     type="button"
                     onClick={() => setUserMenuOpen((v) => !v)}
-                    className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 p-1 pr-2.5 text-white transition hover:bg-white/20"
+                    className="flex items-center gap-1.5 rounded-full border border-(--theme-border) bg-ink/10 p-1 pr-2.5 text-white transition hover:bg-ink/20"
                     aria-label="User menu"
                   >
-                    <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-xs font-bold text-white uppercase">
+                    <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-xs font-bold text-(--theme-button-text) uppercase">
                       {user.name ? user.name[0] : "U"}
                     </span>
                     <span className="max-w-17.5 truncate text-xs font-semibold">
@@ -121,8 +121,8 @@ export const Header = () => {
 
                   {/* Dropdown Menu */}
                   {userMenuOpen ? (
-                    <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-ink/10 bg-(--theme-surface) p-2 text-ink shadow-2xl backdrop-blur-xl dark:border-white/10 z-50">
-                      <div className="border-b border-ink/10 px-3 py-2 dark:border-white/10">
+                    <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-ink/10 bg-(--theme-surface) p-2 text-ink shadow-2xl backdrop-blur-xl dark:border-(--theme-border) z-50">
+                      <div className="border-b border-ink/10 px-3 py-2 dark:border-(--theme-border)">
                         <p className="truncate text-xs font-bold">
                           {user.name}
                         </p>
@@ -175,14 +175,14 @@ export const Header = () => {
                         ) : null}
                       </div>
 
-                      <div className="border-t border-white/10 pt-1">
+                      <div className="border-t border-(--theme-border) pt-1">
                         <button
                           type="button"
                           onClick={() => {
                             logout();
                             setUserMenuOpen(false);
                           }}
-                          className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-400 hover:bg-white/10"
+                          className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-400 hover:bg-ink/10"
                         >
                           <i className="ri-logout-box-r-line text-sm" /> Sign
                           Out
@@ -215,7 +215,7 @@ export const Header = () => {
             >
               <i className="ri-shopping-bag-3-line" />
               {cartCount > 0 ? (
-                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand text-center text-[10px] font-extrabold leading-none text-black">
+                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand text-center text-[10px] font-extrabold leading-none text-(--theme-button-text)">
                   {cartCount}
                 </span>
               ) : null}

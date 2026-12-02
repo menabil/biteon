@@ -8,7 +8,7 @@ import { useStore } from "@/context/StoreContext";
 import { useAuth } from "@/context/AuthContext";
 
 const inputClass =
-  "w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-brand-300 focus:bg-white/15 dark:bg-(--theme-overlay)/25 dark:border-white/15";
+  "w-full rounded-2xl border border-(--theme-border) bg-ink/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-brand-300 focus:bg-ink/15 dark:bg-(--theme-overlay)/25 dark:border-(--theme-border)";
 const labelClass = "mb-2 block text-sm font-semibold text-white/90";
 
 export const BookTable = () => {
@@ -64,9 +64,9 @@ export const BookTable = () => {
   };
 
   return (
-    <section id="book" className="section py-16 md:py-24 transition-colors duration-300 dark:bg-[#0c1612]">
+    <section id="book" className="section py-16 md:py-24 transition-colors duration-300 dark:bg-(--theme-page)">
       <Container>
-        <div className="reservation-panel relative overflow-hidden rounded-4xl bg-linear-to-br from-[#1e1c1a] via-[#171614] to-[#402d17] px-6 py-14 md:px-12 border border-white/10 shadow-2xl">
+        <div className="reservation-panel relative overflow-hidden rounded-4xl bg-linear-to-br from-[#1e1c1a] via-[#171614] to-[#402d17] px-6 py-14 md:px-12 border border-(--theme-border) shadow-2xl">
           <div className="pointer-events-none absolute inset-0 opacity-[0.14] bg-[radial-gradient(circle_at_12%_20%,#fff_0,transparent_35%),radial-gradient(circle_at_88%_80%,#fff_0,transparent_30%)]" />
 
           <div className="relative z-10">
@@ -79,7 +79,7 @@ export const BookTable = () => {
             </div>
 
             {done ? (
-              <div className="mx-auto max-w-xl rounded-3xl bg-white/10 p-8 text-center text-white ring-1 ring-white/15 backdrop-blur-md">
+              <div className="mx-auto max-w-xl rounded-3xl bg-ink/10 p-8 text-center text-white ring-1 ring-white/15 backdrop-blur-md">
                 <i className="ri-checkbox-circle-fill text-5xl text-emerald-400" />
                 <h4 className="mt-4 font-display text-2xl font-bold">Your Table is Reserved!</h4>
                 <p className="mt-2 text-sm text-white/80">

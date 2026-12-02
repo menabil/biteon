@@ -55,7 +55,7 @@ export const NewsletterForm = () => {
     <div className="relative">
       <form
         onSubmit={handleSubmit}
-        className="mt-5 flex items-center gap-2 rounded-full border border-white/10 bg-white/10 p-1 pl-4 transition-all focus-within:border-brand-300 focus-within:bg-white/15"
+        className="mt-5 flex items-center gap-2 rounded-full border border-(--theme-border) bg-ink/10 p-1 pl-4 transition-all focus-within:border-brand-300 focus-within:bg-ink/15"
       >
         <i className="ri-mail-send-line text-brand-300" />
         <input
@@ -84,23 +84,23 @@ export const NewsletterForm = () => {
         <div
           role="status"
           aria-live="polite"
-          className="mt-3 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-950/80 p-3.5 text-xs text-white shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2"
+          className="mt-3 flex items-start gap-3 rounded-2xl border border-(--theme-border) bg-(--theme-surface) p-3.5 text-xs text-ink shadow-xl animate-in fade-in slide-in-from-bottom-2"
         >
-          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-sm text-white">
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand/10 text-sm text-brand">
             <i className="ri-check-line" />
           </span>
           <div className="flex-1 min-w-0">
-            <strong className="block font-bold text-emerald-300">
+            <strong className="block font-bold text-brand">
               {toast.title}
             </strong>
-            <p className="mt-0.5 text-[11px] text-white/80 leading-relaxed">
+            <p className="mt-0.5 text-[11px] leading-relaxed text-ink-700">
               {toast.message}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="text-white/50 hover:text-white"
+            className="text-ink-700 hover:text-ink"
             aria-label="Dismiss subscription notification"
           >
             <i className="ri-close-line text-base" />

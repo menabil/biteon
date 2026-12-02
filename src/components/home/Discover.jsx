@@ -8,7 +8,7 @@ import { foodImages } from "@/constants/images";
 export const Discover = () => (
   <section
     id="about"
-    className="story-intro section bg-[#f7f3eb] transition-colors duration-300 dark:bg-[#0f0e0d]"
+    className="story-intro section bg-(--theme-surface) transition-colors duration-300 dark:bg-(--theme-page)"
   >
     <Container className="grid items-center gap-12 lg:grid-cols-[.94fr_1.06fr] lg:gap-20">
       <Reveal className="story-portrait">
@@ -63,13 +63,13 @@ export const Discover = () => (
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal className="about-photo-wrap">
           <SafeImage src={foodImages.restaurant} alt="Warm and welcoming Biteon dining room" />
-          <div className="about-photo-note dark:bg-[#15241d]/90 dark:border-white/10 dark:text-white">
-            <span className="about-note-icon dark:bg-white/10 dark:text-brand-300">
+          <div className="about-photo-note dark:bg-(--theme-surface)/90 dark:border-(--theme-border) dark:text-ink">
+            <span className="about-note-icon dark:bg-ink/10 dark:text-brand-300">
               <i className="ri-restaurant-2-line" />
             </span>
             <span>
-              <strong className="dark:text-white">Made fresh, every day</strong>
-              <small className="dark:text-white/60">Good food brings us together</small>
+              <strong className="dark:text-ink">Made fresh, every day</strong>
+              <small className="dark:text-ink/60">Good food brings us together</small>
             </span>
           </div>
         </Reveal>
@@ -77,21 +77,21 @@ export const Discover = () => (
           <span className="section-pill dark:bg-brand-900/40 dark:text-brand-300">
             <i className="ri-leaf-line" /> Made With Care
           </span>
-          <h3 className="mt-5 font-display text-3xl font-extrabold leading-tight text-ink dark:text-white md:text-4xl">
+          <h3 className="mt-5 font-display text-3xl font-extrabold leading-tight text-ink dark:text-ink md:text-4xl">
             Good food, <span className="text-brand dark:text-brand-300">good mood</span> &mdash; that&apos;s the Biteon way.
           </h3>
-          <p className="mt-5 leading-7 text-ink-700/65 dark:text-white/60">
+          <p className="mt-5 leading-7 text-ink-700/65 dark:text-ink/60">
             We believe a great meal begins with ingredients you can feel good about. Our kitchen brings together honest produce, bold flavors, and the warmth of a meal shared with friends.
           </p>
           <div className="mt-7 space-y-5">
             {reasons.map((reason) => (
               <div key={reason.title} className="about-reason">
-                <span className="about-reason-icon dark:bg-white/10 dark:text-brand-300">
+                <span className="about-reason-icon dark:bg-ink/10 dark:text-brand-300">
                   <i className={reason.icon} />
                 </span>
                 <span>
-                  <strong className="dark:text-white">{reason.title}</strong>
-                  <small className="dark:text-white/60">{reason.text}</small>
+                  <strong className="dark:text-ink">{reason.title}</strong>
+                  <small className="dark:text-ink/60">{reason.text}</small>
                 </span>
               </div>
             ))}

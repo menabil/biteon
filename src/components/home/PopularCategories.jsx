@@ -17,7 +17,7 @@ export const PopularCategories = () => {
   return (
     <section
       id="specials"
-      className="section signature-section bg-[#f2ece1] transition-colors duration-300 dark:bg-[#171614]"
+      className="section signature-section bg-(--theme-surface) transition-colors duration-300 dark:bg-(--theme-surface)"
     >
       {quickViewDish && (
         <FoodQuickViewModal

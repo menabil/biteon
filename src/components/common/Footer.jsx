@@ -18,7 +18,7 @@ export const Footer = () => {
   return (
     <footer
       id="contact-footer"
-      className="site-footer relative overflow-hidden bg-ink text-white dark:bg-[#0f0e0d]"
+      className="site-footer relative overflow-hidden bg-ink text-white dark:bg-(--theme-page)"
     >
       <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
@@ -49,7 +49,7 @@ export const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-brand hover:bg-brand hover:text-white"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-(--theme-border) text-white/80 transition hover:border-brand hover:bg-brand hover:text-(--theme-button-text)"
                 >
                   <i className={`${s.icon} text-lg`} />
                 </a>
@@ -191,7 +191,7 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="footer-copy mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/60 md:flex-row">
+        <div className="footer-copy mt-12 flex flex-col items-center justify-between gap-3 border-t border-(--theme-border) pt-6 text-sm text-white/60 md:flex-row">
           <p>
             Copyright &copy; {siteConfig.copyrightYear}{" "}
             <Link href="/" className="font-medium text-brand">

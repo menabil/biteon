@@ -16,9 +16,9 @@ export const AdminOverview = ({
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8 space-y-6">
           {/* Recent Orders Box */}
-          <div className="rounded-3xl border border-ink/10 bg-[#fffdf8] p-6 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
+          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-ink dark:text-white">
+              <h3 className="font-display text-lg font-bold text-ink dark:text-ink">
                 Order Queue
               </h3>
               <button
@@ -30,7 +30,7 @@ export const AdminOverview = ({
             </div>
             <div className="divide-y divide-ink/5 dark:divide-white/5">
               {orders.length === 0 ? (
-                <p className="py-8 text-center text-sm text-ink-700/60 dark:text-white/50">
+                <p className="py-8 text-center text-sm text-ink-700/60 dark:text-ink/50">
                   No orders yet. Customer orders will appear here.
                 </p>
               ) : (
@@ -41,17 +41,17 @@ export const AdminOverview = ({
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-ink dark:text-white">
+                        <span className="font-bold text-ink dark:text-ink">
                           {ord.customer}
                         </span>
-                        <span className="text-xs text-ink-700/50 dark:text-white/40">
+                        <span className="text-xs text-ink-700/50 dark:text-ink/40">
                           {ord.id}
                         </span>
-                        <span className="rounded-md bg-ink/5 px-2 py-0.5 text-[10px] font-bold uppercase text-ink-700 dark:bg-white/10 dark:text-white/70">
+                        <span className="rounded-md bg-ink/5 px-2 py-0.5 text-[10px] font-bold uppercase text-ink-700 dark:bg-ink/10 dark:text-ink/70">
                           {ord.type}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-ink-700/70 dark:text-white/60">
+                      <p className="mt-1 text-xs text-ink-700/70 dark:text-ink/60">
                         {ord.itemsSummary ||
                           (Array.isArray(ord.items)
                             ? ord.items
@@ -85,20 +85,20 @@ export const AdminOverview = ({
           </div>
 
           {/* Popular Dishes Highlight */}
-          <div className="rounded-3xl border border-ink/10 bg-[#fffdf8] p-6 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
-            <h3 className="mb-4 font-display text-lg font-bold text-ink dark:text-white">
+          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+            <h3 className="mb-4 font-display text-lg font-bold text-ink dark:text-ink">
               Current Menu Items
             </h3>
             <div className="grid gap-4 sm:grid-cols-2">
               {menuItems.length === 0 ? (
-                <p className="text-sm text-ink-700/60 dark:text-white/50">
+                <p className="text-sm text-ink-700/60 dark:text-ink/50">
                   No menu items have been added yet.
                 </p>
               ) : (
                 menuItems.slice(0, 4).map((dish) => (
                   <div
                     key={dish.cartId}
-                    className="flex items-center gap-3 rounded-2xl border border-ink/5 p-3 dark:border-white/5"
+                    className="flex items-center gap-3 rounded-2xl border border-ink/5 p-3 dark:border-(--theme-border)"
                   >
                     <SafeImage
                       src={dish.image}
@@ -106,7 +106,7 @@ export const AdminOverview = ({
                       className="h-14 w-14 rounded-xl object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <h4 className="truncate font-bold text-sm text-ink dark:text-white">
+                      <h4 className="truncate font-bold text-sm text-ink dark:text-ink">
                         {dish.menuItemName}
                       </h4>
                       <span className="text-xs font-bold text-brand dark:text-brand-300">
@@ -122,9 +122,9 @@ export const AdminOverview = ({
 
         {/* Right Column: Upcoming Bookings & System Health */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="rounded-3xl border border-ink/10 bg-[#fffdf8] p-6 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
+          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-ink dark:text-white">
+              <h3 className="font-display text-lg font-bold text-ink dark:text-ink">
                 Recent Reservations
               </h3>
               <button
@@ -136,24 +136,24 @@ export const AdminOverview = ({
             </div>
             <div className="space-y-3">
               {reservations.length === 0 ? (
-                <p className="py-4 text-sm text-ink-700/60 dark:text-white/50">
+                <p className="py-4 text-sm text-ink-700/60 dark:text-ink/50">
                   No table reservations yet.
                 </p>
               ) : (
                 reservations.slice(0, 3).map((res) => (
                   <div
                     key={res.id}
-                    className="rounded-2xl border border-ink/5 p-3 dark:border-white/5"
+                    className="rounded-2xl border border-ink/5 p-3 dark:border-(--theme-border)"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-ink dark:text-white">
+                      <span className="font-bold text-sm text-ink dark:text-ink">
                         {res.guestName}
                       </span>
                       <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                         {res.status}
                       </span>
                     </div>
-                    <div className="mt-1 flex items-center justify-between text-xs text-ink-700/60 dark:text-white/60">
+                    <div className="mt-1 flex items-center justify-between text-xs text-ink-700/60 dark:text-ink/60">
                       <span>{res.date}</span>
                       <span>{res.guests} Guests</span>
                     </div>

@@ -40,7 +40,7 @@ const moments = [
 export const Gallery = () => (
   <section
     id="ambiance"
-    className="section gallery-section bg-[#f7f3eb] transition-colors duration-300 dark:bg-[#0f0e0d]"
+    className="section gallery-section bg-(--theme-surface) transition-colors duration-300 dark:bg-(--theme-page)"
   >
     <Container>
       <Reveal className="gallery-heading">
@@ -73,7 +73,7 @@ export const Gallery = () => (
       <div className="mt-10 text-center">
         <Link
           href="/gallery"
-          className="btn-outline dark:bg-[#1e1c1a] dark:text-white dark:border-white/15 dark:hover:border-brand"
+          className="btn-outline dark:bg-(--theme-surface) dark:text-ink dark:border-(--theme-border) dark:hover:border-brand"
         >
           View Full Photo Gallery <i className="ri-arrow-right-line" />
         </Link>

@@ -20,17 +20,17 @@ export const AdminMenuManagement = ({
     {activeTab === "menu" ? (
       <div className="space-y-6">
         {/* Action Bar */}
-        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-ink/10 bg-[#fffdf8] p-5 shadow-sm dark:border-white/10 dark:bg-[#1e1c1a] md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface) md:flex-row md:items-center">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             {/* Search */}
             <div className="relative min-w-55 flex-1">
-              <i className="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-700/50 dark:text-white/40" />
+              <i className="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-700/50 dark:text-ink/40" />
               <input
                 type="search"
                 placeholder="Search dish title..."
                 value={menuSearch}
                 onChange={(e) => setMenuSearch(e.target.value)}
-                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-2 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-2 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
               />
             </div>
 
@@ -38,7 +38,7 @@ export const AdminMenuManagement = ({
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-2 text-sm text-ink outline-none dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+              className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-2 text-sm text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
             >
               <option value="all">All Categories</option>
               {menuTabs.map((t) => (
@@ -59,10 +59,10 @@ export const AdminMenuManagement = ({
         </div>
 
         {/* Menu Table */}
-        <div className="overflow-hidden rounded-3xl border border-ink/10 bg-[#fffdf8] shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
+        <div className="overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-ink/10 bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-white/10 dark:bg-white/2 dark:text-white/60">
+              <thead className="border-b border-ink/10 bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-(--theme-border) dark:bg-ink/2 dark:text-ink/60">
                 <tr>
                   <th className="px-5 py-4">Dish</th>
                   <th className="px-5 py-4">Category</th>
@@ -76,7 +76,7 @@ export const AdminMenuManagement = ({
                   <tr>
                     <td
                       colSpan={5}
-                      className="px-5 py-12 text-center text-xs text-ink-700/60 dark:text-white/50"
+                      className="px-5 py-12 text-center text-xs text-ink-700/60 dark:text-ink/50"
                     >
                       {menuItems.length === 0
                         ? "No menu items have been added yet."
@@ -87,7 +87,7 @@ export const AdminMenuManagement = ({
                   filteredMenu.map((item) => (
                     <tr
                       key={item.cartId}
-                      className="hover:bg-ink/1 dark:hover:bg-white/1"
+                      className="hover:bg-ink/1 dark:hover:bg-ink/1"
                     >
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
@@ -97,17 +97,17 @@ export const AdminMenuManagement = ({
                             className="h-12 w-12 rounded-xl object-cover"
                           />
                           <div>
-                            <p className="font-bold text-ink dark:text-white">
+                            <p className="font-bold text-ink dark:text-ink">
                               {item.menuItemName}
                             </p>
-                            <p className="max-w-xs truncate text-xs text-ink-700/60 dark:text-white/50">
+                            <p className="max-w-xs truncate text-xs text-ink-700/60 dark:text-ink/50">
                               {item.menuItemDesc}
                             </p>
                           </div>
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="rounded-lg bg-ink/5 px-2.5 py-1 text-xs font-semibold capitalize text-ink-700 dark:bg-white/10 dark:text-white/80">
+                        <span className="rounded-lg bg-ink/5 px-2.5 py-1 text-xs font-semibold capitalize text-ink-700 dark:bg-ink/10 dark:text-ink/80">
                           {item.categoryLabel || item.category}
                         </span>
                       </td>

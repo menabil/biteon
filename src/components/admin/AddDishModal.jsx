@@ -13,15 +13,15 @@ export const AddDishModal = ({
     {/* MODAL: ADD NEW DISH */}
     {showAddModal ? (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-(--theme-overlay)/60 p-4 backdrop-blur-xs">
-        <div className="w-full max-w-lg rounded-3xl border border-ink/10 bg-[#fffdf8] p-6 shadow-2xl dark:border-white/10 dark:bg-[#1e1c1a]">
-          <div className="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/10">
-            <h3 className="font-display text-xl font-bold text-ink dark:text-white">
+        <div className="w-full max-w-lg rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+            <h3 className="font-display text-xl font-bold text-ink dark:text-ink">
               Add New Dish
             </h3>
             <button
               type="button"
               onClick={() => setShowAddModal(false)}
-              className="text-ink-700/60 hover:text-ink dark:text-white/60 dark:hover:text-white"
+              className="text-ink-700/60 hover:text-ink dark:text-ink/60 dark:hover:text-white"
             >
               <i className="ri-close-line text-2xl" />
             </button>
@@ -29,7 +29,7 @@ export const AddDishModal = ({
 
           <form onSubmit={handleAddDishSubmit} className="mt-4 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-white/80">
+              <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-ink/80">
                 Dish Name *
               </label>
               <input
@@ -40,13 +40,13 @@ export const AddDishModal = ({
                 onChange={(e) =>
                   setNewDish({ ...newDish, name: e.target.value })
                 }
-                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-white/80">
+                <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-ink/80">
                   Price *
                 </label>
                 <input
@@ -57,11 +57,11 @@ export const AddDishModal = ({
                   onChange={(e) =>
                     setNewDish({ ...newDish, price: e.target.value })
                   }
-                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-white/80">
+                <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-ink/80">
                   Category *
                 </label>
                 <select
@@ -69,7 +69,7 @@ export const AddDishModal = ({
                   onChange={(e) =>
                     setNewDish({ ...newDish, category: e.target.value })
                   }
-                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
                 >
                   {menuTabs.map((t) => (
                     <option key={t.key} value={t.key}>
@@ -81,7 +81,7 @@ export const AddDishModal = ({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-white/80">
+              <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-ink/80">
                 Description
               </label>
               <textarea
@@ -91,12 +91,12 @@ export const AddDishModal = ({
                 onChange={(e) =>
                   setNewDish({ ...newDish, desc: e.target.value })
                 }
-                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-white/80">
+              <label className="mb-1 block text-xs font-bold text-ink-700 dark:text-ink/80">
                 Image URL (Optional)
               </label>
               <input
@@ -106,7 +106,7 @@ export const AddDishModal = ({
                 onChange={(e) =>
                   setNewDish({ ...newDish, image: e.target.value })
                 }
-                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-white/10 dark:bg-[#0f0e0d] dark:text-white"
+                className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) p-2.5 text-sm text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:bg-(--theme-page) dark:text-ink"
               />
             </div>
 
@@ -114,7 +114,7 @@ export const AddDishModal = ({
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="rounded-xl border border-ink/15 px-4 py-2 text-sm font-bold text-ink dark:border-white/15 dark:text-white"
+                className="rounded-xl border border-ink/15 px-4 py-2 text-sm font-bold text-ink dark:border-(--theme-border) dark:text-ink"
               >
                 Cancel
               </button>

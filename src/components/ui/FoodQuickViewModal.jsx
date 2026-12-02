@@ -85,7 +85,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) text-ink shadow-2xl dark:border-white/10 dark:bg-[#1a1816] sm:max-h-[calc(100dvh-3rem)]">
+      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) text-ink shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface) sm:max-h-[calc(100dvh-3rem)]">
         
         {/* Close Button */}
         <button
@@ -98,7 +98,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
         </button>
 
         {/* Dish Hero Image Banner */}
-        <div className="relative h-48 w-full shrink-0 overflow-hidden bg-ink/10 dark:bg-white/5 sm:h-56 md:h-64">
+        <div className="relative h-48 w-full shrink-0 overflow-hidden bg-ink/10 dark:bg-ink/5 sm:h-56 md:h-64">
           <SafeImage
             src={dish.image}
             alt={dish.menuItemName || dish.name || "Delicious dish"}
@@ -108,7 +108,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
           
           <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between text-white">
             <div>
-              <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
+              <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-(--theme-button-text)">
                 {dish.categoryLabel || dish.category || "Specialty"}
               </span>
               <h2 className="mt-2 font-display text-2xl font-black md:text-3xl">
@@ -128,35 +128,35 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
           
           {/* Quick Metrics (Calories, Prep Time, Spiciness, Rating) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div className="rounded-2xl bg-[#faf8f5] p-3 dark:bg-[#22201d]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/50 block">
+            <div className="rounded-2xl bg-(--theme-surface) p-3 dark:bg-(--theme-surface)">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/50 block">
                 Heat Level
               </span>
-              <span className="mt-0.5 text-xs font-bold text-ink dark:text-white block">
+              <span className="mt-0.5 text-xs font-bold text-ink dark:text-ink block">
                 {metadata.spiciness.icon} {metadata.spiciness.label}
               </span>
             </div>
 
-            <div className="rounded-2xl bg-[#faf8f5] p-3 dark:bg-[#22201d]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/50 block">
+            <div className="rounded-2xl bg-(--theme-surface) p-3 dark:bg-(--theme-surface)">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/50 block">
                 Calories
               </span>
-              <span className="mt-0.5 text-xs font-bold text-ink dark:text-white block">
+              <span className="mt-0.5 text-xs font-bold text-ink dark:text-ink block">
                 🔥 {metadata.calories}
               </span>
             </div>
 
-            <div className="rounded-2xl bg-[#faf8f5] p-3 dark:bg-[#22201d]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/50 block">
+            <div className="rounded-2xl bg-(--theme-surface) p-3 dark:bg-(--theme-surface)">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/50 block">
                 Prep Time
               </span>
-              <span className="mt-0.5 text-xs font-bold text-ink dark:text-white block">
+              <span className="mt-0.5 text-xs font-bold text-ink dark:text-ink block">
                 ⏱️ {metadata.prepTime}
               </span>
             </div>
 
-            <div className="rounded-2xl bg-[#faf8f5] p-3 dark:bg-[#22201d]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/50 block">
+            <div className="rounded-2xl bg-(--theme-surface) p-3 dark:bg-(--theme-surface)">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/50 block">
                 Rating
               </span>
               <span className="mt-0.5 text-xs font-bold text-amber-500 block">
@@ -167,17 +167,17 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
 
           {/* Description */}
           <div>
-            <h3 className="font-display text-sm font-bold text-ink dark:text-white">
+            <h3 className="font-display text-sm font-bold text-ink dark:text-ink">
               Chef&apos;s Culinary Description
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-ink-700 dark:text-white/70">
+            <p className="mt-1 text-xs leading-relaxed text-ink-700 dark:text-ink/70">
               {dish.menuItemDesc || dish.desc || dish.recipesSubTitle || "Prepared fresh to order by our culinary masters using locally-sourced organic ingredients."}
             </p>
           </div>
 
           {/* Ingredients Breakdown */}
           <div>
-            <h3 className="font-display text-sm font-bold text-ink dark:text-white flex items-center gap-1.5">
+            <h3 className="font-display text-sm font-bold text-ink dark:text-ink flex items-center gap-1.5">
               <i className="ri-leaf-line text-emerald-600 dark:text-emerald-400" />
               Fresh Ingredients &amp; Recipe Blend
             </h3>
@@ -185,7 +185,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
               {metadata.ingredients.map((ing, i) => (
                 <span
                   key={i}
-                  className="rounded-xl border border-ink/10 bg-[#faf8f5] px-3 py-1.5 text-xs font-medium text-ink-700 dark:border-white/10 dark:bg-[#22201d] dark:text-white/80"
+                  className="rounded-xl border border-ink/10 bg-(--theme-surface) px-3 py-1.5 text-xs font-medium text-ink-700 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink/80"
                 >
                   &bull; {ing}
                 </span>
@@ -195,7 +195,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
 
           {/* Allergen & Dietary Information */}
           <div>
-            <h3 className="font-display text-sm font-bold text-ink dark:text-white flex items-center gap-1.5">
+            <h3 className="font-display text-sm font-bold text-ink dark:text-ink flex items-center gap-1.5">
               <i className="ri-shield-check-line text-brand dark:text-brand-300" />
               Dietary &amp; Allergen Transparency
             </h3>
@@ -206,7 +206,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-bold ${
                     alg.highlight
                       ? "bg-amber-500/10 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-500/30"
-                      : "bg-[#faf8f5] text-ink-700 dark:bg-[#22201d] dark:text-white/70 border border-ink/10 dark:border-white/10"
+                      : "bg-(--theme-surface) text-ink-700 dark:bg-(--theme-surface) dark:text-ink/70 border border-ink/10 dark:border-(--theme-border)"
                   }`}
                 >
                   <i className={alg.icon} /> {alg.label}
@@ -216,13 +216,13 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
           </div>
 
           {/* Reviews & Ratings Section */}
-          <div className="border-t border-ink/10 pt-5 dark:border-white/10">
+          <div className="border-t border-ink/10 pt-5 dark:border-(--theme-border)">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-display text-sm font-bold text-ink dark:text-white">
+                <h3 className="font-display text-sm font-bold text-ink dark:text-ink">
                   Guest Reviews &amp; Ratings
                 </h3>
-                <p className="text-[11px] text-ink-700/60 dark:text-white/50">
+                <p className="text-[11px] text-ink-700/60 dark:text-ink/50">
                   {dishReviews.length} verified reviews from diners
                 </p>
               </div>
@@ -247,9 +247,9 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
 
             {/* Write Review Form */}
             {showReviewForm && !reviewSubmitted && (
-              <form onSubmit={handleSubmitReview} className="mt-3.5 space-y-3 rounded-2xl border border-ink/10 bg-[#faf8f5] p-4 dark:border-white/10 dark:bg-[#22201d]">
+              <form onSubmit={handleSubmitReview} className="mt-3.5 space-y-3 rounded-2xl border border-ink/10 bg-(--theme-surface) p-4 dark:border-(--theme-border) dark:bg-(--theme-surface)">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-ink dark:text-white">Your Rating:</span>
+                  <span className="text-xs font-bold text-ink dark:text-ink">Your Rating:</span>
                   <div className="flex gap-1 text-amber-400">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -258,7 +258,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                         onClick={() => setReviewRating(star)}
                         className="text-lg hover:scale-110 transition"
                       >
-                        <i className={star <= reviewRating ? "ri-star-fill text-amber-500" : "ri-star-line text-ink-700/30 dark:text-white/30"} />
+                        <i className={star <= reviewRating ? "ri-star-fill text-amber-500" : "ri-star-line text-ink-700/30 dark:text-ink/30"} />
                       </button>
                     ))}
                   </div>
@@ -269,7 +269,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                   value={reviewAuthor}
                   onChange={(e) => setReviewAuthor(e.target.value)}
                   placeholder="Your Name (e.g. Ayesha Rahman)"
-                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) dark:bg-[#1a1816] px-3 py-1.5 text-xs outline-none focus:border-brand"
+                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) dark:bg-(--theme-surface) px-3 py-1.5 text-xs outline-none focus:border-brand"
                 />
 
                 <textarea
@@ -277,7 +277,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="How was the flavor, texture, and presentation? Share your thoughts..."
                   rows={2}
-                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) dark:bg-[#1a1816] px-3 py-2 text-xs outline-none focus:border-brand"
+                  className="w-full rounded-xl border border-ink/15 bg-(--theme-surface) dark:bg-(--theme-surface) px-3 py-2 text-xs outline-none focus:border-brand"
                   required
                 />
 
@@ -298,10 +298,10 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                 dishReviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="rounded-2xl border border-ink/5 bg-[#faf8f5] p-3 text-xs dark:border-white/5 dark:bg-[#22201d]"
+                    className="rounded-2xl border border-ink/5 bg-(--theme-surface) p-3 text-xs dark:border-(--theme-border) dark:bg-(--theme-surface)"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-ink dark:text-white">
+                      <span className="font-bold text-ink dark:text-ink">
                         {rev.customerName}
                       </span>
                       <div className="flex items-center gap-0.5 text-amber-500">
@@ -310,16 +310,16 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
                         ))}
                       </div>
                     </div>
-                    <p className="mt-1 text-ink-700/80 dark:text-white/70 italic">
+                    <p className="mt-1 text-ink-700/80 dark:text-ink/70 italic">
                       &ldquo;{rev.comment}&rdquo;
                     </p>
-                    <span className="mt-1 block text-[10px] text-ink-700/50 dark:text-white/40">
+                    <span className="mt-1 block text-[10px] text-ink-700/50 dark:text-ink/40">
                       {rev.date || "Recently"}
                     </span>
                   </div>
                 ))
               ) : (
-                <p className="text-xs text-ink-700/60 dark:text-white/50 italic py-1">
+                <p className="text-xs text-ink-700/60 dark:text-ink/50 italic py-1">
                   Be the first to review this mouthwatering dish!
                 </p>
               )}
@@ -328,15 +328,15 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
         </div>
 
         {/* Modal Bottom Action Bar */}
-        <div className="flex shrink-0 items-center justify-between border-t border-ink/10 bg-[#faf8f5] px-4 py-3 dark:border-white/10 dark:bg-[#22201d] sm:px-6 sm:py-4">
+        <div className="flex shrink-0 items-center justify-between border-t border-ink/10 bg-(--theme-surface) px-4 py-3 dark:border-(--theme-border) dark:bg-(--theme-surface) sm:px-6 sm:py-4">
           {/* Quantity Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-ink dark:text-white">Qty:</span>
-            <div className="flex items-center gap-1 rounded-xl border border-ink/15 bg-(--theme-surface) p-1 dark:border-white/15 dark:bg-[#1a1816]">
+            <span className="text-xs font-bold text-ink dark:text-ink">Qty:</span>
+            <div className="flex items-center gap-1 rounded-xl border border-ink/15 bg-(--theme-surface) p-1 dark:border-(--theme-border) dark:bg-(--theme-surface)">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="grid h-6 w-6 place-items-center rounded-lg text-ink hover:bg-ink/5 dark:text-white dark:hover:bg-white/10"
+                className="grid h-6 w-6 place-items-center rounded-lg text-ink hover:bg-ink/5 dark:text-ink dark:hover:bg-ink/10"
               >
                 <i className="ri-subtract-line text-xs" />
               </button>
@@ -346,7 +346,7 @@ export const FoodQuickViewModal = ({ dish, onClose }) => {
               <button
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
-                className="grid h-6 w-6 place-items-center rounded-lg text-ink hover:bg-ink/5 dark:text-white dark:hover:bg-white/10"
+                className="grid h-6 w-6 place-items-center rounded-lg text-ink hover:bg-ink/5 dark:text-ink dark:hover:bg-ink/10"
               >
                 <i className="ri-add-line text-xs" />
               </button>

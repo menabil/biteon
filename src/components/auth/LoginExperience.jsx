@@ -13,7 +13,7 @@ const getRequestedRedirect = () => {
 };
 
 const inputClassName =
-  "w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-3.5 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-700/45 focus:border-brand focus:ring-4 focus:ring-brand/10 dark:border-white/10 dark:bg-[#151412] dark:text-white dark:placeholder:text-white/45";
+  "w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-3.5 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-700/45 focus:border-brand focus:ring-4 focus:ring-brand/10 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink dark:placeholder:text-ink/45";
 
 export const LoginExperience = () => {
   const router = useRouter();
@@ -64,14 +64,14 @@ export const LoginExperience = () => {
         <div>
           <label
             htmlFor="login-email"
-            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-white/80"
+            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-ink/80"
           >
             Email address
           </label>
           <div className="relative">
             <i
               aria-hidden="true"
-              className="ri-mail-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-white/40"
+              className="ri-mail-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-ink/40"
             />
             <input
               id="login-email"
@@ -90,14 +90,14 @@ export const LoginExperience = () => {
         <div>
           <label
             htmlFor="login-password"
-            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-white/80"
+            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-ink/80"
           >
             Password
           </label>
           <div className="relative">
             <i
               aria-hidden="true"
-              className="ri-lock-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-white/40"
+              className="ri-lock-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-ink/40"
             />
             <input
               id="login-password"

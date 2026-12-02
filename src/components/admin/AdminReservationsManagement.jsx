@@ -18,13 +18,13 @@ export const AdminReservationsManagement = ({
     {/* TAB 4: RESERVATIONS */}
     {activeTab === "reservations" ? (
       <div className="space-y-6">
-        <div className="rounded-3xl border border-ink/10 bg-[#fffdf8] shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]">
-          <div className="border-b border-ink/10 p-5 dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+          <div className="border-b border-ink/10 p-5 dark:border-(--theme-border) flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h3 className="font-display text-lg font-bold text-ink dark:text-white">
+              <h3 className="font-display text-lg font-bold text-ink dark:text-ink">
                 Table Reservations ({filteredReservations.length})
               </h3>
-              <p className="text-xs text-ink-700/60 dark:text-white/60">
+              <p className="text-xs text-ink-700/60 dark:text-ink/60">
                 Manage guest bookings with filter by guest name, phone, zone, or
                 status.
               </p>
@@ -32,20 +32,20 @@ export const AdminReservationsManagement = ({
 
             {/* Filter & Search Toolbar (Task 5.3) */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-2 rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-[#171614] dark:text-white">
-                <i className="ri-search-line text-ink-700/60 dark:text-white/40" />
+              <div className="flex items-center gap-2 rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs text-ink dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink">
+                <i className="ri-search-line text-ink-700/60 dark:text-ink/40" />
                 <input
                   type="text"
                   placeholder="Search guest, ID, phone..."
                   value={resSearch}
                   onChange={(e) => setResSearch(e.target.value)}
-                  className="bg-transparent outline-none text-xs w-36 sm:w-48 placeholder:text-ink-700/50 dark:placeholder:text-white/40"
+                  className="bg-transparent outline-none text-xs w-36 sm:w-48 placeholder:text-ink-700/50 dark:placeholder:text-ink/40"
                 />
                 {resSearch && (
                   <button
                     type="button"
                     onClick={() => setResSearch("")}
-                    className="text-ink-700/50 hover:text-ink dark:text-white/40"
+                    className="text-ink-700/50 hover:text-ink dark:text-ink/40"
                   >
                     <i className="ri-close-line" />
                   </button>
@@ -55,7 +55,7 @@ export const AdminReservationsManagement = ({
               <select
                 value={resZoneFilter}
                 onChange={(e) => setResZoneFilter(e.target.value)}
-                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-white/15 dark:bg-[#171614] dark:text-white"
+                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
               >
                 <option value="all">All Seating Zones</option>
                 <option value="Outdoor Garden Patio">Outdoor Patio</option>
@@ -67,7 +67,7 @@ export const AdminReservationsManagement = ({
               <select
                 value={resStatusFilter}
                 onChange={(e) => setResStatusFilter(e.target.value)}
-                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-white/15 dark:bg-[#171614] dark:text-white"
+                className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-1.5 text-xs font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
               >
                 <option value="all">All Statuses</option>
                 <option value="Confirmed">Confirmed</option>
@@ -86,7 +86,7 @@ export const AdminReservationsManagement = ({
                     setResZoneFilter("all");
                     setResDateFilter("");
                   }}
-                  className="rounded-xl bg-ink/5 px-2.5 py-1.5 text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:bg-white/5 dark:hover:bg-white/10"
+                  className="rounded-xl bg-ink/5 px-2.5 py-1.5 text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:bg-ink/5 dark:hover:bg-ink/10"
                 >
                   Reset
                 </button>
@@ -96,7 +96,7 @@ export const AdminReservationsManagement = ({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-ink/10 bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-white/10 dark:bg-white/2 dark:text-white/60">
+              <thead className="border-b border-ink/10 bg-ink/2 text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:border-(--theme-border) dark:bg-ink/2 dark:text-ink/60">
                 <tr>
                   <th className="px-5 py-4">Booking ID &amp; Guest</th>
                   <th className="px-5 py-4">Seating Zone &amp; Table</th>
@@ -110,7 +110,7 @@ export const AdminReservationsManagement = ({
                   <tr>
                     <td
                       colSpan={5}
-                      className="px-5 py-12 text-center text-xs text-ink-700/60 dark:text-white/50"
+                      className="px-5 py-12 text-center text-xs text-ink-700/60 dark:text-ink/50"
                     >
                       <i className="ri-search-line text-2xl block mb-2" />
                       {reservations.length === 0
@@ -122,27 +122,27 @@ export const AdminReservationsManagement = ({
                   filteredReservations.map((res) => (
                     <tr
                       key={res.id}
-                      className="hover:bg-ink/1 dark:hover:bg-white/1"
+                      className="hover:bg-ink/1 dark:hover:bg-ink/1"
                     >
                       <td className="px-5 py-4">
                         <span className="font-mono text-xs font-extrabold text-brand dark:text-brand-300 block">
                           {res.id}
                         </span>
-                        <p className="font-bold text-ink dark:text-white">
+                        <p className="font-bold text-ink dark:text-ink">
                           {res.guestName}
                         </p>
-                        <p className="text-xs text-ink-700/60 dark:text-white/50">
+                        <p className="text-xs text-ink-700/60 dark:text-ink/50">
                           {res.phone}
                         </p>
                         {res.email && (
-                          <p className="text-[11px] text-ink-700/50 dark:text-white/40">
+                          <p className="text-[11px] text-ink-700/50 dark:text-ink/40">
                             {res.email}
                           </p>
                         )}
                       </td>
 
                       <td className="px-5 py-4">
-                        <span className="rounded-lg bg-ink/5 px-2 py-0.5 text-xs font-semibold text-ink-700 dark:bg-white/10 dark:text-white/80 block w-fit">
+                        <span className="rounded-lg bg-ink/5 px-2 py-0.5 text-xs font-semibold text-ink-700 dark:bg-ink/10 dark:text-ink/80 block w-fit">
                           {res.seatingZone || "Main Hall"}
                         </span>
                         <p className="mt-1 text-xs font-bold text-brand dark:text-brand-300">
@@ -151,11 +151,11 @@ export const AdminReservationsManagement = ({
                       </td>
 
                       <td className="px-5 py-4 max-w-xs text-xs">
-                        <span className="font-bold text-ink dark:text-white block">
+                        <span className="font-bold text-ink dark:text-ink block">
                           {res.occasion || "Casual Dining"}
                         </span>
                         {res.addOns?.length > 0 && (
-                          <p className="text-[11px] text-ink-700/70 dark:text-white/60 mt-0.5">
+                          <p className="text-[11px] text-ink-700/70 dark:text-ink/60 mt-0.5">
                             ✨ {res.addOns.join(", ")}
                           </p>
                         )}
@@ -167,13 +167,13 @@ export const AdminReservationsManagement = ({
                       </td>
 
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-xs text-ink dark:text-white">
+                        <p className="font-semibold text-xs text-ink dark:text-ink">
                           {res.guests} Guests
                         </p>
-                        <p className="text-xs text-ink-700/80 dark:text-white/70">
+                        <p className="text-xs text-ink-700/80 dark:text-ink/70">
                           {res.date}
                         </p>
-                        <p className="text-[11px] text-ink-700/60 dark:text-white/50">
+                        <p className="text-[11px] text-ink-700/60 dark:text-ink/50">
                           {res.time}
                         </p>
                       </td>

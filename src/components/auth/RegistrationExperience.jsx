@@ -13,7 +13,7 @@ const getRequestedRedirect = () => {
 };
 
 const inputClassName =
-  "w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-3.5 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-700/45 focus:border-brand focus:ring-4 focus:ring-brand/10 dark:border-white/10 dark:bg-[#151412] dark:text-white dark:placeholder:text-white/45";
+  "w-full rounded-xl border border-ink/15 bg-(--theme-surface) py-3.5 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-700/45 focus:border-brand focus:ring-4 focus:ring-brand/10 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink dark:placeholder:text-ink/45";
 
 export const RegistrationExperience = () => {
   const router = useRouter();
@@ -83,14 +83,14 @@ export const RegistrationExperience = () => {
         <div>
           <label
             htmlFor="register-name"
-            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-white/80"
+            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-ink/80"
           >
             Full name
           </label>
           <div className="relative">
             <i
               aria-hidden="true"
-              className="ri-user-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-white/40"
+              className="ri-user-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-ink/40"
             />
             <input
               id="register-name"
@@ -110,14 +110,14 @@ export const RegistrationExperience = () => {
         <div>
           <label
             htmlFor="register-email"
-            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-white/80"
+            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-ink/80"
           >
             Email address
           </label>
           <div className="relative">
             <i
               aria-hidden="true"
-              className="ri-mail-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-white/40"
+              className="ri-mail-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-ink/40"
             />
             <input
               id="register-email"
@@ -137,7 +137,7 @@ export const RegistrationExperience = () => {
           <div>
             <label
               htmlFor="register-phone"
-              className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-white/80"
+              className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-ink/80"
             >
               Phone number{" "}
               <span className="font-medium text-ink-700/50">(optional)</span>
@@ -145,7 +145,7 @@ export const RegistrationExperience = () => {
             <div className="relative">
               <i
                 aria-hidden="true"
-                className="ri-phone-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-white/40"
+                className="ri-phone-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-ink/40"
               />
               <input
                 id="register-phone"
@@ -163,14 +163,14 @@ export const RegistrationExperience = () => {
           <div>
             <label
               htmlFor="register-password"
-              className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-white/80"
+              className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-ink/80"
             >
               Password
             </label>
             <div className="relative">
               <i
                 aria-hidden="true"
-                className="ri-lock-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-white/40"
+                className="ri-lock-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-ink/40"
               />
               <input
                 id="register-password"
@@ -191,14 +191,14 @@ export const RegistrationExperience = () => {
         <div>
           <label
             htmlFor="register-confirm-password"
-            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-white/80"
+            className="mb-1.5 block text-xs font-extrabold text-ink-700 dark:text-ink/80"
           >
             Confirm password
           </label>
           <div className="relative">
             <i
               aria-hidden="true"
-              className="ri-lock-password-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-white/40"
+              className="ri-lock-password-line absolute left-4 top-1/2 -translate-y-1/2 text-ink-700/45 dark:text-ink/40"
             />
             <input
               id="register-confirm-password"

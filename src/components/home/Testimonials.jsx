@@ -31,7 +31,7 @@ const initials = (name) =>
 
 export const Testimonials = () => {
   return (
-    <section id="review" className="section bg-soft-primary/40 transition-colors duration-300 dark:bg-[#101e17]">
+    <section id="review" className="section bg-soft-primary/40 transition-colors duration-300 dark:bg-(--theme-page)">
       <Container>
         <Reveal className="mb-12">
           <SectionTitle eyebrow="Testimonials" title="Food Lover Feedback" />
@@ -62,20 +62,20 @@ export const Testimonials = () => {
         >
           {testimonials.map((item, index) => (
             <SwiperSlide key={item.id} className="h-auto!">
-              <article className="flex h-full flex-col rounded-3xl bg-[#fffdf8] p-7 shadow-soft transition-colors dark:bg-[#15241d] dark:border dark:border-white/10">
+              <article className="flex h-full flex-col rounded-3xl bg-(--theme-surface) p-7 shadow-soft transition-colors dark:bg-(--theme-surface) dark:border dark:border-(--theme-border)">
                 <i className="ri-double-quotes-l text-3xl text-brand/30 dark:text-brand-300/40" />
                 <div className="mt-2 flex gap-0.5 text-amber-400">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <i key={i} className="ri-star-fill text-sm" />
                   ))}
                 </div>
-                <h5 className="mt-3 font-display text-lg font-bold text-ink dark:text-white">
+                <h5 className="mt-3 font-display text-lg font-bold text-ink dark:text-ink">
                   {item.reviewHL}
                 </h5>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-700/70 dark:text-white/65">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-700/70 dark:text-ink/65">
                   {item.review}
                 </p>
-                <div className="mt-6 flex items-center gap-3 border-t border-ink/5 dark:border-white/5 pt-5">
+                <div className="mt-6 flex items-center gap-3 border-t border-ink/5 dark:border-(--theme-border) pt-5">
                   <span
                     className={`grid h-12 w-12 shrink-0 place-items-center rounded-full bg-linear-to-br text-sm font-bold text-white shadow-xs ${
                       avatarTones[index % avatarTones.length]
@@ -84,10 +84,10 @@ export const Testimonials = () => {
                     {initials(item.clientName)}
                   </span>
                   <span>
-                    <span className="block font-semibold text-ink dark:text-white">
+                    <span className="block font-semibold text-ink dark:text-ink">
                       {item.clientName}
                     </span>
-                    <span className="block text-xs text-ink-700/60 dark:text-white/50">
+                    <span className="block text-xs text-ink-700/60 dark:text-ink/50">
                       {item.clientInfo}
                     </span>
                   </span>

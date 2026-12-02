@@ -159,16 +159,16 @@ export const AdminDashboard = () => {
 
   if (mounted && !isAdmin) {
     return (
-      <div className="min-h-screen bg-[#f7f4ed] pb-20 pt-32 transition-colors duration-300 dark:bg-[#09110d] dark:text-[#e5ede8] flex items-center justify-center">
+      <div className="min-h-screen bg-(--theme-page) pb-20 pt-32 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink flex items-center justify-center">
         <Container className="max-w-md text-center">
-          <div className="rounded-4xl border border-ink/10 bg-[#fffdf8] p-8 shadow-2xl dark:border-white/10 dark:bg-[#122119]">
+          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-amber-500/10 text-3xl text-amber-500">
               <i className="ri-shield-keyhole-line" />
             </span>
-            <h2 className="mt-4 font-display text-2xl font-bold text-ink dark:text-white">
+            <h2 className="mt-4 font-display text-2xl font-bold text-ink dark:text-ink">
               Admin Access Required
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-white/60">
+            <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-ink/60">
               This dashboard is reserved for restaurant managers and kitchen
               chefs. Please sign in with administrator credentials.
             </p>
@@ -178,7 +178,7 @@ export const AdminDashboard = () => {
               </Link>
               <Link
                 href="/"
-                className="mt-2 text-xs font-semibold text-ink-700/60 hover:text-brand dark:text-white/50"
+                className="mt-2 text-xs font-semibold text-ink-700/60 hover:text-brand dark:text-ink/50"
               >
                 &larr; Return to Homepage
               </Link>
@@ -190,7 +190,7 @@ export const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f3eb] pb-20 pt-28 transition-colors duration-300 dark:bg-[#0f0e0d] dark:text-[#f5f5f4]">
+    <div className="min-h-screen bg-(--theme-page) pb-20 pt-28 transition-colors duration-300 dark:bg-(--theme-page) dark:text-ink">
       {selectedOrderReceipt && (
         <ReceiptModal
           order={selectedOrderReceipt}
@@ -199,7 +199,7 @@ export const AdminDashboard = () => {
       )}
       <Container>
         {/* Top Header / Breadcrumb */}
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-ink/10 pb-6 dark:border-white/10 md:flex-row md:items-center">
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-ink/10 pb-6 dark:border-(--theme-border) md:flex-row md:items-center">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand dark:text-brand-300">
               <Link href="/" className="hover:underline">
@@ -208,10 +208,10 @@ export const AdminDashboard = () => {
               <span>/</span>
               <span>Management</span>
             </div>
-            <h1 className="mt-1 font-display text-3xl font-extrabold text-ink dark:text-white md:text-4xl">
+            <h1 className="mt-1 font-display text-3xl font-extrabold text-ink dark:text-ink md:text-4xl">
               Restaurant Admin Portal
             </h1>
-            <p className="mt-1 text-sm text-ink-700/60 dark:text-white/60">
+            <p className="mt-1 text-sm text-ink-700/60 dark:text-ink/60">
               Control menu items, live customer orders, table reservations, and
               daily metrics.
             </p>
@@ -226,16 +226,16 @@ export const AdminDashboard = () => {
 
         {/* Quick Stats Grid */}
         <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-3xl border border-ink/10 bg-[#fffdf8] p-5 shadow-sm dark:border-white/10 dark:bg-[#122119]">
+          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/60">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
                 Today&apos;s Order Value
               </span>
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                 <i className="ri-money-dollar-circle-line text-xl" />
               </span>
             </div>
-            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-white">
+            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-ink">
               {formatUsd(todayRevenue)}
             </p>
             <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
@@ -244,16 +244,16 @@ export const AdminDashboard = () => {
             </span>
           </div>
 
-          <div className="rounded-3xl border border-ink/10 bg-[#fffdf8] p-5 shadow-sm dark:border-white/10 dark:bg-[#122119]">
+          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/60">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
                 Active Orders
               </span>
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand dark:text-brand-300">
                 <i className="ri-shopping-bag-3-line text-xl" />
               </span>
             </div>
-            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-white">
+            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-ink">
               {activeOrdersCount} Orders
             </p>
             <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-amber-500">
@@ -262,16 +262,16 @@ export const AdminDashboard = () => {
             </span>
           </div>
 
-          <div className="rounded-3xl border border-ink/10 bg-[#fffdf8] p-5 shadow-sm dark:border-white/10 dark:bg-[#122119]">
+          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/60">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
                 Reservations
               </span>
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
                 <i className="ri-calendar-event-line text-xl" />
               </span>
             </div>
-            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-white">
+            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-ink">
               {reservations.length} Tables
             </p>
             <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-purple-500">
@@ -280,16 +280,16 @@ export const AdminDashboard = () => {
             </span>
           </div>
 
-          <div className="rounded-3xl border border-ink/10 bg-[#fffdf8] p-5 shadow-sm dark:border-white/10 dark:bg-[#122119]">
+          <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-5 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/60">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/60">
                 Menu Dishes
               </span>
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                 <i className="ri-restaurant-2-line text-xl" />
               </span>
             </div>
-            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-white">
+            <p className="mt-3 font-display text-2xl font-extrabold text-ink dark:text-ink">
               {menuItems.length} Dishes
             </p>
             <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-emerald-500">
@@ -299,14 +299,14 @@ export const AdminDashboard = () => {
         </div>
 
         {/* Tab Navigation */}
-        <div className="mb-6 flex flex-wrap gap-2 border-b border-ink/10 pb-4 dark:border-white/10">
+        <div className="mb-6 flex flex-wrap gap-2 border-b border-ink/10 pb-4 dark:border-(--theme-border)">
           <button
             type="button"
             onClick={() => setActiveTab("overview")}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "overview"
-                ? "bg-brand text-white shadow-sm"
-                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                ? "bg-brand text-(--theme-button-text) shadow-sm"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-(--theme-surface) dark:text-ink/70 dark:hover:bg-ink/10"
             }`}
           >
             <i className="ri-dashboard-3-line" /> Overview
@@ -316,8 +316,8 @@ export const AdminDashboard = () => {
             onClick={() => setActiveTab("menu")}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "menu"
-                ? "bg-brand text-white shadow-sm"
-                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                ? "bg-brand text-(--theme-button-text) shadow-sm"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-(--theme-surface) dark:text-ink/70 dark:hover:bg-ink/10"
             }`}
           >
             <i className="ri-restaurant-line" /> Menu Management (
@@ -328,8 +328,8 @@ export const AdminDashboard = () => {
             onClick={() => setActiveTab("orders")}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "orders"
-                ? "bg-brand text-white shadow-sm"
-                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                ? "bg-brand text-(--theme-button-text) shadow-sm"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-(--theme-surface) dark:text-ink/70 dark:hover:bg-ink/10"
             }`}
           >
             <i className="ri-list-check-2" /> Orders ({orders.length})
@@ -339,8 +339,8 @@ export const AdminDashboard = () => {
             onClick={() => setActiveTab("reservations")}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               activeTab === "reservations"
-                ? "bg-brand text-white shadow-sm"
-                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-[#122119] dark:text-white/70 dark:hover:bg-white/10"
+                ? "bg-brand text-(--theme-button-text) shadow-sm"
+                : "bg-(--theme-surface)/60 text-ink-700 hover:bg-(--theme-surface) dark:bg-(--theme-surface) dark:text-ink/70 dark:hover:bg-ink/10"
             }`}
           >
             <i className="ri-calendar-check-line" /> Bookings &amp; Tables (

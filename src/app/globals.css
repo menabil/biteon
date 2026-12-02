@@ -1,56 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --theme-page: #f7f4ed;
-  --theme-surface: #fffdf8;
-  --theme-text: #18251f;
-  --theme-text-muted: #4c574f;
-  --theme-text-strong: #263a30;
-  --theme-border: rgba(24, 37, 31, 0.12);
+  --theme-page: #ffffff;
+  --theme-surface: #f9fafb;
+  --theme-text: #111827;
+  --theme-text-muted: #6b7280;
+  --theme-text-strong: #111827;
+  --theme-border: #e5e7eb;
   --theme-overlay: #000;
-  --theme-brand: #a76f30;
-  --theme-brand-soft: #f7f1e7;
-  --theme-brand-strong: #684222;
-  --theme-brand-bright: #a76f30;
-  --theme-brand-gradient-start: #875528;
-  --theme-button-text: #fff;
+  --theme-brand: #ea580c;
+  --theme-brand-soft: #fff7ed;
+  --theme-brand-strong: #c2410c;
+  --theme-brand-bright: #ea580c;
+  --theme-brand-gradient-start: #c2410c;
+  --theme-button-text: #111827;
   --font-poppins-family: var(--font-sans);
   --font-jetbrains-mono-family: var(--font-mono);
 }
 
 html.dark {
-  --theme-page: #0c1612;
-  --theme-surface: #1a1816;
-  --theme-text: #e5ede8;
-  --theme-text-muted: #aab8ae;
-  --theme-text-strong: #f2f6f3;
-  --theme-border: rgba(255, 255, 255, 0.12);
+  --theme-page: #0a0a0a;
+  --theme-surface: #141414;
+  --theme-text: #f9fafb;
+  --theme-text-muted: #9ca3af;
+  --theme-text-strong: #f9fafb;
+  --theme-border: #262626;
   --theme-overlay: #000;
-  --theme-brand: #a76f30;
-  --theme-brand-soft: #263a30;
-  --theme-brand-strong: #ead4af;
-  --theme-brand-bright: #d3ad70;
-  --theme-brand-gradient-start: #875528;
-  --theme-button-text: #fff;
+  --theme-brand: #f97316;
+  --theme-brand-soft: #2a1609;
+  --theme-brand-strong: #fed7aa;
+  --theme-brand-bright: #f97316;
+  --theme-brand-gradient-start: #ea580c;
+  --theme-button-text: #111827;
 }
 
 @theme {
-  --color-brand-50: #f7f1e7;
-  --color-brand-100: #eee1c8;
-  --color-brand-200: #dfc493;
-  --color-brand-300: #d3ad70;
-  --color-brand-400: #c99a52;
-  --color-brand-500: #bd8840;
-  --color-brand-600: #a76f30;
-  --color-brand-700: #875528;
-  --color-brand-800: #684222;
-  --color-brand-900: #4a321f;
+  --color-brand-50: var(--theme-brand-soft);
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: var(--theme-brand-bright);
+  --color-brand-500: var(--theme-brand);
+  --color-brand-600: var(--theme-brand);
+  --color-brand-700: var(--theme-brand-strong);
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
   --color-brand: var(--theme-brand);
   --color-ink: var(--theme-text);
   --color-ink-700: var(--theme-text-muted);
   --color-ink-800: var(--theme-text-strong);
   --color-soft-primary: var(--theme-brand-soft);
-  --color-soft-success: #e9f5ed;
   --color-soft-warning: #fff4e2;
   --color-soft-danger: #fff0f2;
   --shadow-soft: 0 12px 30px -16px rgba(24, 37, 31, 0.2);
@@ -532,7 +531,7 @@ html.dark .header-icon:hover {
     border-color 0.2s;
 }
 .mobile-nav-link i {
-  color: color-mix(in srgb, var(--theme-muted) 70%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 70%, transparent);
   font-size: 18px;
 }
 .mobile-nav-link:hover {
@@ -583,7 +582,7 @@ html.dark .header-icon:hover {
   white-space: nowrap;
 }
 .mobile-nav-user small {
-  color: var(--theme-muted);
+  color: var(--theme-text-muted);
   font-size: 10px;
 }
 .mobile-nav-user strong {
@@ -903,7 +902,7 @@ html.dark .subpage-hero h1 span {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--theme-text) 8%, transparent);
   border-radius: 20px;
-  background: #fffdf8;
+  background: var(--theme-surface);
   box-shadow: 0 9px 30px rgba(22, 25, 28, 0.06);
   transition:
     transform 0.25s,
@@ -1036,7 +1035,7 @@ html.dark .subpage-hero h1 span {
 }
 .about-reason small {
   margin-top: 4px;
-  color: var(--theme-muted);
+  color: var(--theme-text-muted);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -1048,7 +1047,7 @@ html.dark .subpage-hero h1 span {
   padding: 5px;
   border: 1px solid var(--theme-border);
   border-radius: 11px;
-  background: #fffdf8;
+  background: var(--theme-surface);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
 }
 .menu-tab {
@@ -1056,7 +1055,7 @@ html.dark .subpage-hero h1 span {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #686b70;
+  color: var(--theme-text-muted);
   font-size: 13px;
   font-weight: 800;
   transition:
@@ -1080,7 +1079,7 @@ html.dark .subpage-hero h1 span {
   padding: 13px 16px;
   border: 1px solid color-mix(in srgb, var(--theme-text) 14%, transparent);
   border-radius: 12px;
-  background: #fffdf8;
+  background: var(--theme-surface);
   color: var(--color-brand);
   box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
 }
@@ -1097,7 +1096,7 @@ html.dark .subpage-hero h1 span {
   outline: 0;
 }
 .menu-search input::placeholder {
-  color: color-mix(in srgb, var(--theme-muted) 70%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 70%, transparent);
 }
 .menu-search input:focus-visible {
   outline: 0;
@@ -1127,9 +1126,9 @@ html.dark .subpage-hero h1 span {
   align-items: center;
   gap: 16px;
   padding: 13px;
-  border: 1px solid #eee8dd;
+  border: 1px solid var(--theme-border);
   border-radius: 16px;
-  background: #fffdf8;
+  background: var(--theme-surface);
   transition:
     border 0.2s,
     box-shadow 0.2s,
@@ -1137,7 +1136,7 @@ html.dark .subpage-hero h1 span {
 }
 .menu-item:hover {
   transform: translateY(-2px);
-  border-color: rgba(189, 136, 64, 0.42);
+  border-color: color-mix(in srgb, var(--theme-brand) 42%, transparent);
   box-shadow: 0 12px 28px rgba(22, 25, 28, 0.08);
 }
 .menu-item-image {
@@ -1291,14 +1290,14 @@ html.dark .story-image-caption i {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--theme-text) 7%, transparent);
   border-radius: 20px;
-  background: #fffdf8;
+  background: var(--theme-surface);
   box-shadow: 0 8px 28px rgba(22, 25, 28, 0.07);
 }
 .chef-image {
   position: relative;
   height: 270px;
   overflow: hidden;
-  background: #eee;
+  background: var(--theme-surface);
 }
 .chef-image > img {
   width: 100%;
@@ -1478,7 +1477,7 @@ html.dark .order-hero h1 span {
 }
 .order-result-count {
   margin: 20px 0 12px;
-  color: color-mix(in srgb, var(--theme-muted) 76%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 76%, transparent);
   font-size: 12px;
   font-weight: 700;
 }
@@ -1493,7 +1492,7 @@ html.dark .order-hero h1 span {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--theme-text) 9%, transparent);
   border-radius: 16px;
-  background: #fffdf8;
+  background: var(--theme-surface);
   box-shadow: 0 8px 24px rgba(28, 25, 23, 0.045);
   transition:
     transform 0.2s,
@@ -1533,7 +1532,7 @@ html.dark .order-hero h1 span {
 .order-card-content > p {
   min-height: 32px;
   margin-top: 5px;
-  color: color-mix(in srgb, var(--theme-muted) 76%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 76%, transparent);
   font-size: 11px;
   line-height: 1.5;
 }
@@ -1577,7 +1576,7 @@ html.dark .order-hero h1 span {
   padding: 4px;
   border: 1px solid color-mix(in srgb, var(--theme-text) 12%, transparent);
   border-radius: 9px;
-  background: #f7f3eb;
+  background: var(--theme-surface);
 }
 .quantity-control button {
   display: grid;
@@ -1630,7 +1629,7 @@ html.dark .order-hero h1 span {
 }
 .order-summary-heading p {
   margin-top: 4px;
-  color: color-mix(in srgb, var(--theme-muted) 78%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 78%, transparent);
   font-size: 12px;
 }
 .order-count {
@@ -1671,7 +1670,7 @@ html.dark .order-hero h1 span {
   white-space: nowrap;
 }
 .order-summary-items small {
-  color: color-mix(in srgb, var(--theme-muted) 72%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 72%, transparent);
   font-size: 10px;
 }
 .quantity-control.compact {
@@ -1720,7 +1719,7 @@ html.dark .order-hero h1 span {
 }
 .order-summary-empty small {
   margin-top: 5px;
-  color: color-mix(in srgb, var(--theme-muted) 72%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 72%, transparent);
   font-size: 11px;
 }
 .order-subtotal {
@@ -1739,7 +1738,7 @@ html.dark .order-hero h1 span {
 }
 .order-disclaimer {
   margin-top: 8px;
-  color: color-mix(in srgb, var(--theme-muted) 72%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 72%, transparent);
   font-size: 10px;
   line-height: 1.5;
 }
@@ -1757,7 +1756,7 @@ html.dark .order-hero h1 span {
     var(--theme-brand-soft) 28%,
     var(--theme-surface)
   );
-  color: color-mix(in srgb, var(--theme-muted) 82%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 82%, transparent);
   font-size: 11px;
   line-height: 1.45;
   text-align: center;
@@ -1771,7 +1770,7 @@ html.dark .order-hero h1 span {
   justify-content: center;
   gap: 6px;
   margin-top: 8px;
-  color: color-mix(in srgb, var(--theme-muted) 70%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 70%, transparent);
   font-size: 10px;
   text-align: center;
 }
@@ -1785,7 +1784,7 @@ html.dark .order-hero h1 span {
   padding: 50px 20px;
   border: 1px dashed color-mix(in srgb, var(--theme-text) 20%, transparent);
   border-radius: 16px;
-  color: color-mix(in srgb, var(--theme-muted) 78%, transparent);
+  color: color-mix(in srgb, var(--theme-text-muted) 78%, transparent);
   text-align: center;
 }
 .order-empty > i {
@@ -1993,8 +1992,8 @@ html.dark .order-hero h1 span {
 .signature-card {
   height: 100%;
   overflow: hidden;
-  border: 1px solid rgba(38, 33, 27, 0.08);
-  background: #fffdf8;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface);
   box-shadow: 0 12px 30px rgba(38, 33, 27, 0.045);
   transition:
     transform 0.3s,
@@ -2008,7 +2007,7 @@ html.dark .order-hero h1 span {
   position: relative;
   aspect-ratio: 1.12;
   overflow: hidden;
-  background: #ded5c7;
+  background: var(--theme-surface);
 }
 .signature-image img {
   width: 100%;
@@ -2053,8 +2052,8 @@ html.dark .order-hero h1 span {
   font-weight: 700;
 }
 .dark .signature-card {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: #1e1c1a;
+  border-color: var(--theme-border);
+  background: var(--theme-surface);
 }
 .dark .signature-card-copy h3 {
   color: var(--theme-text);
@@ -2135,7 +2134,12 @@ html.dark .order-hero h1 span {
       color-mix(in srgb, var(--theme-brand) 12%, transparent),
       transparent 37%
     ),
-    linear-gradient(130deg, #1e1c1a, #171614 56%, #402d17);
+    linear-gradient(
+      130deg,
+      var(--theme-page),
+      var(--theme-surface) 56%,
+      color-mix(in srgb, var(--theme-brand) 12%, var(--theme-surface))
+    );
 }
 .testimonial-section .swiper-pagination-bullet-active {
   background: linear-gradient(
@@ -2537,7 +2541,6 @@ html.dark .swiper-pagination-bullet-active {
   button:hover:not(:disabled),
   a[class*="btn"]:hover,
   a[class~="bg-brand"]:hover,
-  a[class~="bg-emerald-600"]:hover,
   a[class~="bg-amber-600"]:hover,
   a[class~="dietary-cta"]:hover {
     filter: brightness(1.08);
@@ -2546,30 +2549,19 @@ html.dark .swiper-pagination-bullet-active {
   button:active:not(:disabled),
   a[class*="btn"]:active,
   a[class~="bg-brand"]:active,
-  a[class~="bg-emerald-600"]:active,
   a[class~="bg-amber-600"]:active,
   a[class~="dietary-cta"]:active {
     filter: brightness(0.94);
   }
 
-  button[class~="bg-emerald-600"],
-  a[class~="bg-emerald-600"] {
-    background-color: #047857;
-  }
-
-  button[class~="bg-emerald-600"]:hover,
-  a[class~="bg-emerald-600"]:hover {
-    background-color: #065f46;
-  }
-
   button[class~="bg-amber-600"],
   a[class~="bg-amber-600"] {
-    background-color: #92400e;
+    background-color: var(--theme-brand);
   }
 
   button[class~="bg-amber-600"]:hover,
   a[class~="bg-amber-600"]:hover {
-    background-color: #78350f;
+    background-color: var(--theme-brand-strong);
   }
 
   html.dark .btn-brand,
@@ -2599,18 +2591,13 @@ html.dark .swiper-pagination-bullet-active {
   }
 
   html.dark .btn-dark {
-    background-color: #292522 !important;
-  }
-
-  html.dark a[class~="bg-emerald-600"],
-  html.dark button[class~="bg-emerald-600"] {
-    color: #ffffff !important;
+    background-color: var(--theme-surface) !important;
   }
 
   html.dark button[class~="bg-amber-600"],
   html.dark a[class~="bg-amber-600"] {
-    background-color: #92400e !important;
-    color: #ffffff !important;
+    background-color: var(--theme-brand) !important;
+    color: var(--theme-button-text) !important;
   }
 }
 

@@ -19,14 +19,14 @@ export const ReceiptModal = ({ order, onClose }) => {
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) text-ink shadow-2xl dark:border-white/10 dark:bg-[#1a1816] dark:text-white sm:max-h-[calc(100dvh-2.5rem)] print:my-0 print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
+      <div className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) text-ink shadow-2xl dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink sm:max-h-[calc(100dvh-2.5rem)] print:my-0 print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
         {/* Top Control Bar (Hidden when printing) */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-ink/10 bg-[#faf8f5] px-4 py-3 dark:border-white/10 dark:bg-[#22201d] sm:px-6 sm:py-4 print:hidden">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-ink/10 bg-(--theme-surface) px-4 py-3 dark:border-(--theme-border) dark:bg-(--theme-surface) sm:px-6 sm:py-4 print:hidden">
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 font-bold">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand/10 text-brand font-bold">
               <i className="ri-bill-line" />
             </span>
-            <span className="text-xs font-bold text-ink dark:text-white">
+            <span className="text-xs font-bold text-ink dark:text-ink">
               Official Digital Invoice &bull; #{order.id}
             </span>
           </div>
@@ -35,7 +35,7 @@ export const ReceiptModal = ({ order, onClose }) => {
             <button
               type="button"
               onClick={handlePrint}
-              className="flex items-center gap-1.5 rounded-xl bg-ink/10 hover:bg-ink/15 dark:bg-white/10 dark:hover:bg-white/15 px-3 py-1.5 text-xs font-bold transition text-ink dark:text-white"
+              className="flex items-center gap-1.5 rounded-xl bg-ink/10 hover:bg-ink/15 dark:bg-ink/10 dark:hover:bg-ink/15 px-3 py-1.5 text-xs font-bold transition text-ink dark:text-ink"
               title="Print or Save PDF"
             >
               <i className="ri-printer-line" /> Print / PDF
@@ -44,7 +44,7 @@ export const ReceiptModal = ({ order, onClose }) => {
               type="button"
               onClick={onClose}
               aria-label="Close invoice"
-              className="grid h-8 w-8 place-items-center rounded-full hover:bg-ink/10 dark:hover:bg-white/10 transition"
+              className="grid h-8 w-8 place-items-center rounded-full hover:bg-ink/10 dark:hover:bg-ink/10 transition"
             >
               <i className="ri-close-line text-lg" />
             </button>
@@ -57,38 +57,38 @@ export const ReceiptModal = ({ order, onClose }) => {
           className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-7 print:m-0 print:overflow-visible print:p-0"
         >
           {/* Invoice Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-ink/10 pb-6 dark:border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-ink/10 pb-6 dark:border-(--theme-border)">
             <div>
               <div className="flex items-center gap-2">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white font-black text-sm">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-(--theme-button-text) font-black text-sm">
                   <i className="ri-restaurant-2-fill" />
                 </span>
-                <span className="font-display text-2xl font-black text-ink dark:text-white">
+                <span className="font-display text-2xl font-black text-ink dark:text-ink">
                   {siteConfig.name}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-ink-700 dark:text-white/60">
+              <p className="mt-1 text-xs text-ink-700 dark:text-ink/60">
                 Fresh &amp; Delicious Gourmet Dining
               </p>
-              <p className="text-[11px] text-ink-700/80 dark:text-white/50">
+              <p className="text-[11px] text-ink-700/80 dark:text-ink/50">
                 {siteConfig.contact.address}
               </p>
-              <p className="text-[11px] text-ink-700/80 dark:text-white/50">
+              <p className="text-[11px] text-ink-700/80 dark:text-ink/50">
                 Tel: {siteConfig.contact.phone} | {siteConfig.contact.email}
               </p>
             </div>
 
             <div className="sm:text-right">
-              <span className="inline-block rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+              <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-extrabold text-brand">
                 {order.paymentStatus || "Order Confirmed"}
               </span>
-              <h1 className="mt-2 text-lg font-black text-ink dark:text-white font-mono">
+              <h1 className="mt-2 text-lg font-black text-ink dark:text-ink font-mono">
                 {order.id}
               </h1>
-              <p className="text-xs text-ink-700 dark:text-white/60">
+              <p className="text-xs text-ink-700 dark:text-ink/60">
                 Date: {order.date || "Today"}
               </p>
-              <p className="text-xs text-ink-700 dark:text-white/60">
+              <p className="text-xs text-ink-700 dark:text-ink/60">
                 Type:{" "}
                 <strong>{order.orderType || order.type || "Delivery"}</strong>
               </p>
@@ -96,17 +96,17 @@ export const ReceiptModal = ({ order, onClose }) => {
           </div>
 
           {/* Customer & Delivery Information */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-[#faf8f5] p-4 text-xs dark:bg-[#22201d] dark:text-white">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-(--theme-surface) p-4 text-xs dark:bg-(--theme-surface) dark:text-ink">
             <div>
               <span className="font-extrabold uppercase tracking-wider text-brand dark:text-brand-300 text-[10px]">
                 Billed To:
               </span>
-              <p className="mt-1 font-bold text-ink dark:text-white text-sm">
+              <p className="mt-1 font-bold text-ink dark:text-ink text-sm">
                 {order.customer}
               </p>
-              <p className="text-ink-700 dark:text-white/70">{order.phone}</p>
+              <p className="text-ink-700 dark:text-ink/70">{order.phone}</p>
               {order.email && (
-                <p className="text-ink-700 dark:text-white/70">{order.email}</p>
+                <p className="text-ink-700 dark:text-ink/70">{order.email}</p>
               )}
             </div>
 
@@ -114,10 +114,10 @@ export const ReceiptModal = ({ order, onClose }) => {
               <span className="font-extrabold uppercase tracking-wider text-brand dark:text-brand-300 text-[10px]">
                 Delivery Details:
               </span>
-              <p className="mt-1 font-medium text-ink dark:text-white">
+              <p className="mt-1 font-medium text-ink dark:text-ink">
                 {order.address || "Dine-in / Pickup at Counter"}
               </p>
-              <p className="mt-0.5 text-ink-700 dark:text-white/70">
+              <p className="mt-0.5 text-ink-700 dark:text-ink/70">
                 Payment:{" "}
                 <strong>{order.paymentMethod || "Cash on Delivery"}</strong>
               </p>
@@ -133,7 +133,7 @@ export const ReceiptModal = ({ order, onClose }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-ink/10 pb-2 text-ink-700 dark:border-white/10 dark:text-white/60">
+                <tr className="border-b border-ink/10 pb-2 text-ink-700 dark:border-(--theme-border) dark:text-ink/60">
                   <th className="py-2.5 font-bold">Dish Item</th>
                   <th className="py-2.5 text-center font-bold">Qty</th>
                   <th className="py-2.5 text-right font-bold">Price</th>
@@ -150,16 +150,16 @@ export const ReceiptModal = ({ order, onClose }) => {
 
                   return (
                     <tr key={idx} className="py-2">
-                      <td className="py-2.5 font-semibold text-ink dark:text-white">
+                      <td className="py-2.5 font-semibold text-ink dark:text-ink">
                         {item.name || item.menuItemName}
                       </td>
-                      <td className="py-2.5 text-center text-ink-700 dark:text-white/70">
+                      <td className="py-2.5 text-center text-ink-700 dark:text-ink/70">
                         {qty}
                       </td>
-                      <td className="py-2.5 text-right text-ink-700 dark:text-white/70">
+                      <td className="py-2.5 text-right text-ink-700 dark:text-ink/70">
                         {formatUsd(unitPrice)}
                       </td>
-                      <td className="py-2.5 text-right font-bold text-ink dark:text-white">
+                      <td className="py-2.5 text-right font-bold text-ink dark:text-ink">
                         {formatUsd(lineTotal)}
                       </td>
                     </tr>
@@ -170,17 +170,17 @@ export const ReceiptModal = ({ order, onClose }) => {
           </div>
 
           {/* Financial Breakdown */}
-          <div className="border-t border-ink/10 pt-4 dark:border-white/10">
+          <div className="border-t border-ink/10 pt-4 dark:border-(--theme-border)">
             <div className="ml-auto max-w-xs space-y-1.5 text-xs">
-              <div className="flex justify-between text-ink-700 dark:text-white/70">
+              <div className="flex justify-between text-ink-700 dark:text-ink/70">
                 <span>Items Subtotal:</span>
-                <span className="font-semibold text-ink dark:text-white">
+                <span className="font-semibold text-ink dark:text-ink">
                   {formatUsd(order.subtotal)}
                 </span>
               </div>
 
               {order.discount && order.discount !== "$0.00" && (
-                <div className="flex justify-between font-semibold text-emerald-600 dark:text-emerald-400">
+                <div className="flex justify-between font-semibold text-brand">
                   <span>
                     Discount {order.coupon ? `(${order.coupon})` : ""}:
                   </span>
@@ -188,9 +188,9 @@ export const ReceiptModal = ({ order, onClose }) => {
                 </div>
               )}
 
-              <div className="flex justify-between text-ink-700 dark:text-white/70">
+              <div className="flex justify-between text-ink-700 dark:text-ink/70">
                 <span>Delivery Charge:</span>
-                <span className="font-semibold text-ink dark:text-white">
+                <span className="font-semibold text-ink dark:text-ink">
                   {order.deliveryFee === "FREE" ||
                   order.deliveryFee === 0 ||
                   order.deliveryFee === "$0.00"
@@ -200,15 +200,15 @@ export const ReceiptModal = ({ order, onClose }) => {
               </div>
 
               {order.tax && (
-                <div className="flex justify-between text-ink-700 dark:text-white/70">
+                <div className="flex justify-between text-ink-700 dark:text-ink/70">
                   <span>Estimated Tax (5%):</span>
-                  <span className="font-semibold text-ink dark:text-white">
+                  <span className="font-semibold text-ink dark:text-ink">
                     {formatUsd(order.tax)}
                   </span>
                 </div>
               )}
 
-              <div className="flex justify-between border-t border-ink/10 pt-2 text-base font-extrabold text-ink dark:border-white/10 dark:text-white">
+              <div className="flex justify-between border-t border-ink/10 pt-2 text-base font-extrabold text-ink dark:border-(--theme-border) dark:text-ink">
                 <span>Grand Total:</span>
                 <span className="font-display text-lg text-brand dark:text-brand-300">
                   {formatUsd(order.total)}
@@ -218,7 +218,7 @@ export const ReceiptModal = ({ order, onClose }) => {
           </div>
 
           {/* Receipt Footer */}
-          <div className="border-t border-dashed border-ink/15 pt-4 text-center text-[11px] text-ink-700 dark:border-white/10 dark:text-white/50">
+          <div className="border-t border-dashed border-ink/15 pt-4 text-center text-[11px] text-ink-700 dark:border-(--theme-border) dark:text-ink/50">
             <p className="font-bold">
               Thank you for dining with {siteConfig.name}!
             </p>
@@ -230,22 +230,22 @@ export const ReceiptModal = ({ order, onClose }) => {
         </div>
 
         {/* Modal Bottom Actions (Hidden when printing) */}
-        <div className="flex shrink-0 flex-col items-center justify-between gap-3 border-t border-ink/10 bg-[#faf8f5] px-4 py-3 dark:border-white/10 dark:bg-[#22201d] sm:flex-row sm:px-6 sm:py-4 print:hidden">
-          <p className="text-xs text-ink-700 dark:text-white/60">
+        <div className="flex shrink-0 flex-col items-center justify-between gap-3 border-t border-ink/10 bg-(--theme-surface) px-4 py-3 dark:border-(--theme-border) dark:bg-(--theme-surface) sm:flex-row sm:px-6 sm:py-4 print:hidden">
+          <p className="text-xs text-ink-700 dark:text-ink/60">
             Receipt saved in your order history.
           </p>
           <div className="flex w-full items-center gap-2 sm:w-auto">
             <button
               type="button"
               onClick={handlePrint}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink px-4 py-2.5 text-xs font-bold text-white transition hover:opacity-90 dark:bg-brand dark:text-[#171512] sm:flex-none"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink px-4 py-2.5 text-xs font-bold text-white transition hover:opacity-90 dark:bg-brand dark:text-(--theme-button-text) sm:flex-none"
             >
               <i className="ri-printer-line" /> Print Receipt
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="flex flex-1 items-center justify-center rounded-xl border border-ink/15 bg-(--theme-surface) px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-ink/5 dark:border-white/15 dark:bg-[#1a1816] dark:text-white sm:flex-none"
+              className="flex flex-1 items-center justify-center rounded-xl border border-ink/15 bg-(--theme-surface) px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-ink/5 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink sm:flex-none"
             >
               Close
             </button>

@@ -235,70 +235,70 @@ export const ReservationExperience = () => {
       </section>
 
       {/* Main Reservation Section */}
-      <section className="py-12 md:py-20 bg-[#faf8f5] dark:bg-[#0f0e0d] transition-colors duration-300">
+      <section className="py-12 md:py-20 bg-(--theme-page) transition-colors duration-300">
         <Container className="max-w-4xl">
           {confirmedReservation ? (
             /* Celebration Success Card */
-            <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) p-8 text-center shadow-2xl dark:border-white/10 dark:bg-[#1a1816] md:p-12 animate-in fade-in">
-              <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-emerald-500/10 text-4xl text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
+            <div className="overflow-hidden rounded-4xl border border-(--theme-border) bg-(--theme-surface) p-8 text-center shadow-2xl md:p-12 animate-in fade-in">
+              <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-brand/10 text-4xl text-brand">
                 <i className="ri-checkbox-circle-fill" />
               </span>
 
-              <span className="mt-4 inline-block rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              <span className="mt-4 inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-brand">
                 Reservation Confirmed &bull; Table Reserved
               </span>
 
-              <h2 className="mt-3 font-display text-3xl font-black text-ink dark:text-white md:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-black text-ink md:text-4xl">
                 We Can&apos;t Wait to Host You!
               </h2>
 
-              <p className="mt-2 text-sm text-ink-700 dark:text-white/60">
-                Booking reference <strong className="text-ink dark:text-white font-mono">#{confirmedReservation.id}</strong> has been confirmed for <strong>{confirmedReservation.guestName}</strong>.
+              <p className="mt-2 text-sm text-ink-700">
+                Booking reference <strong className="text-ink dark:text-ink font-mono">#{confirmedReservation.id}</strong> has been confirmed for <strong>{confirmedReservation.guestName}</strong>.
               </p>
               {notificationMessage && (
                 <p
                   role="status"
-                  className="mt-3 text-xs text-ink-700 dark:text-white/60"
+                  className="mt-3 text-xs text-ink-700"
                 >
                   {notificationMessage}
                 </p>
               )}
 
               {/* Reservation Details Card */}
-              <div className="mt-8 rounded-3xl bg-[#faf8f5] p-6 text-left dark:bg-[#22201d] space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-ink/10 pb-4 dark:border-white/10 text-xs">
+              <div className="mt-8 rounded-3xl bg-(--theme-page) p-6 text-left space-y-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-ink/10 pb-4 dark:border-(--theme-border) text-xs">
                   <div>
-                    <span className="text-ink-700 dark:text-white/50 block">Guests</span>
-                    <strong className="text-ink dark:text-white text-sm font-bold">
+                    <span className="text-ink-700 dark:text-ink/50 block">Guests</span>
+                    <strong className="text-ink dark:text-ink text-sm font-bold">
                       {confirmedReservation.guests} People
                     </strong>
                   </div>
                   <div>
-                    <span className="text-ink-700 dark:text-white/50 block">Date &amp; Time</span>
-                    <strong className="text-ink dark:text-white text-sm font-bold">
+                    <span className="text-ink-700 dark:text-ink/50 block">Date &amp; Time</span>
+                    <strong className="text-ink dark:text-ink text-sm font-bold">
                       {confirmedReservation.date} &bull; {confirmedReservation.time}
                     </strong>
                   </div>
                   <div>
-                    <span className="text-ink-700 dark:text-white/50 block">Seating Zone</span>
+                    <span className="text-ink-700 dark:text-ink/50 block">Seating Zone</span>
                     <strong className="text-brand dark:text-brand-300 text-sm font-bold">
                       {confirmedReservation.seatingZone}
                     </strong>
                   </div>
                   <div>
-                    <span className="text-ink-700 dark:text-white/50 block">Assigned Table</span>
-                    <strong className="text-ink dark:text-white text-sm font-bold">
+                    <span className="text-ink-700 dark:text-ink/50 block">Assigned Table</span>
+                    <strong className="text-ink dark:text-ink text-sm font-bold">
                       {confirmedReservation.table}
                     </strong>
                   </div>
                 </div>
 
                 <div className="text-xs space-y-1">
-                  <p className="text-ink-700 dark:text-white/70">
+                  <p className="text-ink-700 dark:text-ink/70">
                     <strong>Occasion:</strong> {confirmedReservation.occasion}
                   </p>
                   {confirmedReservation.addOns?.length > 0 && (
-                    <p className="text-ink-700 dark:text-white/70">
+                    <p className="text-ink-700 dark:text-ink/70">
                       <strong>Decorative Add-ons:</strong> {confirmedReservation.addOns.join(", ")}
                     </p>
                   )}
@@ -316,7 +316,7 @@ export const ReservationExperience = () => {
                   href={getWhatsAppBookingUrl(confirmedReservation)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-6 py-3 text-xs font-bold text-white transition shadow-sm"
+                  className="flex items-center gap-2 rounded-xl bg-brand hover:bg-brand/90 px-6 py-3 text-xs font-bold text-(--theme-button-text) transition shadow-sm"
                 >
                   <i className="ri-whatsapp-line text-base" /> Send to WhatsApp
                 </a>
@@ -331,7 +331,7 @@ export const ReservationExperience = () => {
                 <button
                   type="button"
                   onClick={() => setConfirmedReservation(null)}
-                  className="rounded-xl border border-ink/15 bg-(--theme-surface) px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-white/15 dark:bg-[#1a1816] dark:text-white transition"
+                  className="rounded-xl border border-ink/15 bg-(--theme-surface) px-5 py-3 text-xs font-bold text-ink hover:bg-ink/5 dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink transition"
                 >
                   Reserve Another Table
                 </button>
@@ -342,27 +342,27 @@ export const ReservationExperience = () => {
             <form onSubmit={handleSubmit} className="space-y-8">
               
               {/* STEP 1: SEATING ZONE & INTERACTIVE TABLE SELECTION */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-ink/10 pb-4 dark:border-white/10">
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-ink/10 pb-4 dark:border-(--theme-border)">
                   <div>
-                    <h2 className="font-display text-xl font-bold text-ink dark:text-white flex items-center gap-2">
-                      <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">1</span>
+                    <h2 className="font-display text-xl font-bold text-ink dark:text-ink flex items-center gap-2">
+                      <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">1</span>
                       Select Seating Zone &amp; Interactive Table
                     </h2>
-                    <p className="mt-1 text-xs text-ink-700 dark:text-white/60">
+                    <p className="mt-1 text-xs text-ink-700 dark:text-ink/60">
                       Pick your exact table on the restaurant map or choose by dining zone.
                     </p>
                   </div>
 
                   {/* View Mode Switcher */}
-                  <div className="flex items-center gap-1 rounded-2xl bg-ink/5 p-1 dark:bg-white/10 self-start sm:self-auto">
+                  <div className="flex items-center gap-1 rounded-2xl bg-ink/5 p-1 dark:bg-ink/10 self-start sm:self-auto">
                     <button
                       type="button"
                       onClick={() => setViewMode("map")}
                       className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                         viewMode === "map"
-                          ? "bg-brand text-white shadow-xs"
-                          : "text-ink-700 hover:text-ink dark:text-white/70 dark:hover:text-white"
+                          ? "bg-brand text-(--theme-button-text) shadow-xs"
+                          : "text-ink-700 hover:text-ink dark:text-ink/70 dark:hover:text-white"
                       }`}
                     >
                       <i className="ri-map-2-line" /> 2D Floor Plan
@@ -372,8 +372,8 @@ export const ReservationExperience = () => {
                       onClick={() => setViewMode("cards")}
                       className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                         viewMode === "cards"
-                          ? "bg-brand text-white shadow-xs"
-                          : "text-ink-700 hover:text-ink dark:text-white/70 dark:hover:text-white"
+                          ? "bg-brand text-(--theme-button-text) shadow-xs"
+                          : "text-ink-700 hover:text-ink dark:text-ink/70 dark:hover:text-white"
                       }`}
                     >
                       <i className="ri-layout-grid-line" /> Zone Cards
@@ -406,26 +406,26 @@ export const ReservationExperience = () => {
                           className={`group relative flex cursor-pointer flex-col justify-between rounded-3xl border p-5 transition-all ${
                             isSelected
                               ? "border-brand bg-brand/5 shadow-md dark:border-brand-300 dark:bg-brand/10"
-                              : "border-ink/10 hover:border-brand/40 dark:border-white/10 dark:hover:border-white/30"
+                              : "border-ink/10 hover:border-brand/40 dark:border-(--theme-border) dark:hover:border-(--theme-border)"
                           }`}
                         >
                           <div className="flex items-start justify-between">
                             <span
                               className={`grid h-12 w-12 place-items-center rounded-2xl text-2xl transition ${
                                 isSelected
-                                  ? "bg-brand text-white shadow-sm"
-                                  : "bg-ink/5 text-ink dark:bg-white/10 dark:text-white"
+                                  ? "bg-brand text-(--theme-button-text) shadow-sm"
+                                  : "bg-ink/5 text-ink dark:bg-ink/10 dark:text-ink"
                               }`}
                             >
                               <i className={zone.icon} />
                             </span>
 
                             <div className="flex items-center gap-1.5">
-                              <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-[10px] font-bold text-ink-700 dark:bg-white/10 dark:text-white/70">
+                              <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-[10px] font-bold text-ink-700 dark:bg-ink/10 dark:text-ink/70">
                                 {zone.badge}
                               </span>
                               {isSelected && (
-                                <span className="grid h-5 w-5 place-items-center rounded-full bg-brand text-[10px] text-white">
+                                <span className="grid h-5 w-5 place-items-center rounded-full bg-brand text-[10px] text-(--theme-button-text)">
                                   <i className="ri-check-line" />
                                 </span>
                               )}
@@ -433,10 +433,10 @@ export const ReservationExperience = () => {
                           </div>
 
                           <div className="mt-4">
-                            <h3 className="font-display text-base font-bold text-ink dark:text-white">
+                            <h3 className="font-display text-base font-bold text-ink dark:text-ink">
                               {zone.name}
                             </h3>
-                            <p className="mt-1 text-xs leading-relaxed text-ink-700/80 dark:text-white/60">
+                            <p className="mt-1 text-xs leading-relaxed text-ink-700/80 dark:text-ink/60">
                               {zone.desc}
                             </p>
                           </div>
@@ -452,17 +452,17 @@ export const ReservationExperience = () => {
                   return (
                     <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-brand/5 border border-brand/20 p-4 dark:bg-brand/10 dark:border-brand-400/20">
                       <div className="flex items-center gap-3">
-                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white font-mono font-bold text-sm shadow-xs">
+                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-(--theme-button-text) font-mono font-bold text-sm shadow-xs">
                           {selectedTableObj?.number || "01"}
                         </span>
                         <div>
                           <span className="text-[10px] font-extrabold text-brand uppercase tracking-wider block">
                             Your Selected Reservation Seat:
                           </span>
-                          <strong className="text-sm font-bold text-ink dark:text-white">
+                          <strong className="text-sm font-bold text-ink dark:text-ink">
                             {selectedTableObj?.label || `Table (${seatingZone})`}
                           </strong>
-                          <span className="text-xs text-ink-700/70 dark:text-white/60 ml-2">
+                          <span className="text-xs text-ink-700/70 dark:text-ink/60 ml-2">
                             ({selectedTableObj?.type || "Standard Table"} &bull; {selectedTableObj?.capacity || 2} Seats &bull; {selectedTableObj?.view || seatingZone})
                           </span>
                         </div>
@@ -482,13 +482,13 @@ export const ReservationExperience = () => {
               </div>
 
               {/* STEP 2: PARTY SIZE, DATE & TIME */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
-                <div className="border-b border-ink/10 pb-4 dark:border-white/10">
-                  <h2 className="font-display text-xl font-bold text-ink dark:text-white flex items-center gap-2">
-                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">2</span>
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+                  <h2 className="font-display text-xl font-bold text-ink dark:text-ink flex items-center gap-2">
+                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">2</span>
                     Date, Time &amp; Party Size
                   </h2>
-                  <p className="mt-1 text-xs text-ink-700 dark:text-white/60">
+                  <p className="mt-1 text-xs text-ink-700 dark:text-ink/60">
                     Tell us when you are arriving and how many guests will be joining.
                   </p>
                 </div>
@@ -496,13 +496,13 @@ export const ReservationExperience = () => {
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {/* Guests */}
                   <div>
-                    <label className="text-xs font-bold text-ink dark:text-white block mb-1">
+                    <label className="text-xs font-bold text-ink dark:text-ink block mb-1">
                       Party Size / Guests *
                     </label>
                     <select
                       value={guests}
                       onChange={(e) => setGuests(e.target.value)}
-                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white"
+                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     >
                       <option value="1" className="text-ink">1 Person (Solo Table)</option>
                       <option value="2" className="text-ink">2 People (Couple Table)</option>
@@ -516,7 +516,7 @@ export const ReservationExperience = () => {
 
                   {/* Date */}
                   <div>
-                    <label className="text-xs font-bold text-ink dark:text-white block mb-1">
+                    <label className="text-xs font-bold text-ink dark:text-ink block mb-1">
                       Reservation Date *
                     </label>
                     <input
@@ -524,13 +524,13 @@ export const ReservationExperience = () => {
                       required
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white"
+                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
 
                   {/* Time */}
                   <div>
-                    <label className="text-xs font-bold text-ink dark:text-white block mb-1">
+                    <label className="text-xs font-bold text-ink dark:text-ink block mb-1">
                       Reservation Time *
                     </label>
                     <input
@@ -539,14 +539,14 @@ export const ReservationExperience = () => {
                       value={time}
                       onChange={(e) => setTime(e.target.value)}
                       placeholder="e.g. 07:30 PM"
-                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white"
+                      className="w-full rounded-2xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
                 </div>
 
                 {/* Popular Time Slot Pills */}
                 <div className="mt-4">
-                  <span className="text-[11px] font-semibold text-ink-700/70 dark:text-white/50 block mb-2">
+                  <span className="text-[11px] font-semibold text-ink-700/70 dark:text-ink/50 block mb-2">
                     Popular Evening Dining Slots:
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -557,8 +557,8 @@ export const ReservationExperience = () => {
                         onClick={() => setTime(slot)}
                         className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                           time === slot
-                            ? "bg-brand text-white shadow-xs"
-                            : "border border-ink/10 bg-ink/5 text-ink-700 hover:border-brand/40 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+                            ? "bg-brand text-(--theme-button-text) shadow-xs"
+                            : "border border-ink/10 bg-ink/5 text-ink-700 hover:border-brand/40 dark:border-(--theme-border) dark:bg-ink/5 dark:text-ink/70"
                         }`}
                       >
                         {slot}
@@ -569,20 +569,20 @@ export const ReservationExperience = () => {
               </div>
 
               {/* STEP 3: OCCASION & DECORATIVE ADD-ONS (Task 4.2) */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
-                <div className="border-b border-ink/10 pb-4 dark:border-white/10">
-                  <h2 className="font-display text-xl font-bold text-ink dark:text-white flex items-center gap-2">
-                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">3</span>
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+                  <h2 className="font-display text-xl font-bold text-ink dark:text-ink flex items-center gap-2">
+                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">3</span>
                     Special Occasion &amp; Table Decorations
                   </h2>
-                  <p className="mt-1 text-xs text-ink-700 dark:text-white/60">
+                  <p className="mt-1 text-xs text-ink-700 dark:text-ink/60">
                     Celebrating something special? Let us know so our team can prepare complimentary surprises.
                   </p>
                 </div>
 
                 {/* Occasion buttons */}
                 <div className="mt-6">
-                  <label className="text-xs font-bold text-ink dark:text-white block mb-2">
+                  <label className="text-xs font-bold text-ink dark:text-ink block mb-2">
                     What is the occasion?
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
@@ -596,7 +596,7 @@ export const ReservationExperience = () => {
                           className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center transition ${
                             isSelected
                               ? "border-brand bg-brand/10 text-brand dark:text-brand-300 font-bold shadow-xs"
-                              : "border-ink/10 text-ink dark:border-white/10 dark:text-white hover:border-brand/40"
+                              : "border-ink/10 text-ink dark:border-(--theme-border) dark:text-ink hover:border-brand/40"
                           }`}
                         >
                           <i className={`${occ.icon} text-xl`} />
@@ -609,7 +609,7 @@ export const ReservationExperience = () => {
 
                 {/* Decorative Add-ons Checkboxes */}
                 <div className="mt-6">
-                  <label className="text-xs font-bold text-ink dark:text-white block mb-2">
+                  <label className="text-xs font-bold text-ink dark:text-ink block mb-2">
                     Optional Celebration Enhancements:
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -621,7 +621,7 @@ export const ReservationExperience = () => {
                           className={`flex items-center gap-3 rounded-2xl border p-3.5 cursor-pointer transition ${
                             isChecked
                               ? "border-brand bg-brand/5 dark:bg-brand/10 shadow-xs"
-                              : "border-ink/10 hover:border-brand/40 dark:border-white/10"
+                              : "border-ink/10 hover:border-brand/40 dark:border-(--theme-border)"
                           }`}
                         >
                           <input
@@ -632,7 +632,7 @@ export const ReservationExperience = () => {
                           />
                           <div className="flex items-center gap-2 flex-1">
                             <i className={`${addon.icon} text-lg text-brand dark:text-brand-300`} />
-                            <span className="text-xs font-semibold text-ink dark:text-white">
+                            <span className="text-xs font-semibold text-ink dark:text-ink">
                               {addon.label}
                             </span>
                           </div>
@@ -644,7 +644,7 @@ export const ReservationExperience = () => {
 
                 {/* Custom Decoration Note */}
                 <div className="mt-6">
-                  <label className="text-xs font-bold text-ink dark:text-white block mb-1">
+                  <label className="text-xs font-bold text-ink dark:text-ink block mb-1">
                     Custom Decoration &amp; Kitchen Request Note
                   </label>
                   <textarea
@@ -652,26 +652,26 @@ export const ReservationExperience = () => {
                     value={decorationNotes}
                     onChange={(e) => setDecorationNotes(e.target.value)}
                     placeholder="E.g. Write 'Happy 30th Birthday Farhana!' on dessert, prepare baby high chair, or arrange flowers..."
-                    className="w-full rounded-2xl border border-ink/15 bg-transparent p-3 text-xs text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white resize-none"
+                    className="w-full rounded-2xl border border-ink/15 bg-transparent p-3 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink resize-none"
                   />
                 </div>
               </div>
 
               {/* STEP 4: GUEST CONTACT INFO */}
-              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
-                <div className="border-b border-ink/10 pb-4 dark:border-white/10">
-                  <h2 className="font-display text-xl font-bold text-ink dark:text-white flex items-center gap-2">
-                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-white text-xs font-bold">4</span>
+              <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+                <div className="border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+                  <h2 className="font-display text-xl font-bold text-ink dark:text-ink flex items-center gap-2">
+                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-(--theme-button-text) text-xs font-bold">4</span>
                     Primary Guest Contact
                   </h2>
-                  <p className="mt-1 text-xs text-ink-700 dark:text-white/60">
+                  <p className="mt-1 text-xs text-ink-700 dark:text-ink/60">
                     After booking, you can share your confirmation through WhatsApp.
                   </p>
                 </div>
 
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="text-xs font-bold text-ink dark:text-white block mb-1">
+                    <label className="text-xs font-bold text-ink dark:text-ink block mb-1">
                       Full Name *
                     </label>
                     <input
@@ -681,12 +681,12 @@ export const ReservationExperience = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="e.g. Tahmid Hassan"
-                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white"
+                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-ink dark:text-white block mb-1">
+                    <label className="text-xs font-bold text-ink dark:text-ink block mb-1">
                       Phone Number *
                     </label>
                     <input
@@ -696,12 +696,12 @@ export const ReservationExperience = () => {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="e.g. +880 1711-234567"
-                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white"
+                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-ink dark:text-white block mb-1">
+                    <label className="text-xs font-bold text-ink dark:text-ink block mb-1">
                       Email Address
                     </label>
                     <input
@@ -710,7 +710,7 @@ export const ReservationExperience = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="tahmid@example.com"
-                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white"
+                      className="w-full rounded-xl border border-ink/15 bg-transparent px-3.5 py-2.5 text-xs text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                     />
                   </div>
                 </div>
@@ -723,7 +723,7 @@ export const ReservationExperience = () => {
                   >
                     <i className="ri-calendar-check-line text-lg" /> Confirm &amp; Reserve Table at Biteon
                   </button>
-                  <p className="mt-2 text-center text-[11px] text-ink-700/60 dark:text-white/50">
+                  <p className="mt-2 text-center text-[11px] text-ink-700/60 dark:text-ink/50">
                     No upfront booking fee required. You can modify or cancel anytime from your dashboard.
                   </p>
                 </div>

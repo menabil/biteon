@@ -89,13 +89,13 @@ export default function ChefsPage() {
         </Container>
       </section>
 
-      <section className="section bg-[#f7f3eb] transition-colors duration-300 dark:bg-[#0f0e0d]">
+      <section className="section bg-(--theme-surface) transition-colors duration-300 dark:bg-(--theme-page)">
         <Container>
           <div className="grid gap-8 md:grid-cols-2">
             {chefDetails.map((chef, idx) => (
               <article
                 key={chef.id}
-                className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-md transition hover:shadow-xl dark:border-white/10 dark:bg-[#1e1c1a]"
+                className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-md transition hover:shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)"
               >
                 <div className="grid sm:grid-cols-[.95fr_1.05fr]">
                   <div className="relative min-h-70 sm:min-h-full">
@@ -114,15 +114,15 @@ export default function ChefsPage() {
                       <span className="text-[11px] font-bold uppercase tracking-wider text-brand dark:text-brand-300">
                         {chef.role}
                       </span>
-                      <h2 className="mt-1 font-display text-2xl font-bold text-ink dark:text-white">
+                      <h2 className="mt-1 font-display text-2xl font-bold text-ink dark:text-ink">
                         {chef.name}
                       </h2>
-                      <p className="mt-3 text-xs leading-relaxed text-ink-700/70 dark:text-white/60">
+                      <p className="mt-3 text-xs leading-relaxed text-ink-700/70 dark:text-ink/60">
                         {chef.bio}
                       </p>
 
-                      <div className="mt-4 rounded-2xl bg-brand/5 p-3 dark:bg-white/5">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-white/40">
+                      <div className="mt-4 rounded-2xl bg-brand/5 p-3 dark:bg-ink/5">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-ink-700/60 dark:text-ink/40">
                           Signature Specialty:
                         </span>
                         <strong className="text-xs font-semibold text-brand dark:text-brand-300">
@@ -131,15 +131,15 @@ export default function ChefsPage() {
                       </div>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-ink/5 pt-4 dark:border-white/5">
-                      <div className="flex gap-2 text-ink-700/60 dark:text-white/50">
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="grid h-8 w-8 place-items-center rounded-full hover:bg-brand hover:text-white transition">
+                    <div className="mt-6 flex items-center justify-between border-t border-ink/5 pt-4 dark:border-(--theme-border)">
+                      <div className="flex gap-2 text-ink-700/60 dark:text-ink/50">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="grid h-8 w-8 place-items-center rounded-full hover:bg-brand hover:text-(--theme-button-text) transition">
                           <i className="ri-instagram-line" />
                         </a>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="grid h-8 w-8 place-items-center rounded-full hover:bg-brand hover:text-white transition">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="grid h-8 w-8 place-items-center rounded-full hover:bg-brand hover:text-(--theme-button-text) transition">
                           <i className="ri-facebook-fill" />
                         </a>
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="grid h-8 w-8 place-items-center rounded-full hover:bg-brand hover:text-white transition">
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="grid h-8 w-8 place-items-center rounded-full hover:bg-brand hover:text-(--theme-button-text) transition">
                           <i className="ri-twitter-x-line" />
                         </a>
                       </div>
@@ -159,7 +159,7 @@ export default function ChefsPage() {
               <span className="section-pill dark:bg-brand-900/40 dark:text-brand-300">
                 <i className="ri-sparkling-fill" /> Behind the Kitchen
               </span>
-              <h2 className="mt-4 font-display text-3xl font-extrabold text-ink dark:text-white md:text-4xl">
+              <h2 className="mt-4 font-display text-3xl font-extrabold text-ink dark:text-ink md:text-4xl">
                 Our Kitchen Standards
               </h2>
             </div>
@@ -168,15 +168,15 @@ export default function ChefsPage() {
               {philosophyPoints.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-7 text-center shadow-sm dark:border-white/10 dark:bg-[#1e1c1a]"
+                  className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-7 text-center shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)"
                 >
                   <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand/10 text-2xl text-brand dark:bg-brand/20 dark:text-brand-300">
                     <i className={item.icon} />
                   </span>
-                  <h3 className="mt-5 font-display text-lg font-bold text-ink dark:text-white">
+                  <h3 className="mt-5 font-display text-lg font-bold text-ink dark:text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-white/60">
+                  <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-ink/60">
                     {item.desc}
                   </p>
                 </div>

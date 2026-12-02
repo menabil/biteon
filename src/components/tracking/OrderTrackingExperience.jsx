@@ -116,10 +116,10 @@ export const OrderTrackingExperience = () => {
             <p>Enter an order ID to view its latest saved status.</p>
           </Container>
         </section>
-        <section className="bg-[#faf8f5] py-12 transition-colors duration-300 dark:bg-[#0f0e0d]">
+        <section className="bg-(--theme-surface) py-12 transition-colors duration-300 dark:bg-(--theme-page)">
           <Container className="max-w-2xl">
-            <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 text-center shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
-              <p className="font-semibold text-ink dark:text-white">
+            <div className="rounded-3xl border border-ink/10 bg-(--theme-surface) p-6 text-center shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+              <p className="font-semibold text-ink dark:text-ink">
                 {selectedOrderId
                   ? `No order found for #${selectedOrderId}.`
                   : "No orders are available to track yet."}
@@ -134,7 +134,7 @@ export const OrderTrackingExperience = () => {
                   onChange={(event) => setSearchInput(event.target.value)}
                   placeholder="Enter your order ID"
                   aria-label="Order ID"
-                  className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-transparent px-3 py-2.5 text-xs font-mono text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white"
+                  className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-transparent px-3 py-2.5 text-xs font-mono text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                 />
                 <button
                   type="submit"
@@ -181,20 +181,20 @@ export const OrderTrackingExperience = () => {
       </section>
 
       {/* Main Tracking Section */}
-      <section className="py-12 md:py-20 bg-[#faf8f5] dark:bg-[#0f0e0d] transition-colors duration-300">
+      <section className="py-12 md:py-20 bg-(--theme-surface) dark:bg-(--theme-page) transition-colors duration-300">
         <Container className="max-w-4xl space-y-8">
           
           {/* Order Search & Selector Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-3xl border border-ink/10 bg-(--theme-surface) p-4 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-3xl border border-ink/10 bg-(--theme-surface) p-4 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
             <form onSubmit={handleSearch} className="flex-1 flex items-center gap-2">
               <div className="relative flex-1">
-                <i className="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-700/50 dark:text-white/40" />
+                <i className="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-700/50 dark:text-ink/40" />
                 <input
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Enter Order ID (e.g. ORD-982 or ORD-101)..."
-                  className="w-full rounded-2xl border border-ink/15 bg-transparent py-2.5 pl-10 pr-4 text-xs font-mono text-ink outline-none focus:border-brand dark:border-white/15 dark:text-white"
+                  className="w-full rounded-2xl border border-ink/15 bg-transparent py-2.5 pl-10 pr-4 text-xs font-mono text-ink outline-none focus:border-brand dark:border-(--theme-border) dark:text-ink"
                 />
               </div>
               <button
@@ -208,7 +208,7 @@ export const OrderTrackingExperience = () => {
             {/* Quick dropdown if user has local orders */}
             {customerOrders.length > 0 && (
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-ink-700/60 dark:text-white/40 whitespace-nowrap">
+                <span className="text-[11px] font-bold text-ink-700/60 dark:text-ink/40 whitespace-nowrap">
                   My Orders:
                 </span>
                 <select
@@ -217,7 +217,7 @@ export const OrderTrackingExperience = () => {
                     setSelectedOrderId(e.target.value);
                     setSearchInput(e.target.value);
                   }}
-                  className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-2 text-xs font-mono font-bold text-ink outline-none dark:border-white/15 dark:bg-[#22201d] dark:text-white"
+                  className="rounded-xl border border-ink/15 bg-(--theme-surface) px-3 py-2 text-xs font-mono font-bold text-ink outline-none dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink"
                 >
                   {customerOrders.map((o) => (
                     <option key={o.id} value={o.id}>
@@ -230,7 +230,7 @@ export const OrderTrackingExperience = () => {
           </div>
 
           {/* Live Tracking Card */}
-          <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-xl dark:border-white/10 dark:bg-[#1a1816]">
+          <div className="overflow-hidden rounded-4xl border border-ink/10 bg-(--theme-surface) shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)">
             
             {/* Order status summary */}
             <div className="bg-linear-to-r from-[#1c1a18] via-[#24211d] to-[#3a2916] p-6 md:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -254,7 +254,7 @@ export const OrderTrackingExperience = () => {
             </div>
 
             {/* Stepper Progress Bar */}
-            <div className="p-6 md:p-8 border-b border-ink/10 dark:border-white/10">
+            <div className="p-6 md:p-8 border-b border-ink/10 dark:border-(--theme-border)">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative">
                 {TRACKING_STAGES.map((stage, idx) => {
                   const isDone = idx < activeStepIndex;
@@ -273,7 +273,7 @@ export const OrderTrackingExperience = () => {
                             ? `${stage.bg} text-white shadow-lg ring-4 ring-brand/25 scale-110`
                             : isDone
                             ? "bg-emerald-500 text-white shadow-sm"
-                            : "bg-ink/5 text-ink-700/40 dark:bg-white/10 dark:text-white/40"
+                            : "bg-ink/5 text-ink-700/40 dark:bg-ink/10 dark:text-ink/40"
                         }`}
                       >
                         <i className={stage.icon} />
@@ -284,8 +284,8 @@ export const OrderTrackingExperience = () => {
                           isCurrent
                             ? "text-brand dark:text-brand-300 scale-105"
                             : isDone
-                            ? "text-ink dark:text-white"
-                            : "text-ink-700/50 dark:text-white/40"
+                            ? "text-ink dark:text-ink"
+                            : "text-ink-700/50 dark:text-ink/40"
                         }`}
                       >
                         {stage.label}
@@ -296,7 +296,7 @@ export const OrderTrackingExperience = () => {
               </div>
 
               {/* Progress track line */}
-              <div className="relative mt-6 h-2 w-full overflow-hidden rounded-full bg-ink/10 dark:bg-white/10">
+              <div className="relative mt-6 h-2 w-full overflow-hidden rounded-full bg-ink/10 dark:bg-ink/10">
                 <div
                   className="h-full bg-linear-to-r from-emerald-500 via-brand to-amber-500 transition-all duration-700 ease-out"
                   style={{
@@ -309,9 +309,9 @@ export const OrderTrackingExperience = () => {
           </div>
 
           {/* Ordered Dishes & Invoice Summary Card */}
-          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#1a1816]">
-            <div className="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/10">
-              <h3 className="font-display text-lg font-bold text-ink dark:text-white flex items-center gap-2">
+          <div className="rounded-4xl border border-ink/10 bg-(--theme-surface) p-6 md:p-8 shadow-sm dark:border-(--theme-border) dark:bg-(--theme-surface)">
+            <div className="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-(--theme-border)">
+              <h3 className="font-display text-lg font-bold text-ink dark:text-ink flex items-center gap-2">
                 <i className="ri-file-list-3-line text-brand" />
                 Items in Order #{currentOrder.id}
               </h3>
@@ -331,7 +331,7 @@ export const OrderTrackingExperience = () => {
                   <div key={i} className="flex items-center justify-between py-3">
                     <div className="flex items-center gap-3">
                       {dish.image && (
-                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-ink/5 dark:bg-white/5">
+                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-ink/5 dark:bg-ink/5">
                           <SafeImage
                             src={dish.image}
                             alt={dish.name}
@@ -340,31 +340,31 @@ export const OrderTrackingExperience = () => {
                         </div>
                       )}
                       <div>
-                        <h4 className="text-xs font-bold text-ink dark:text-white">
+                        <h4 className="text-xs font-bold text-ink dark:text-ink">
                           {dish.name}
                         </h4>
-                        <span className="text-[11px] text-ink-700/60 dark:text-white/50">
+                        <span className="text-[11px] text-ink-700/60 dark:text-ink/50">
                           Qty: {dish.qty || 1}
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs font-extrabold text-ink dark:text-white">
+                    <span className="text-xs font-extrabold text-ink dark:text-ink">
                       {formatUsd(dish.price)}
                     </span>
                   </div>
                 ))
               ) : (
-                <p className="text-xs text-ink-700/70 dark:text-white/70 py-3">
+                <p className="text-xs text-ink-700/70 dark:text-ink/70 py-3">
                   {currentOrder.itemsSummary}
                 </p>
               )}
             </div>
 
             {/* Financial summary */}
-            <div className="mt-4 border-t border-ink/10 pt-4 dark:border-white/10 space-y-1.5 text-xs text-ink-700 dark:text-white/70">
+            <div className="mt-4 border-t border-ink/10 pt-4 dark:border-(--theme-border) space-y-1.5 text-xs text-ink-700 dark:text-ink/70">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <strong className="text-ink dark:text-white">{formatUsd(currentOrder.subtotal)}</strong>
+                <strong className="text-ink dark:text-ink">{formatUsd(currentOrder.subtotal)}</strong>
               </div>
               {currentOrder.discount && (
                 <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
@@ -374,19 +374,19 @@ export const OrderTrackingExperience = () => {
               )}
               <div className="flex justify-between">
                 <span>Delivery Fee</span>
-                <strong className="text-ink dark:text-white">{formatUsd(currentOrder.delivery || 5)}</strong>
+                <strong className="text-ink dark:text-ink">{formatUsd(currentOrder.delivery || 5)}</strong>
               </div>
-              <div className="flex justify-between border-t border-ink/10 pt-2 text-sm font-black text-ink dark:text-white dark:border-white/10">
+              <div className="flex justify-between border-t border-ink/10 pt-2 text-sm font-black text-ink dark:text-ink dark:border-(--theme-border)">
                 <span>Total Paid</span>
                 <span className="text-brand dark:text-brand-300 font-mono text-base">{formatUsd(currentOrder.total)}</span>
               </div>
             </div>
 
             {/* Quick Actions Footer */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-ink/10 dark:border-white/10">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-ink/10 dark:border-(--theme-border)">
               <Link
                 href="/dashboard"
-                className="text-xs font-bold text-ink-700 hover:text-brand dark:text-white/70 dark:hover:text-brand-300 flex items-center gap-1"
+                className="text-xs font-bold text-ink-700 hover:text-brand dark:text-ink/70 dark:hover:text-brand-300 flex items-center gap-1"
               >
                 &larr; Back to My Dashboard
               </Link>
@@ -394,7 +394,7 @@ export const OrderTrackingExperience = () => {
               <div className="flex items-center gap-3">
                 <Link
                   href="/menu"
-                  className="btn-outline text-xs! py-2.5! px-4! dark:bg-[#201d1a] dark:text-white dark:border-white/15"
+                  className="btn-outline text-xs! py-2.5! px-4! dark:bg-(--theme-surface) dark:text-ink dark:border-(--theme-border)"
                 >
                   Order More Food
                 </Link>

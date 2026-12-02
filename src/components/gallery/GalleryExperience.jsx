@@ -97,17 +97,17 @@ export const GalleryExperience = () => {
     activeTab === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((item) => item.category === activeTab);
 
   return (
-    <section id="gallery" className="gallery-page section bg-[#f7f3eb] transition-colors duration-300 dark:bg-[#0f0e0d]">
+    <section id="gallery" className="gallery-page section bg-(--theme-surface) transition-colors duration-300 dark:bg-(--theme-page)">
       <Container>
         {/* Section Heading */}
         <div className="mb-10 text-center">
           <span className="section-pill dark:bg-brand-900/40 dark:text-brand-300">
             <i className="ri-image-line" /> Visual Journey
           </span>
-          <h2 className="mt-4 font-display text-3xl font-extrabold text-ink dark:text-white md:text-4xl">
+          <h2 className="mt-4 font-display text-3xl font-extrabold text-ink dark:text-ink md:text-4xl">
             A glimpse into the Biteon experience
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-ink-700/65 dark:text-white/60 md:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-ink-700/65 dark:text-ink/60 md:text-base">
             Immerse yourself in our warm ambiance, exquisite culinary creations, and the vibrant passion
             of our kitchen.
           </p>
@@ -122,8 +122,8 @@ export const GalleryExperience = () => {
               onClick={() => setActiveTab(tab.key)}
               className={`rounded-full px-5 py-2.5 text-xs font-bold transition ${
                 activeTab === tab.key
-                  ? "bg-brand text-white shadow-md dark:bg-brand dark:text-[#171512]"
-                  : "border border-ink/10 bg-(--theme-surface) text-ink-700/80 hover:bg-brand/10 hover:text-brand dark:border-white/10 dark:bg-[#1e1c1a] dark:text-white/70 dark:hover:bg-white/10"
+                  ? "bg-brand text-(--theme-button-text) shadow-md dark:bg-brand"
+                  : "border border-ink/10 bg-(--theme-surface) text-ink-700/80 hover:bg-brand/10 hover:text-brand dark:border-(--theme-border) dark:bg-(--theme-surface) dark:text-ink/70 dark:hover:bg-ink/10"
               }`}
             >
               {tab.label}
@@ -137,7 +137,7 @@ export const GalleryExperience = () => {
             <div
               key={item.id}
               onClick={() => setSelectedPhoto(item)}
-              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-[#1e1c1a]"
+              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-ink/10 bg-(--theme-surface) shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-(--theme-border) dark:bg-(--theme-surface)"
             >
               <div className="relative aspect-4/3 overflow-hidden bg-(--theme-overlay)/5">
                 <SafeImage
@@ -155,10 +155,10 @@ export const GalleryExperience = () => {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand dark:text-brand-300">
                   {item.categoryLabel}
                 </span>
-                <h3 className="mt-1 font-display text-lg font-bold text-ink dark:text-white">
+                <h3 className="mt-1 font-display text-lg font-bold text-ink dark:text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-white/60">
+                <p className="mt-2 text-xs leading-relaxed text-ink-700/70 dark:text-ink/60">
                   {item.desc}
                 </p>
               </div>
@@ -173,7 +173,7 @@ export const GalleryExperience = () => {
             onClick={() => setSelectedPhoto(null)}
           >
             <div
-              className="relative max-w-3xl overflow-hidden rounded-4xl bg-(--theme-surface) shadow-2xl dark:bg-[#1e1c1a]"
+              className="relative max-w-3xl overflow-hidden rounded-4xl bg-(--theme-surface) shadow-2xl dark:bg-(--theme-surface)"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -194,10 +194,10 @@ export const GalleryExperience = () => {
                 <span className="text-xs font-bold uppercase tracking-wider text-brand dark:text-brand-300">
                   {selectedPhoto.categoryLabel}
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-bold text-ink dark:text-white">
+                <h3 className="mt-1 font-display text-2xl font-bold text-ink dark:text-ink">
                   {selectedPhoto.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-700/70 dark:text-white/70">
+                <p className="mt-2 text-sm leading-relaxed text-ink-700/70 dark:text-ink/70">
                   {selectedPhoto.desc}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
