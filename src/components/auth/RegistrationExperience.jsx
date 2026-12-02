@@ -218,7 +218,7 @@ export const RegistrationExperience = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="btn-brand w-full justify-center rounded-xl py-3.5! text-sm! font-extrabold shadow-lg shadow-brand/15 disabled:cursor-wait disabled:opacity-70"
+          className="cursor-pointer btn-brand w-full justify-center rounded-xl py-3.5! text-sm! font-extrabold shadow-lg shadow-brand/15 disabled:cursor-wait disabled:opacity-70"
         >
           {isSubmitting ? (
             <>
